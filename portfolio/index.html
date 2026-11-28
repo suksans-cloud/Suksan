@@ -3082,8 +3082,29 @@ try{
     }
   });
 }catch(e){}
+
+/* Quote normalizer: Sheets returns FORMATTED strings (e.g. "1.25%", "1,234.50", "-0.8").
+   Number() on those gives NaN -> UI shows "NaN%". Parse safely and derive Change % from
+   price & change (always consistent, independent of the cell's % number format). */
+function gfNum(v){
+  if(typeof v==='number')return isFinite(v)?v:null;
+  if(v==null)return null;
+  let t=String(v).trim().replace(/[\s\u00A0$฿%]/g,'').replace(/\u2212/g,'-');
+  if(t===''||/^#/.test(t))return null;
+  if(t.includes(',')&&t.includes('.'))t=t.replace(/,/g,'');
+  else if(/^[-+]?\d+,\d{1,2}$/.test(t))t=t.replace(',','.');
+  else t=t.replace(/,/g,'');
+  const n=Number(t);return isFinite(n)?n:null;
+}
+function gfNormalize(x){
+  if(!x||typeof x!=='object')return x;
+  const price=gfNum(x.price),change=gfNum(x.change);let pct=gfNum(x.changepct);
+  if(price!=null&&change!=null&&(price-change)!==0)pct=change/(price-change)*100;
+  x.price=price==null?'':price;x.change=change==null?'':change;x.changepct=pct==null?'':pct;
+  return x;
+}
 let GF_DATA={};
-try{const c=JSON.parse(localStorage.getItem('market_quotes_cache_v1')||'{}');if(c&&typeof c==='object')GF_DATA=c;}catch(e){}
+try{const c=JSON.parse(localStorage.getItem('market_quotes_cache_v1')||'{}');if(c&&typeof c==='object'){Object.values(c).forEach(gfNormalize);GF_DATA=c;}}catch(e){}
 function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
 function isETFAsset(a){
  const g=String(a?.group||'').trim().toLowerCase();
@@ -3149,7 +3170,7 @@ window.addEventListener('resize',()=>{
 if(document.fonts && document.fonts.ready){
  document.fonts.ready.then(()=>syncMarketTickerSpeed()).catch(()=>{});
 }
-function marketCard(a,data){const nodes=document.querySelectorAll(`[data-market="${CSS.escape(a.ticker)}"]`);nodes.forEach(c=>{if(!data||data.price==null||isNaN(Number(data.price))){c.classList.add('na');c.classList.remove('up','down');c.querySelector('.price').textContent='—';c.querySelector('.chg').textContent='ไม่พบข้อมูล';return;}const price=Number(data.price),ch=Number(data.change)||0,pct=Number(data.changepct)||0;c.classList.remove('na','up','down');c.classList.add(ch>=0?'up':'down');c.querySelector('.price').textContent='$'+price.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});c.querySelector('.chg').textContent=(ch>=0?'▲ +':'▼ ')+ch.toFixed(2)+'  '+(pct>=0?'+':'')+pct.toFixed(2)+'%';});}
+function marketCard(a,data){const nodes=document.querySelectorAll(`[data-market="${CSS.escape(a.ticker)}"]`);nodes.forEach(c=>{if(!data||data.price==null||isNaN(Number(data.price))){c.classList.add('na');c.classList.remove('up','down');c.querySelector('.price').textContent='—';c.querySelector('.chg').textContent='ไม่พบข้อมูล';return;}const price=Number(data.price),ch=gfNum(data.change)||0,pct=gfNum(data.changepct)||0;c.classList.remove('na','up','down');c.classList.add(ch>=0?'up':'down');c.querySelector('.price').textContent='$'+price.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});c.querySelector('.chg').textContent=(ch>=0?'▲ +':'▼ ')+ch.toFixed(2)+'  '+(pct>=0?'+':'')+pct.toFixed(2)+'%';});}
 // GOOGLEFINANCE addresses the Thai exchange as BKK, not SET ("SET:PTT" returns an error -> blank row).
 function gfExchange(x){const e=String(x||'').trim().toUpperCase();return e==='SET'?'BKK':e;}
 function marketFormulaRows(){
@@ -3192,7 +3213,7 @@ async function pullMarketWatch(){
   if(next.length){
     MARKET_ASSETS=next.map(x=>({ticker:x.ticker,name:x.name,exchange:x.exchange,active:x.active,group:x.group,assetType:x.assetType,instrumentType:x.instrumentType,brandKey:x.brandKey||marketBrandKey(x)}));
     localStorage.setItem('market_assets_v3982',JSON.stringify(MARKET_ASSETS));
-    GF_DATA={}; next.forEach(x=>GF_DATA[x.ticker]=x);
+    GF_DATA={}; next.forEach(x=>{gfNormalize(x);GF_DATA[x.ticker]=x;});
     next.forEach(x=>{if(String(x.exchange).toUpperCase()==='FUND'){const code=canonicalFundCode(x.ticker);const n=FUND_NAV[code]||{};if(n.nav!=null){x.price=n.nav;x.changepct='';x.change='';GF_DATA[x.ticker]=x;}}});
     marketInitial(); next.forEach(x=>marketCard(x,GF_DATA[x.ticker]||x)); renderFinanceCards();
   }else{
@@ -3317,9 +3338,9 @@ function financeRow(a){
   else { pctText='—'; pctClass='na'; }
  }else{
   const d=GF_DATA[a.ticker]||{};ok=d.price!==''&&d.price!=null&&!isNaN(Number(d.price));
-  const ch=Number(d.change),pct=Number(d.changepct),up=ok&&ch>=0;
-  pctClass=!ok?'na':(up?'up':'down');
-  pctText=ok?((up?'▲ ':'▼ ')+(pct>=0?'+':'')+pct.toFixed(2)+'%'):'—';
+  const ch=gfNum(d.change),pct=gfNum(d.changepct),hasPct=ok&&pct!=null,up=ok&&(ch!=null?ch>=0:(pct||0)>=0);
+  pctClass=!ok?'na':(hasPct?(up?'up':'down'):'na');
+  pctText=hasPct?((up?'▲ ':'▼ ')+(pct>=0?'+':'')+pct.toFixed(2)+'%'):'—';
   priceText=ok?moneyUSD(d.price):'รออัปเดต';
  }
  const initials=String(a.ticker||'').replace(/[^A-Z0-9]/gi,'').slice(0,2).toUpperCase();
@@ -3351,7 +3372,7 @@ function financeSortValue(a,key){
  }
  if(key==='change'){
   if(financeTab==='fund')return -Infinity;
-  const d=GF_DATA[a.ticker]||{};return (d.changepct===''||d.changepct==null||isNaN(Number(d.changepct)))?-Infinity:Number(d.changepct);
+  const d=GF_DATA[a.ticker]||{};const v=gfNum(d.changepct);return v==null?-Infinity:v;
  }
  return 0;
 }
@@ -3786,7 +3807,7 @@ function openFinanceDetail(ticker){
   return;
  }
  document.getElementById('financePortfolioSection').hidden=true;
- const a=MARKET_ASSETS.find(x=>x.ticker===ticker)||{};const d=GF_DATA[ticker]||{};document.getElementById('financeDetailName').textContent=a.name||ticker;document.getElementById('financeDetailSymbol').textContent=`${ticker} • ${a.exchange||''}`;const fields=[['Price',moneyUSD(d.price)],['Change',d.change===''||d.change==null?'—':Number(d.change).toFixed(2)],['Change %',d.changepct===''||d.changepct==null?'—':Number(d.changepct).toFixed(2)+'%'],['Open',moneyUSD(d.open)],['High',moneyUSD(d.high)],['Low',moneyUSD(d.low)],['Volume',d.volume?Number(d.volume).toLocaleString('en-US'):'—'],['Market Cap',d.marketcap?Number(d.marketcap).toLocaleString('en-US'):'—'],['P/E',d.pe||'—'],['EPS',d.eps||'—'],['52W High',moneyUSD(d.high52)],['52W Low',moneyUSD(d.low52)],['Trade Time',d.tradetime||'—'],['Data Delay',d.datadelay!=null&&d.datadelay!==''?d.datadelay+' min':'—']];document.getElementById('financeDetailGrid').innerHTML=fields.map(x=>`<div class="finance-detail-kpi"><div class="k">${x[0]}</div><div class="v">${esc(x[1])}</div></div>`).join('');document.getElementById('financeDetailOverlay').hidden=false;}
+ const a=MARKET_ASSETS.find(x=>x.ticker===ticker)||{};const d=GF_DATA[ticker]||{};document.getElementById('financeDetailName').textContent=a.name||ticker;document.getElementById('financeDetailSymbol').textContent=`${ticker} • ${a.exchange||''}`;const fields=[['Price',moneyUSD(d.price)],['Change',d.change===''||d.change==null?'—':gfNum(d.change)==null?'—':gfNum(d.change).toFixed(2)],['Change %',gfNum(d.changepct)==null?'—':gfNum(d.changepct).toFixed(2)+'%'],['Open',moneyUSD(d.open)],['High',moneyUSD(d.high)],['Low',moneyUSD(d.low)],['Volume',d.volume?Number(d.volume).toLocaleString('en-US'):'—'],['Market Cap',d.marketcap?Number(d.marketcap).toLocaleString('en-US'):'—'],['P/E',d.pe||'—'],['EPS',d.eps||'—'],['52W High',moneyUSD(d.high52)],['52W Low',moneyUSD(d.low52)],['Trade Time',d.tradetime||'—'],['Data Delay',d.datadelay!=null&&d.datadelay!==''?d.datadelay+' min':'—']];document.getElementById('financeDetailGrid').innerHTML=fields.map(x=>`<div class="finance-detail-kpi"><div class="k">${x[0]}</div><div class="v">${esc(x[1])}</div></div>`).join('');document.getElementById('financeDetailOverlay').hidden=false;}
 function isLikelyThaiFundSymbol(symbol){
  const t=String(symbol||'').trim().toUpperCase();
  // Common Thai mutual-fund naming patterns. This is deliberately conservative:
