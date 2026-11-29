@@ -507,7 +507,7 @@ const SYNC_DIRTY_PREFIX='mff_sync_dirty_v1_';
 
 /* เร็วขึ้น: จำว่าแท็บไหนมีแล้ว (ต่อรอบซิงก์) จะได้ไม่ต้องถาม Google ซ้ำทุกครั้งที่อ่าน/เขียน */
 const _tabsOK=new Set();
-function syncResetCache(){_tabsOK.clear();}
+function syncResetCache(){_tabsOK.clear();_shWarned.clear();}
 async function syncAllSheetsApi(token,url,opts){
   const r=await fetch(url,Object.assign({headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'}},opts||{}));
   if(r.status===401||r.status===403) throw new Error('สิทธิ์ Google หมดอายุ กรุณาเชื่อมต่อใหม่');
@@ -575,6 +575,108 @@ function renderSyncHistory(){
 }
 function recordLabel(t,r){if(!r)return '(ลบรายการ)';return r.title||r.name||r.category||r.date||r.month||r.firstName||r.id||'';}
 
+
+/* ===== Sheet read hardening (v73) =====
+   Problem: reads used FORMATTED_VALUE + fixed column positions, so after the Sheet was edited
+   (number/date formats, inserted/moved columns, extra title rows) values came back as locale strings
+   ("฿1,200", "29/11/2569", "Nov 2026") or shifted columns -> wrong data / false conflicts.
+   Fix: read raw values (UNFORMATTED + serial dates), align columns by HEADER NAME, coerce by column type. */
+const SHEET_READ_QS='valueRenderOption=UNFORMATTED_VALUE&dateTimeRenderOption=SERIAL_NUMBER';
+const SHEET_READ_COLS='A:AD';
+const SYNC_COL_TYPES={
+  daily:['id','date','text','num','text','ts','ts'],
+  money:['id','month','text','text','num','ts','ts'],
+  bookshelf:['id','text','text','text','text','text','text','text','ts','ts','num','text','date','ts'],
+  profile:['id','text','text','text','text','text','text','text','ts','ts','text','text','text','text'],
+  business:['id','text','text','text','text','num','num','date','text','num','num','num','num','num','text','text','ts','ts'],
+  notes:['id','text','text','text','text','text','num','date','text','num','ts','ts','time'],
+  goals:['id','text','text','num','text','num','num','text','text','text','num','ts','ts','text','date','text','num','text'],
+  wishlist:['id','text','text','num','text','date','ts','ts'],
+  diary:['id','date','text','text','num','ts','ts','text'],
+  settings:['id','text','ts']
+};
+const _shWarned=new Set();
+function shWarn(key,msg){ if(_shWarned.has(key))return; _shWarned.add(key); try{toast(msg);}catch(e){} try{console.warn('[sheet-read]',msg);}catch(e){} }
+function shNormH(v){ return String(v==null?'':v).toLowerCase().replace(/[^a-z0-9]/g,''); }
+function shIsBlank(v){ return v===undefined||v===null||v===''; }
+function shSerialDate(n){ return new Date(Date.UTC(1899,11,30)+Math.floor(n)*86400000).toISOString().slice(0,10); }
+function shNum(v){
+  if(shIsBlank(v))return '';
+  if(typeof v==='number')return isFinite(v)?v:'';
+  if(typeof v==='boolean')return v?1:0;
+  let t=String(v).trim().replace(/[\s\u00A0฿$%]/g,'').replace(/\u2212/g,'-');
+  if(t===''||/^#/.test(t))return '';
+  if(t.includes(',')&&t.includes('.'))t=t.replace(/,/g,'');
+  else if(/^[-+]?\d+,\d{1,2}$/.test(t))t=t.replace(',','.');
+  else t=t.replace(/,/g,'');
+  const n=Number(t);return isFinite(n)?n:v;
+}
+function shDate(v){
+  if(shIsBlank(v))return '';
+  if(typeof v==='number')return isFinite(v)?shSerialDate(v):'';
+  let t=String(v).trim().replace(/^'/,'');
+  let m=t.match(/^(\d{4})-(\d{2})-(\d{2})/); if(m)return m[1]+'-'+m[2]+'-'+m[3];
+  m=t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if(m){ let y=+m[3]; if(y>2400)y-=543; return String(y).padStart(4,'0')+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'); }
+  return t;
+}
+function shMonth(v){
+  if(shIsBlank(v))return '';
+  if(typeof v==='number')return isFinite(v)?shSerialDate(v).slice(0,7):'';
+  const t=String(v).trim().replace(/^'/,'');
+  const m=t.match(/^(\d{4})-(\d{2})/); if(m)return m[1]+'-'+m[2];
+  const d=shDate(t); return /^\d{4}-\d{2}-\d{2}$/.test(d)?d.slice(0,7):t;
+}
+function shTime(v){
+  if(shIsBlank(v))return '';
+  if(typeof v==='number'&&isFinite(v)){ const mins=Math.round((v-Math.floor(v))*1440)%1440; return String(Math.floor(mins/60)).padStart(2,'0')+':'+String(mins%60).padStart(2,'0'); }
+  const t=String(v).trim().replace(/^'/,''); const m=t.match(/^(\d{1,2}):(\d{2})(?::\d{2})?$/);
+  return m?m[1].padStart(2,'0')+':'+m[2]:t;
+}
+function shTs(v){
+  if(typeof v!=='number'||!isFinite(v))return shIsBlank(v)?'':String(v);
+  if(Number.isInteger(v))return shSerialDate(v);
+  return new Date(Math.round((v-25569)*86400000)).toISOString();
+}
+function shCoerce(v,type){
+  switch(type){
+    case 'id':return shIsBlank(v)?'':String(v).trim().replace(/^'/,'');
+    case 'num':return shNum(v);
+    case 'date':return shDate(v);
+    case 'month':return shMonth(v);
+    case 'time':return shTime(v);
+    case 'ts':return shTs(v);
+    default:return shIsBlank(v)?'':(typeof v==='string'?v:String(v));
+  }
+}
+/* values = raw 2D array from Sheets -> rows in the app's canonical column order */
+function shParse(t,values){
+  values=Array.isArray(values)?values:[];
+  const want=t.headers.map(shNormH),types=SYNC_COL_TYPES[t.key]||[];
+  let hr=-1,idx=null;
+  for(let i=0;i<Math.min(values.length,10);i++){
+    const row=(values[i]||[]).map(shNormH);
+    const hits=want.filter(w=>row.includes(w)).length;
+    if(row.includes('id')&&hits>=Math.ceil(want.length*0.6)){hr=i;idx=want.map(w=>row.indexOf(w));break;}
+  }
+  if(hr<0){ hr=0; idx=want.map((_,i)=>i); if(values.length)shWarn('nohdr|'+t.tab,'⚠️ แท็บ '+t.tab+': ไม่พบแถวหัวคอลัมน์ที่ถูกต้อง — อ่านตามตำแหน่งเดิม'); }
+  else{
+    if(hr>0)shWarn('hrow|'+t.tab,'ℹ️ แท็บ '+t.tab+': หัวคอลัมน์อยู่แถว '+(hr+1)+' — อ่านข้ามแถวด้านบนให้แล้ว');
+    const miss=t.headers.filter((h,k)=>idx[k]<0);
+    if(miss.length)shWarn('miss|'+t.tab,'⚠️ แท็บ '+t.tab+': ไม่พบคอลัมน์ '+miss.join(', '));
+    if(idx.some((j,k)=>j>=0&&j!==k))shWarn('moved|'+t.tab,'ℹ️ แท็บ '+t.tab+': ลำดับคอลัมน์ต่างจากเดิม — จับคู่ตามชื่อหัวคอลัมน์ให้แล้ว');
+  }
+  const rows=[];let skipped=0;
+  for(const r of values.slice(hr+1)){
+    if(!r||!r.some(c=>!shIsBlank(c)))continue;
+    const out=idx.map((j,k)=>shCoerce(j<0?'':r[j],types[k]||'text'));
+    if(!out[0]){skipped++;continue;}
+    rows.push(out);
+  }
+  if(skipped)shWarn('noid|'+t.tab,'⚠️ แท็บ '+t.tab+': ข้าม '+skipped+' แถวที่ไม่มี ID');
+  return rows;
+}
+
 /* อ่านทุกแท็บในคำขอเดียว (1 ครั้งเช็คแท็บ + 1 ครั้ง batchGet) แทนที่จะอ่านทีละแท็บ */
 function sameById(a,b){
   const A=listMap(a),B=listMap(b);if(A.size!==B.size)return false;
@@ -585,19 +687,19 @@ async function readAllRemote(token,sid,targets){
   const base=`https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sid)}`;
   const meta=await syncAllSheetsApi(token,base+'?fields=sheets.properties');
   const have=new Set((meta.sheets||[]).map(x=>x.properties.title));
-  for(const t of targets){ if(have.has(t.tab))_tabsOK.add(sid+'|'+t.tab); else await syncAllEnsureTab(token,sid,t.tab,t.headers); }
-  const qs=targets.map(t=>'ranges='+encodeURIComponent(t.tab+'!'+t.range)).join('&');
-  const got=await syncAllSheetsApi(token,`${base}/values:batchGet?${qs}`);
+  for(const t of targets){ if(have.has(t.tab))_tabsOK.add(sid+'|'+t.tab); else { shWarn('notab|'+t.tab,'⚠️ ไม่พบแท็บ '+t.tab+' ใน Sheet (มี: '+Array.from(have).join(', ')+') — สร้างแท็บใหม่ว่างให้ ถ้าเผลอเปลี่ยนชื่อแท็บ ให้ตั้งชื่อกลับ'); await syncAllEnsureTab(token,sid,t.tab,t.headers); } }
+  const qs=targets.map(t=>'ranges='+encodeURIComponent(t.tab+'!'+SHEET_READ_COLS)).join('&');
+  const got=await syncAllSheetsApi(token,`${base}/values:batchGet?${qs}&${SHEET_READ_QS}`);
   const vr=got.valueRanges||[];
   if(vr.length!==targets.length) throw new Error('batchGet ตอบกลับไม่ครบ');
   const out={};
-  targets.forEach((t,i)=>{out[t.key]=(vr[i].values||[]).slice(1).filter(r=>r[0]).map(t.fromRow);});
+  targets.forEach((t,i)=>{out[t.key]=shParse(t,vr[i].values).map(t.fromRow);});
   return out;
 }
 async function readRemote(token,sid,t){
   await syncAllEnsureTab(token,sid,t.tab,t.headers);
-  const got=await syncAllSheetsApi(token,`https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sid)}/values/${t.tab}!${t.range}`);
-  return (got.values||[]).slice(1).filter(r=>r[0]).map(t.fromRow);
+  const got=await syncAllSheetsApi(token,`https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sid)}/values/${encodeURIComponent(t.tab+'!'+SHEET_READ_COLS)}?${SHEET_READ_QS}`);
+  return shParse(t,got.values).map(t.fromRow);
 }
 async function writeRemote(token,sid,t,list){
   await syncAllEnsureTab(token,sid,t.tab,t.headers);
@@ -647,7 +749,14 @@ async function safeWriteRemote(token,sid,t,list,expectedRemote){
 }
 
 async function smartSyncOne(token,sid,t,prefetched){
-  const local=getLocal(t), base=getBase(t), remote=Array.isArray(prefetched)?prefetched:await readRemote(token,sid,t);
+  const local=getLocal(t), base0=getBase(t), remote=Array.isArray(prefetched)?prefetched:await readRemote(token,sid,t);
+  let base=base0;
+  /* Safety: Sheet tab came back EMPTY although it had data at the last sync (tab renamed/deleted/cleared).
+     Never treat that as "everything was deleted" -> would wipe local data. Ask first. */
+  if(!remote.length&&base0.length&&local.length){
+    if(confirm('แท็บ '+t.tab+' ใน Google Sheet ว่างเปล่า (เดิมมี '+base0.length+' รายการ)\n\nตกลง = ส่งข้อมูลในเครื่อง ('+local.length+' รายการ) ขึ้นไปใหม่\nยกเลิก = ข้ามโมดูลนี้ ไม่แตะข้อมูลใดๆ'))base=[];
+    else return {status:'conflict',count:0,remote};
+  }
   const L=listMap(local),R=listMap(remote),B=listMap(base);
   const merged=[];const conflicts=[];const ids=new Set([...L.keys(),...R.keys(),...B.keys()]);
   for(const id of ids){
