@@ -85,7 +85,8 @@
 .nt-sheet .nt-row input[type=checkbox]{width:18px;height:18px;vertical-align:middle}
 .nt-sheet textarea{min-height:220px}
 .nt-sheet small{line-height:1.35}
-</style></head>
+</style><link rel="stylesheet" href="../apple-ui.css">
+</head>
 <body>
 <div class="mff-app">
   <div class="mff-hero-wrap" style="padding-bottom:20px;border-radius:0 0 28px 28px">
@@ -118,7 +119,7 @@
 <input type="file" id="file" accept=".json,application/json" multiple hidden>
 <div class="nt-toast" id="toast"></div>
 
-<script src="../themes.js"></script>
+<script src="../themes.js"></script><script>(function(){try{if(localStorage.getItem('mff_theme_v1'))return;var mq=matchMedia('(prefers-color-scheme: dark)');var f=function(){document.documentElement.setAttribute('data-theme',mq.matches?'dark':'navy');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',mq.matches?'#12151C':'#072340');};f();document.addEventListener('DOMContentLoaded',f);if(mq.addEventListener)mq.addEventListener('change',f);}catch(e){}})();</script>
 <script>
 (function(){
 'use strict';

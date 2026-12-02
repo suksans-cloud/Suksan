@@ -147,7 +147,7 @@
 .mff-toggle.on span i{transform:translateX(20px)!important}
 .mff-auto-sync-row{cursor:pointer;touch-action:manipulation;}
 </style>
-<script src="../themes.js"></script>
+<script src="../themes.js"></script><script>(function(){try{if(localStorage.getItem('mff_theme_v1'))return;var mq=matchMedia('(prefers-color-scheme: dark)');var f=function(){document.documentElement.setAttribute('data-theme',mq.matches?'dark':'navy');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',mq.matches?'#12151C':'#072340');};f();document.addEventListener('DOMContentLoaded',f);if(mq.addEventListener)mq.addEventListener('change',f);}catch(e){}})();</script>
 <style id="mff-no-flash">html{overscroll-behavior-y:contain;touch-action:manipulation}button,a,[role=button],.back{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}button,[role=button],.back,.hm-menu a{-webkit-user-select:none;user-select:none}</style><script src="../icon-system.js"></script><style id="mff-sync-stable">
 /* v13: compact one-line module sync rows (like the System Status list) */
 .mff-sync-module-row{padding:5px 0!important;flex-wrap:nowrap!important;gap:6px!important;min-height:30px}
@@ -159,7 +159,8 @@
 .mff-sync-dir-btn,.mff-sync-bar-btn{min-height:40px;padding:10px 12px;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation}
 .mff-sync-all-btn,.mff-toggle,.mff-auto-sync-row{touch-action:manipulation}
 #autoSyncRow{min-height:44px}
-</style></head>
+</style><link rel="stylesheet" href="../apple-ui.css">
+</head>
 <body>
 
 <div class="mff-app" style="padding-bottom:20px">

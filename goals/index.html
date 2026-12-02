@@ -52,7 +52,8 @@
 /* compact v31 */
 .gl-sum{padding:9px 12px}.gl-card{margin:6px 14px 0;padding:8px 11px}.gl-st{min-height:26px}
 </style>
-<style id="mff-no-flash">html{overscroll-behavior-y:contain;touch-action:manipulation}button,a,[role=button],.back{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}button,[role=button],.back,.hm-menu a{-webkit-user-select:none;user-select:none}</style><script src="../icon-system.js"></script></head>
+<style id="mff-no-flash">html{overscroll-behavior-y:contain;touch-action:manipulation}button,a,[role=button],.back{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}button,[role=button],.back,.hm-menu a{-webkit-user-select:none;user-select:none}</style><script src="../icon-system.js"></script><link rel="stylesheet" href="../apple-ui.css">
+</head>
 <body>
 <div class="mff-app">
   <div class="mff-hero-wrap" style="padding-bottom:20px;border-radius:0 0 28px 28px">
@@ -73,7 +74,7 @@
 <button class="gl-fab" id="fab" type="button" aria-label="เพิ่มเป้าหมาย">+</button>
 <div class="gl-modal" id="modal"><div class="gl-sheet" id="sheet"></div></div>
 <div class="gl-toast" id="toast"></div>
-<script src="../themes.js"></script>
+<script src="../themes.js"></script><script>(function(){try{if(localStorage.getItem('mff_theme_v1'))return;var mq=matchMedia('(prefers-color-scheme: dark)');var f=function(){document.documentElement.setAttribute('data-theme',mq.matches?'dark':'navy');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',mq.matches?'#12151C':'#072340');};f();document.addEventListener('DOMContentLoaded',f);if(mq.addEventListener)mq.addEventListener('change',f);}catch(e){}})();</script>
 <script src="../goals-core.js"></script>
 <script>
 (function(){

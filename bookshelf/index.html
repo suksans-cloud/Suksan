@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="../shell.css">
 <script src="../data-safety.js"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
-<script src="../themes.js"></script>
+<script src="../themes.js"></script><script>(function(){try{if(localStorage.getItem('mff_theme_v1'))return;var mq=matchMedia('(prefers-color-scheme: dark)');var f=function(){document.documentElement.setAttribute('data-theme',mq.matches?'dark':'navy');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',mq.matches?'#12151C':'#072340');};f();document.addEventListener('DOMContentLoaded',f);if(mq.addEventListener)mq.addEventListener('change',f);}catch(e){}})();</script>
 <style>
 /* My bookshelf: ทุกแถว/สัญลักษณ์/เป้าหมายการอ่าน ขนาดกะทัดรัดเท่า Wish List */
 .mff-shelf{padding:10px 12px 8px}
@@ -50,7 +50,8 @@
 .mbk-online-actions a{font-size:12px;color:var(--primary);text-decoration:none}
 @media(min-width:760px){.mbk-online-results{grid-template-columns:repeat(2,minmax(0,1fr))}.mbk-online-card{min-height:128px}}
 </style>
-<style id="mff-no-flash">html{overscroll-behavior-y:contain;touch-action:manipulation}button,a,[role=button],.back{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}button,[role=button],.back,.hm-menu a{-webkit-user-select:none;user-select:none}</style><script src="../icon-system.js"></script></head>
+<style id="mff-no-flash">html{overscroll-behavior-y:contain;touch-action:manipulation}button,a,[role=button],.back{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}button,[role=button],.back,.hm-menu a{-webkit-user-select:none;user-select:none}</style><script src="../icon-system.js"></script><link rel="stylesheet" href="../apple-ui.css">
+</head>
 <body>
 
 <div class="mff-app" style="padding-bottom:20px">
