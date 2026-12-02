@@ -711,8 +711,7 @@ function render(){
   root.innerHTML=`
     <div class="mff-search-wrap">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <input id="bookSearch" class="mff-search-input" style="padding-right:88px" placeholder="ค้นหาหนังสือ / ผู้แต่ง / ISBN (Drive + ออนไลน์)..." autocomplete="off">
-      <button type="button" id="bookSearchGo" style="position:absolute;right:7px;top:50%;transform:translateY(-50%);border:0;border-radius:10px;padding:8px 12px;background:var(--primary);color:#fff;font:inherit;font-size:13px;cursor:pointer">ค้นหา</button>
+      <input id="bookSearch" class="mff-search-input" placeholder="ค้นหาหนังสือ / ผู้แต่ง / ISBN (Drive + ออนไลน์)..." autocomplete="off">
     </div>
     ${renderGoalCard()}
     ${renderWish()}
@@ -720,19 +719,14 @@ function render(){
   `;
   document.getElementById('bookBack')?.remove();
   const input=document.getElementById('bookSearch');
-  // Wait until the user explicitly submits; never search while composing Thai/IME text.
-  const startHomeSearch=()=>{
-    const term=input.value.trim();
-    if(!term) return;
+  input.addEventListener('input',()=>{
     clearTimeout(searchTimer);
-    lastBookSearchTerm=term;
-    view={mode:'search'};
-    doSearch(term);
-  };
-  document.getElementById('bookSearchGo').addEventListener('click',startHomeSearch);
-  input.addEventListener('keydown',e=>{
-    if(e.key==='Enter' && !e.isComposing && e.keyCode!==229){ e.preventDefault(); startHomeSearch(); }
+    const term=input.value;
+    searchTimer=setTimeout(()=>{
+      if(term.trim()){ view={mode:'search'}; doSearch(term); }
+    },450);
   });
+  input.addEventListener('keydown',e=>{ if(e.key==='Enter'){ clearTimeout(searchTimer); view={mode:'search'}; doSearch(input.value); } });
 
   wireShelfEvents();
   wireWish();
@@ -965,8 +959,7 @@ function renderSearchView(){
     </div>
     <div class="mff-search-wrap">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <input id="searchInput2" class="mff-search-input" style="padding-right:88px" placeholder="ค้นหาหนังสือ / ผู้แต่ง / ISBN (Drive + ออนไลน์)..." autocomplete="off">
-      <button type="button" id="searchInput2Go" style="position:absolute;right:7px;top:50%;transform:translateY(-50%);border:0;border-radius:10px;padding:8px 12px;background:var(--primary);color:#fff;font:inherit;font-size:13px;cursor:pointer">ค้นหา</button>
+      <input id="searchInput2" class="mff-search-input" placeholder="ค้นหาหนังสือ / ผู้แต่ง / ISBN (Drive + ออนไลน์)..." autocomplete="off">
     </div>
     <div class="mff-search-status" id="searchStatus" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>${searchResults.length?`พบ ${searchResults.length} รายการ${selCount?` • เลือกไว้ ${selCount} เล่ม`:''}`:'พิมพ์ชื่อหนังสือเพื่อค้นหา'}</span><button type="button" id="refreshBookSearch" style="border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:5px 8px;font:inherit;font-size:11px;color:var(--primary)">↻ อัปเดตข้อมูล</button></div>
     <section class="mbk-online-search">
@@ -1008,17 +1001,12 @@ function renderSearchView(){
   document.getElementById('refreshBookSearch').addEventListener('click',()=>doSearch(document.getElementById('searchInput2').value,true));
   const input2=document.getElementById('searchInput2');
   input2.value=lastBookSearchTerm || document.getElementById('bookSearch')?.value || input2.value;
-  const submitSearchView=()=>{
-    const term=input2.value.trim();
-    if(!term) return;
+  input2.addEventListener('input',()=>{
     clearTimeout(searchTimer);
-    lastBookSearchTerm=term;
-    doSearch(term);
-  };
-  document.getElementById('searchInput2Go').addEventListener('click',submitSearchView);
-  input2.addEventListener('keydown',e=>{
-    if(e.key==='Enter' && !e.isComposing && e.keyCode!==229){ e.preventDefault(); submitSearchView(); }
+    const term=input2.value;
+    searchTimer=setTimeout(()=>doSearch(term),450);
   });
+  input2.addEventListener('keydown',e=>{ if(e.key==='Enter'){ clearTimeout(searchTimer); doSearch(input2.value); } });
 
   root.querySelectorAll('[data-save-online]').forEach(btn=>{
     btn.addEventListener('click',()=>saveOnlineBookToWish(Number(btn.dataset.saveOnline)));
