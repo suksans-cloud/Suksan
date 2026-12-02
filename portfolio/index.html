@@ -1141,7 +1141,7 @@ main{padding-top:0 !important}
 #view-dashboard .panel:has(#allocLegend){padding:12px 14px}
 #view-dashboard .panel:has(#allocLegend) .panel-title{margin-bottom:6px}
 </style>
-<script src="../themes.js"></script>
+<script src="../themes.js"></script><script>(function(){try{if(localStorage.getItem('mff_theme_v1'))return;var mq=matchMedia('(prefers-color-scheme: dark)');var f=function(){document.documentElement.setAttribute('data-theme',mq.matches?'dark':'navy');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',mq.matches?'#12151C':'#072340');};f();document.addEventListener('DOMContentLoaded',f);if(mq.addEventListener)mq.addEventListener('change',f);}catch(e){}})();</script>
 <style id="mff-no-flash">html{overscroll-behavior-y:contain;touch-action:manipulation}button,a,[role=button],.back{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}button,[role=button],.back,.hm-menu a{-webkit-user-select:none;user-select:none}</style><script src="../icon-system.js"></script><style id="mff-pf-hero">
 .topbar.pf-hero{position:static!important;padding:calc(14px + env(safe-area-inset-top,0px)) 20px 10px!important;background:var(--bg)}
 .pf-back{display:inline-flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:600;opacity:.85;margin-bottom:6px;min-height:32px}
@@ -1152,16 +1152,22 @@ main{padding-top:0 !important}
 </style><style id="calc-dashboard-style">#calcDashboardPanel .calc-metric{padding:10px;border:1px solid var(--line,#e4e9e7);border-radius:12px;min-width:0}#calcDashboardPanel .calc-metric small{display:block;color:var(--ink-soft);font-size:11px;line-height:1.4}#calcDashboardPanel .calc-metric strong{display:block;font-size:clamp(15px,3.6vw,21px);font-weight:850;overflow-wrap:anywhere;margin-top:4px}#calcDashboardPanel .calc-allocation{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;background:var(--surface-2,rgba(120,130,125,.07));border-radius:9px;font-size:12px}#calcDashboardPanel .calc-allocation b{white-space:nowrap}</style>
 <style id="owner-fund-summary-style">
 #smartSummary{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 14px;width:100%;min-width:0;box-sizing:border-box}
-.owner-fund-summary-title{grid-column:1/-1;font-size:14px;font-weight:800;color:var(--ink);margin:0 0 1px}
+.owner-fund-summary-title{grid-column:1/-1;font-size:clamp(14px,3.8vw,17px);font-weight:800;color:var(--ink);line-height:1.35;margin:0 0 2px}
 .owner-fund-metrics{display:contents}
-.owner-fund-metric{min-width:0;max-width:100%;box-sizing:border-box;padding:10px 7px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 12px -8px rgba(15,91,77,.14)}
-.owner-fund-metric small{display:block;color:var(--ink-soft);font-size:clamp(9px,2.5vw,12.5px);line-height:1.35;margin-bottom:5px;overflow-wrap:anywhere}
-.owner-fund-metric strong{display:block;font-size:clamp(9px,2.7vw,18px);line-height:1.3;overflow-wrap:anywhere;word-break:break-word;color:var(--ink);font-weight:800}
+.owner-fund-metric{min-width:0;max-width:100%;box-sizing:border-box;padding:11px 12px;background:var(--surface);border:1px solid var(--line);border-radius:13px;box-shadow:0 2px 12px -8px rgba(15,91,77,.14)}
+.owner-fund-label{display:flex;align-items:center;gap:6px;margin-bottom:7px;min-width:0}
+.owner-fund-label span{display:grid;place-items:center;flex:0 0 23px;width:23px;height:23px;border-radius:8px;font-size:12px;font-weight:900}
+.owner-fund-label small{font-size:clamp(10.5px,2.8vw,12px);line-height:1.3;color:var(--ink-soft);font-weight:650;overflow-wrap:anywhere}
+.owner-fund-metric strong{display:block;font-size:clamp(12px,3.25vw,15.5px);line-height:1.3;overflow-wrap:anywhere;word-break:break-word;color:var(--ink);font-weight:850;font-variant-numeric:tabular-nums}
+.owner-fund-metric.t0 .owner-fund-label span{background:#DCEBFF;color:#2678C9}
+.owner-fund-metric.t1 .owner-fund-label span{background:#D9F5E8;color:#16845D}
+.owner-fund-metric.t2 .owner-fund-label span{background:#FFE1DC;color:#D65349}
+.owner-fund-metric.t3 .owner-fund-label span{background:#E9DFFF;color:#8055C8}
 .owner-fund-metric strong.positive{color:#159447!important}
-.owner-fund-metric strong.negative{color:#dc3545!important}
+.owner-fund-metric strong.negative{color:#D92D3E!important}
 .owner-fund-metric strong.neutral{color:var(--ink)!important}
 .owner-fund-wait{grid-column:1/-1;font-size:12px;color:var(--ink-soft);padding:5px 0}
-@media(max-width:560px){#smartSummary{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.owner-fund-metric{padding:8px 5px;border-radius:12px}.owner-fund-metric small{font-size:9px}.owner-fund-metric strong{font-size:clamp(9px,2.8vw,12px)}}
+@media(max-width:560px){#smartSummary{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.owner-fund-metric{padding:9px;border-radius:10px}.owner-fund-metric strong{font-size:clamp(13px,3.7vw,16px)}}
 </style>
 </head>
 <body>
@@ -1226,6 +1232,7 @@ main{padding-top:0 !important}
 
     <div class="panel">
       <p class="panel-title">สัดส่วนเงินลงทุนตามเจ้าของพอร์ต</p>
+      <div class="alloc-caption">ยอดลงทุน / เป้าหมาย • ป้าย % คือความคืบหน้าเทียบเป้าหมายของแต่ละคน</div>
       <div class="alloc-row">
         <div class="legend" id="allocLegend"></div>
       </div>
@@ -2153,8 +2160,9 @@ function renderSmartSummary(){
     const scope=currentOwnerFilter==='ALL'?'ภาพรวมทั้งหมด':'รายบุคคล: '+currentOwnerFilter;
     const money=v=>v==null?'—':Number(v).toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
     const tone=v=>Number(v)>0?'positive':Number(v)<0?'negative':'neutral';
-    const metric=(label,value,kind='money')=>`<div class="owner-fund-metric"><small>${label}</small><strong class="${(kind==='pnl'||kind==='pct')?tone(value):''}">${value==null?'—':kind==='pct'?Number(value).toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2})+'%':money(value)}</strong></div>`;
-    const metrics=(data)=>`<div class="owner-fund-metrics">${metric('เงินต้นสะสม',data?.invested)}${metric('มูลค่าปัจจุบัน',data?.value)}${metric('กำไร / ขาดทุน',data?.pnl,'pnl')}${metric('ผลตอบแทน',data?.returnPct==null?null:data.returnPct*100,'pct')}</div>`;
+    const icons=['฿','↗','⇅','%'];
+    const metric=(label,value,kind='money',i=0)=>`<div class="owner-fund-metric t${i}"><div class="owner-fund-label"><span>${icons[i]}</span><small>${label}</small></div><strong class="${(kind==='pnl'||kind==='pct')?tone(value):''}">${value==null?'—':kind==='pct'?Number(value).toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2})+'%':money(value)+' บาท'}</strong></div>`;
+    const metrics=(data)=>`<div class="owner-fund-metrics">${metric('เงินต้นสะสม',data?.invested,'money',0)}${metric('มูลค่าพอร์ตปัจจุบัน',data?.value,'money',1)}${metric('กำไร / ขาดทุนสุทธิ',data?.pnl,'pnl',2)}${metric('ผลตอบแทนรวม',data?.returnPct==null?null:data.returnPct*100,'pct',3)}</div>`;
     host.innerHTML=`<div class="owner-fund-summary-title">สรุปพอร์ตจาก Google Sheets (${scope})</div>${m?metrics(m):'<div class="owner-fund-wait">ไม่พบข้อมูลของบุคคลนี้ใน Calc_Dashboard</div>'}`;
   }
   const funds=scopedFunds();
@@ -2851,6 +2859,16 @@ function renderTable(){
     });
   });
 }
+function planMonthValue(f, year, month){
+  const yd=yearData(f,year,true);
+  const plan=yd.planMonths||{};
+  // Legacy/local data can contain actual monthly values in `months` while
+  // `planMonths` is an empty object. Use that legacy source until PlanMaster
+  // has supplied an actual monthly plan; do not show an all-blank detail view.
+  const hasPlan=Object.keys(plan).some(k=>Number(plan[k])!==0) || Object.keys(plan).length===12;
+  const source=hasPlan?plan:(yd.months||{});
+  return Number(source[month]??source[String(month)])||0;
+}
 function renderFundTableRow(f){
   const actual = fundActual(f);
   const target = fundTarget(f);
@@ -2861,7 +2879,7 @@ function renderFundTableRow(f){
   else badge = `<span class="badge badge-none">ยังไม่เริ่ม</span>`;
   const cells = MONTHS.map((m,i)=>{
     const monthIdx = i+1;
-    const val = yearData(f,selectedYear,true).planMonths?.[monthIdx] || 0;
+    const val = planMonthValue(f,selectedYear,monthIdx);
     return `<td><input class="cell-input privacy-number" type="number" step="1" data-fund="${f.id}" data-month="${monthIdx}" value="${val || ''}" placeholder="0"></td>`;
   }).join('');
   return `<tr data-row-fund="${f.id}">
@@ -2894,7 +2912,7 @@ function updateRowComputed(fundId){
 /* ================= FUND DETAIL ================= */
 function openFundDetail(fundId){
   const f=DATA.funds.find(x=>x.id===fundId); if(!f) return;
-  const yd=yearData(f,selectedYear,true); const vals=MONTHS.map((m,i)=>Number(yd.planMonths?.[i+1])||0);
+  const yd=yearData(f,selectedYear,true); const vals=MONTHS.map((m,i)=>planMonthValue(f,selectedYear,i+1));
   const actual=vals.reduce((a,b)=>a+b,0), target=Number(yd.target)||0, pct=target?(actual/target)*100:0;
   document.getElementById('detailOwner').textContent='พอร์ตของ '+f.owner;
   document.getElementById('detailName').textContent=planDisplayName(f,selectedYear);
@@ -3185,7 +3203,7 @@ async function importPlanFromMaster(){
     selectedYear=selectedYear||new Date().getFullYear();
     renderAll();
     showToast(`ดึงแผนรายเดือนจาก Master แล้ว • ปี ${selectedYear+543}`);
-  }catch(e){console.error(e);showToast('ดึงแผนจาก Master ไม่สำเร็จ');}
+  }catch(e){console.error(e);showToast('ดึงแผนจาก Master ไม่สำเร็จ: '+(e?.message||'ตรวจสอบการเชื่อมต่อ'));}
 }
 document.getElementById('importMasterBtn')?.addEventListener('click', importPlanFromMaster);
 
@@ -4941,6 +4959,169 @@ renderAll();
   document.querySelectorAll('.bn-item[data-view="retirement"]').forEach(btn=>{
     btn.addEventListener('click',()=>setTimeout(()=>{loadLatestRetirement();renderModel();runSimulation();},0));
   });
+})();
+</script>
+
+<style id="mff-apple-ui">
+/* ===== Apple-style UI layer (Portfolio only) — light + dark =====
+   Rides on the shared theme variables, so it follows MFFTheme (navy/dark/…) */
+html[data-theme="navy"]{--bg:#F2F2F7;--surface:#fff;--ink:#1C1C1E;--ink-soft:#6C6C70;--ink-faint:#8E8E93;--line:rgba(60,60,67,.14);--a-accent:#0A7AFF;--a-pos:#1E9E4A;--a-neg:#E0303F;--a-fill:rgba(118,118,128,.12);--a-seg-on:#fff;--a-tag-fg:#13795B;--a-tag-bg:rgba(53,169,142,.14);--shadow-card:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.05)}
+html[data-theme="dark"]{--a-accent:#0A84FF;--a-pos:#30D158;--a-neg:#FF6B6B;--a-fill:rgba(255,255,255,.08);--a-seg-on:rgba(255,255,255,.18);--a-tag-fg:#6FE0BF;--a-tag-bg:rgba(53,169,142,.2);--line:rgba(255,255,255,.1)}
+html:not([data-theme="navy"]):not([data-theme="dark"]){--a-accent:var(--primary-light);--a-pos:#1E9E4A;--a-neg:#E0303F;--a-fill:rgba(118,118,128,.12);--a-seg-on:var(--surface);--a-tag-fg:#13795B;--a-tag-bg:rgba(53,169,142,.14)}
+html body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Noto Sans Thai','Prompt',sans-serif;font-variant-numeric:tabular-nums;padding-bottom:calc(88px + env(safe-area-inset-bottom,0px));transition:background .25s ease,color .25s ease}
+html body strong,html body .num,html body td,html body .privacy-number{font-variant-numeric:tabular-nums}
+
+/* top / large title */
+html body .pf-back{color:var(--a-accent);opacity:1;min-height:44px;font-weight:500}
+html body .pf-eyebrow{color:var(--ink-faint);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+html body .pf-title{font-size:26px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+html body .topbar.pf-hero .last-updated{color:var(--ink-faint);font-weight:500;font-size:12px}
+
+/* cards */
+html body .panel{border-radius:20px;padding:16px;box-shadow:var(--shadow-card);border:0}
+html body .panel-title{font-size:15px;font-weight:700;margin:0 0 4px;letter-spacing:-.005em}
+html body .alloc-caption{font-size:11.5px;color:var(--ink-faint);margin:0 0 12px;line-height:1.4}
+
+/* hero: allocation card -> same surface as every other card */
+html body .panel.asset-allocation-panel{background:var(--surface)!important;color:var(--ink);box-shadow:var(--shadow-card)}
+html body .asset-allocation-panel::after{display:none}
+html body .asset-allocation-head{padding:16px 16px 6px;align-items:flex-start}
+html body .panel.asset-allocation-panel .asset-allocation-head .panel-title,html body .panel.asset-allocation-panel .panel-title{font-size:17px;line-height:1.3;font-weight:700;color:var(--ink)!important}
+html body .asset-allocation-heading{flex:1 1 0;min-width:0}
+html body .asset-total-box{flex:none}
+html body .asset-allocation-sub{font-size:12px;line-height:1.4;color:var(--ink-faint)}
+html body .asset-total-box{background:var(--bg);border:0;border-radius:16px;padding:10px 14px;min-width:112px;color:var(--ink-faint);font-size:11px;font-weight:600;white-space:nowrap}
+html body .asset-total-box strong{color:var(--ink);font-size:clamp(18px,5.2vw,26px);font-weight:700;letter-spacing:-.01em}
+html body .calc-inline-refresh{position:relative;display:inline-grid;place-items:center;width:32px;height:32px;margin-top:6px;padding:0;border:0;border-radius:50%;background:var(--surface);color:var(--a-accent);font-size:0;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.12);transition:transform .2s ease}
+html body .calc-inline-refresh::before{content:"\21BB";font-size:17px;line-height:1}
+html body .calc-inline-refresh::after{content:"";position:absolute;inset:-6px}
+html body .calc-inline-refresh:active{transform:rotate(180deg) scale(.92)}
+html body .asset-donut::after{background:var(--surface);box-shadow:none}
+html body .asset-donut{box-shadow:none}
+html body .asset-donut-label{display:none!important}
+html body .asset-donut-center strong{color:var(--ink);font-size:20px;font-weight:700}
+html body .asset-donut-center span{color:var(--ink-faint);font-size:11px}
+html body .asset-legend-item{border-bottom:.5px solid var(--line);padding:10px 0}
+html body .asset-legend-name{color:var(--ink);font-size:14px;font-weight:600}
+html body .asset-legend-name small{color:var(--a-tag-fg);background:var(--a-tag-bg);font-size:10px;font-weight:600}
+html body .asset-legend-money{color:var(--ink-soft);font-size:13px;font-weight:500}
+html body .asset-legend-pct{color:var(--ink);font-size:14px;font-weight:700}
+html body .asset-empty{color:var(--ink-faint)}
+html body .calc-inline-summary{border-top:.5px solid var(--line);margin:4px 16px 0;padding:14px 0 16px}
+html body .calc-inline-summary-head{color:var(--ink);font-size:15px;font-weight:700}
+html body .calc-inline-summary-head small{color:var(--ink-faint);font-size:11px;opacity:1}
+html body .calc-inline-metric,html body .owner-fund-metric{background:var(--bg);border:0;border-radius:14px;padding:12px;box-shadow:none}
+html body .owner-fund-metric{background:var(--surface);box-shadow:var(--shadow-card)}
+html body .calc-inline-label small,html body .owner-fund-label small{color:var(--ink-soft);font-size:12px;font-weight:500}
+html body .calc-inline-metric strong,html body .owner-fund-metric strong{color:var(--ink);font-size:clamp(15px,4.3vw,18px);font-weight:700}
+html body .calc-inline-metric strong.calc-value-neutral,html body .owner-fund-metric strong.neutral{color:var(--ink)!important}
+html body .calc-inline-metric strong.calc-value-positive,html body .owner-fund-metric strong.positive{color:var(--a-pos)!important}
+html body .calc-inline-metric strong.calc-value-negative,html body .owner-fund-metric strong.negative{color:var(--a-neg)!important}
+html body .owner-fund-summary-title{font-size:15px;font-weight:700}
+@media(max-width:560px){
+ html body .asset-allocation-head{gap:8px}
+ html body .asset-allocation-head .panel-title{font-size:16px}
+ html body .asset-allocation-sub{font-size:11px}
+ html body .asset-total-box{min-width:100px;padding:9px 12px;font-size:10px}
+ html body .asset-allocation-body{padding:4px 14px 12px;gap:14px}
+ html body .asset-legend-name{font-size:13px!important;font-weight:600}
+ html body .asset-legend-pct{font-size:13px!important;font-weight:700}
+ html body .asset-legend-money{font-size:12.5px!important;font-weight:500!important;color:var(--ink-soft)}
+ html body .asset-legend-name small{font-size:9.5px!important;padding:2px 7px;max-width:none!important}
+ html body .asset-legend-item{padding:8px 0!important;gap:0 6px!important}
+ html body .calc-inline-metric,html body .owner-fund-metric{padding:11px}
+ html body .calc-inline-metric strong,html body .owner-fund-metric strong{font-size:clamp(15px,4.3vw,18px)}
+ html body .calc-inline-label small,html body .owner-fund-label small{font-size:11.5px}
+}
+
+/* watch rows */
+html body .market-ticker-head{background:var(--surface);border-bottom:.5px solid var(--line)}
+html body .market-ticker-wrap{background:var(--surface)}
+html body .market-ticker-row{border-bottom:.5px solid var(--line)}
+html body .market-ticker-row:before{background:linear-gradient(90deg,var(--surface),transparent)}
+html body .market-ticker-row:after{background:linear-gradient(270deg,var(--surface),transparent)}
+html body .market-ticker-item{border-right:.5px solid var(--line)}
+html body .market-ticker-item .group{background:var(--a-fill);color:var(--ink-soft)}
+html body .market-ticker-title{color:var(--ink);font-size:13px}
+html body .market-ticker-item .ticker{color:var(--ink)}
+html body .market-ticker-item.up .chg,html body .market-ticker-item.up .dot{color:var(--a-pos)}
+html body .market-ticker-item.down .chg{color:var(--a-neg)}
+html body .market-panel.mff-empty .market-ticker-wrap{display:none}
+html body .market-panel.mff-empty .market-ticker-head{border-bottom:0}
+html body .market-ticker-row.mff-row-empty{display:none}
+
+/* tax tracker (RMF / ESG) */
+html body .mtx-panel{background:var(--surface);border:0;border-radius:20px;box-shadow:var(--shadow-card);color:var(--ink)}
+html body .mtx-tax-body{border-top:.5px solid var(--line)}
+html body .mtx-owner,html body .mtx-set{background:var(--bg);border:0;box-shadow:none}
+html body .mtx-inputs input,html body .mtx-inputs select{background:var(--surface);color:var(--ink);border:.5px solid var(--line)}
+html body .mtx-line{border-top:.5px solid var(--line)}
+html body .mtx-bar{background:var(--a-fill)}
+html body .mtx-save{background:var(--a-tag-bg);color:var(--a-tag-fg);border:0}
+html body .mtx-module-icon{background:var(--a-fill)}
+
+/* owner share card */
+html body #allocLegend .legend-item,html body .legend-item:not(:last-child){border-bottom:.5px solid var(--line)}
+html body #allocLegend .legend-item:last-child{border-bottom:0}
+html body .legend-name{color:var(--ink);font-weight:600}
+html body .legend-name small{color:var(--ink-faint);font-weight:500}
+html body .legend-val{font-weight:700;color:var(--ink)}
+html body .pct-chip,html body .pct-chip.low,html body .pct-chip.mid,html body .pct-chip.high{background:var(--a-fill);color:var(--ink-soft);font-weight:600;border:0}
+html body .pct-chip.met{background:var(--a-tag-bg);color:var(--a-tag-fg)}
+
+/* owner filter -> segmented control */
+html body .filters{background:var(--a-fill);padding:2px;border-radius:12px;gap:0;margin-top:16px;overflow-x:auto;scrollbar-width:none}
+html body .filters::-webkit-scrollbar{display:none}
+html body .pill{flex:1 0 auto;min-height:40px;border:0;background:transparent;color:var(--ink);border-radius:10px;padding:8px 16px;font-size:14px;font-weight:500;transition:background .2s ease,box-shadow .2s ease}
+html body .pill.active{background:var(--a-seg-on);color:var(--ink);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.16)}
+
+/* bottom nav: iOS blur bar */
+html body .bottom-nav{background:var(--surface);border-top:.5px solid var(--line);box-shadow:none}
+@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
+ html body .bottom-nav{background:color-mix(in srgb,var(--surface) 80%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+}
+html body .bn-item{min-height:44px;font-weight:500;color:var(--ink-faint);transition:color .2s ease,transform .15s ease}
+html body .bn-item.active{color:var(--a-accent);font-weight:600}
+html body .bn-item:active{transform:scale(.94)}
+html body .tool-btn{min-height:36px}
+
+/* motion */
+@keyframes mffFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes mffPop{0%{opacity:.35;transform:translateY(3px)}100%{opacity:1;transform:none}}
+html body main>section:not([hidden]){animation:mffFade .28s ease}
+html body .mff-pop{animation:mffPop .35s ease}
+@media(prefers-reduced-motion:reduce){html body main>section:not([hidden]),html body .mff-pop{animation:none}html body *{transition:none!important}}
+</style>
+<script id="mff-apple-ui-js">
+(function(){
+ /* ซ่อนแถบ ETF/STOCK WATCH ที่ยังไม่มีข้อมูล */
+ var wrap=document.getElementById('marketTickerWrap');
+ if(wrap){
+  var busy=false;
+  var upd=function(){
+   busy=false;
+   var rows=wrap.querySelectorAll('.market-ticker-row'),all=true;
+   rows.forEach(function(r){
+    var cards=r.querySelectorAll('[data-market]');
+    var has=Array.prototype.some.call(cards,function(c){return !c.classList.contains('na');});
+    r.classList.toggle('mff-row-empty',!has);
+    if(has)all=false;
+   });
+   var p=wrap.closest('.market-panel');if(p)p.classList.toggle('mff-empty',all);
+  };
+  var sched=function(){if(!busy){busy=true;requestAnimationFrame(upd);}};
+  new MutationObserver(sched).observe(wrap,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+  sched();
+ }
+ /* animation สั้นๆ ตอนตัวเลขเปลี่ยน */
+ ['assetAllocationTotal','assetAllocationCenter','calcDashboardMetrics','smartSummary'].forEach(function(id){
+  var el=document.getElementById(id);if(!el)return;
+  var first=true;
+  new MutationObserver(function(){
+   if(first){first=false;}
+   el.classList.remove('mff-pop');void el.offsetWidth;el.classList.add('mff-pop');
+  }).observe(el,{childList:true,characterData:true,subtree:true});
+ });
 })();
 </script>
 
