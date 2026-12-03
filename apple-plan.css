@@ -1,0 +1,75 @@
+/* =====================================================================
+   Apple UI — My Plan & My Tools
+   โหลดต่อจาก apple-ui.css เฉพาะหน้า my-plan/ และ tools/
+   ปรับ header / การ์ด / ปุ่ม / ช่องกรอก ให้สอดคล้องกับหน้าหลักของแอป
+   ===================================================================== */
+
+/* ---------- header: แบบเดียวกับ My Money (เรียบ ไม่มีแถบสี/มุมโค้งล่าง) ---------- */
+html body .hero{background:transparent!important;color:var(--ink)!important;box-shadow:none!important;border-radius:0!important;padding:calc(14px + env(safe-area-inset-top,0px)) 20px 6px!important}
+html body .hero .top{display:block}
+html body .hero .back{all:unset;display:inline-flex;align-items:center;gap:4px;color:var(--a-accent,#0A7AFF);font:500 16px 'Noto Sans Thai',sans-serif;cursor:pointer;padding:6px 0;margin-bottom:10px;opacity:1}
+html body .hero .back::after{content:"หน้าแรก"}
+html body .hero .back{font-size:0}
+html body .hero .back::before{content:"";width:10px;height:10px;border-left:2.4px solid currentColor;border-bottom:2.4px solid currentColor;transform:rotate(45deg);margin:0 4px 0 3px}
+html body .hero .back::after{font-size:16px;font-weight:500}
+html body .hero .eyebrow{margin:0;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);background:none;-webkit-background-clip:border-box;background-clip:border-box}
+html body .hero h1{margin:2px 0 4px;font-size:27px;line-height:1.25;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+html body .hero p:last-child:not(.eyebrow){margin:0;font-size:13px;line-height:1.55;color:var(--ink-soft);opacity:1}
+html body .wrap{margin-top:8px!important}
+
+/* ---------- การ์ด / พาเนล ---------- */
+html body .panel,html body .mpt-card,html body .chartcard{border:0!important;border-radius:20px!important;background:var(--surface);box-shadow:var(--shadow-card,0 1px 3px rgba(0,0,0,.06))!important}
+html body .panel{padding:16px}
+html body .panel h2{font-size:18px;font-weight:700;color:var(--ink)}
+html body .chartcard{border-radius:16px!important;box-shadow:none!important;background:var(--a-fill,rgba(118,118,128,.1))}
+html body .results{background:var(--a-fill,rgba(118,118,128,.1))!important;border:0!important;border-radius:16px!important;box-shadow:none!important;color:var(--ink)}
+html body .results .big,html body .big{color:var(--a-accent,#0A7AFF)}
+html body .resultrow{border-top:.5px solid var(--line)}
+html body .positive{color:var(--a-pos,#1E9E4A)}
+html body .negative{color:var(--a-neg,#E0303F)}
+
+/* ---------- เมนูไอคอน (รูปแบบเดียวกับกริดหน้าหลัก: สี่เหลี่ยมมน) ---------- */
+html body .menu button{border:0;border-radius:16px;background:transparent;box-shadow:none}
+html body .menu button.active{background:var(--a-fill,rgba(118,118,128,.1));border:0;box-shadow:none}
+html body .menu.menu-grid .ico,html body .ico{border-radius:18px!important;box-shadow:none!important;border:0!important}
+html body .menu.menu-grid .ico{width:60px;height:60px;min-width:60px;min-height:60px}
+html body .menu .badge,html body .menu .new,html body .menu-grid .new,html body .menu-grid .badge,html body .menu button .tag{background:var(--a-accent,#0A7AFF)!important;color:#fff!important;box-shadow:none!important}
+
+/* ---------- ปุ่ม ---------- */
+html body .primary,html body .mpt-btn.p{background:var(--a-accent,#0A7AFF)!important;color:#fff!important;border:0!important;border-radius:12px!important;min-height:46px;font-weight:600;box-shadow:none!important}
+html body .secondary,html body .mpt-btn{background:var(--a-fill,rgba(118,118,128,.12))!important;color:var(--a-accent,#0A7AFF)!important;border:0!important;border-radius:12px!important;min-height:44px;font-weight:600}
+html body .pill{background:var(--a-fill,rgba(118,118,128,.12));color:var(--ink-soft);border:0}
+
+/* ---------- แท็บย่อยของเครื่องมือ (segmented) ---------- */
+html body .mpt-sub{background:var(--a-fill,rgba(118,118,128,.12));border-radius:12px;padding:3px;gap:2px}
+html body .mpt-sub button,html body .mpt-chip{border:0;background:transparent;color:var(--ink-soft);border-radius:10px;min-height:36px;font-weight:600}
+html body .mpt-sub button.active,html body .mpt-chip.active{background:var(--a-seg-on,#fff);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+html body .mpt-out,html body .mpt-res{color:var(--ink)}
+html body .mpt-disp{background:var(--a-fill,rgba(118,118,128,.1));border:0}
+html body .mpt-k{border:0;background:var(--a-fill,rgba(118,118,128,.12));border-radius:14px}
+html body .mpt-swap button{background:var(--a-fill,rgba(118,118,128,.12));color:var(--a-accent,#0A7AFF)}
+
+/* ---------- ช่องกรอก ---------- */
+html body input,html body select,html body .mpt-in,html body .mpt-sel{border:.5px solid var(--line);border-radius:12px;background:var(--surface);min-height:46px}
+html body .fund-table-wrap{border:0;border-radius:14px;background:var(--a-fill,rgba(118,118,128,.08))}
+
+/* ---------- การ์ดเมนูหลัก + ป้าย "ใหม่" ---------- */
+html body nav.menu.menu-grid{border:0!important;border-radius:20px!important;background:var(--surface)!important;box-shadow:var(--shadow-card,0 1px 3px rgba(0,0,0,.06))!important}
+html body .menu-title{color:var(--ink)!important;font-weight:700}
+html body .menu-title small{color:var(--ink-faint)!important}
+html body .menu.menu-grid button.tag-new .ico:after{background:var(--a-accent,#0A7AFF)!important;box-shadow:0 0 0 2px var(--surface)!important}
+html body .mpt-k.eq,html body .mpt-k.equal,html body .mpt-k.p{background:var(--a-accent,#0A7AFF)!important;color:#fff!important}
+html body .mpt-k.op{color:var(--a-accent,#0A7AFF)}
+
+/* ---------- รายละเอียดย่อย ---------- */
+html body .layout>.results{width:100%;max-width:100%;flex:1 1 100%;align-self:stretch}
+html body .mpf-chip{border:0;border-radius:14px;background:var(--a-fill,rgba(118,118,128,.12));color:var(--a-accent,#0A7AFF)}
+html body .mpf-chip.done{background:color-mix(in srgb,var(--a-pos,#1E9E4A) 14%,transparent);color:var(--a-pos,#1E9E4A)}
+
+/* ---------- ปุ่มหลักของโมดูลย่อย (เกษียณ / คลังเสบียง / ปลดหนี้ ฯลฯ) ---------- */
+html body .ret-btn.primary,html body .sp-btn,html body .sp-btn.p,html body .sp-btn.primary,html body .mp-primary,html body .mp3-btns button.primary,html body .mp3-btns button:first-child{background:var(--a-accent,#0A7AFF)!important;color:#fff!important;border:0!important;border-radius:12px!important;box-shadow:none!important}
+html body .ret-btn.ghost{background:var(--a-fill,rgba(118,118,128,.12))!important;color:var(--a-accent,#0A7AFF)!important;border:0!important}
+html body .ret-hero{border:0!important;border-radius:20px!important;box-shadow:var(--shadow-card,0 1px 3px rgba(0,0,0,.06))!important;background:var(--surface)!important}
+html body .ret-hero .ret-kicker,html body .ret-hero .ret-sub{color:var(--ink-faint)!important}
+html body .ret-hero .ret-title{color:var(--ink)!important}
+html body .ret-stat{border:0!important;background:var(--a-fill,rgba(118,118,128,.1))!important;border-radius:14px!important}
