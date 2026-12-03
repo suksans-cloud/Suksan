@@ -1918,7 +1918,7 @@ function updateLastUpdated(){
   }
   const d=new Date(ts);
   el.textContent='อัปเดตล่าสุด: '+d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})+' • '+d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' น.';
-  el.textContent+=' · v89';
+  el.textContent+=' · v90';
 }
 function saveData(data){
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
@@ -4822,7 +4822,8 @@ html body .asset-legend-name{font-size:10px!important}
 html body .asset-legend-name small{font-size:7px!important}
 html body .asset-legend-money{font-size:9.5px!important}
 html body .asset-legend-pct{font-size:10px!important}
-html body .pill{min-height:36px!important;padding:6px 12px!important;font-size:13.5px!important}
+html body .pill{min-height:36px!important;padding:6px 4px!important;font-size:13.5px!important;flex:1 0 auto!important;text-align:center;white-space:nowrap;letter-spacing:-.2px}
+html body .filters{padding:2px!important;gap:0!important}
 html body .asset-allocation-body{grid-template-columns:124px minmax(0,1fr)!important;column-gap:14px!important}
 html body .asset-donut-wrap{width:124px!important}
 html body .asset-donut{width:120px!important;height:120px!important}
