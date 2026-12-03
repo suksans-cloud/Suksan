@@ -67,6 +67,56 @@ html body .mff-app>*,html body main{animation:mffFadeIn .3s ease both}
 @media(prefers-reduced-motion:reduce){html body .mff-app>*,html body main{animation:none}html body *{transition:none!important}}
 
 /* dark: fixes for blocks that hard-code light fills */
-html[data-theme="dark"] body .mff-sheet-head.summary{background:var(--surface-3);color:var(--ink)}
 html[data-theme="dark"] body .mff-control-strip{background:var(--surface);border:.5px solid var(--line)}
 html[data-theme="dark"] body .hm-card{background:linear-gradient(135deg,#1E3B73,#122244)}
+
+/* ===== My Money + shared "records" components ===== */
+html body .mff-hero-wrap{border-radius:0;box-shadow:none}
+html body .mff-sheet,html body .mff-money-section,html body .mff-money-hub-tile{border:0!important;border-radius:20px;box-shadow:var(--shadow-card)!important}
+html body .mff-sheet-head,html body .mff-sheet-head.income,html body .mff-sheet-head.fixed,html body .mff-sheet-head.variable,html body .mff-sheet-head.summary{display:flex;align-items:center;justify-content:flex-start;gap:8px;background:transparent;color:var(--ink);font-size:13px;font-weight:700;padding:14px 16px 8px;border-bottom:0}
+html body .mff-sheet-head::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--ink-faint)}
+html body .mff-sheet-head.income::before{background:var(--income)}
+html body .mff-sheet-head.fixed::before{background:var(--expense)}
+html body .mff-sheet-head.variable::before{background:var(--invest)}
+html body .mff-sheet-head.summary::before{background:var(--a-accent)}
+html body .mff-sheet-row{padding:12px 16px;border-bottom:.5px solid var(--line)}
+html body .mff-sheet-row:last-child{border-bottom:0}
+html body .mff-sheet-row .nm{color:var(--ink-soft);font-weight:500}
+html body .mff-sheet-row.total .nm{color:var(--ink);font-weight:600}
+html body .mff-sheet-row.total .amt.neg{color:var(--a-neg)}
+html body .mff-sheet-row.total .amt.pos{color:var(--a-pos)}
+html body .mff-money-view-row,html body .mff-money-view-row2,html body .mff-field-row{border-bottom:.5px solid var(--line)}
+html body .mff-money-section-total{border-top:.5px solid var(--line)}
+
+/* KPI tiles */
+html body .mff-money-tab,html body .mff-money-tab.income,html body .mff-money-tab.expense,html body .mff-money-tab.balance{border:0;border-radius:16px;background:var(--surface);box-shadow:var(--shadow-card);padding:12px 6px}
+html body .mff-money-tab .t-lbl{font-size:11px;font-weight:600;color:var(--ink-faint);margin-bottom:3px}
+html body .mff-money-tab .t-amt{font-size:15px;font-weight:700;color:var(--ink)}
+html body .mff-money-tab.income .t-amt{color:var(--a-pos)}
+html body .mff-money-tab.expense .t-amt{color:var(--a-neg)}
+html body .mff-money-tab.balance .t-amt.pos{color:var(--a-pos)}
+html body .mff-money-tab.balance .t-amt.neg{color:var(--a-neg)}
+
+/* date navigation */
+html body .mff-month-nav button{border:0!important;background:var(--surface);color:var(--a-accent);box-shadow:var(--shadow-card)}
+html body .mff-month-nav .label{font-size:16px;font-weight:600}
+
+/* buttons */
+html body .mff-edit-trigger,html body .mff-btn-primary{background:var(--a-accent);color:#fff;border:0;border-radius:12px;min-height:48px;font-weight:600}
+html body .mff-btn-ghost{background:var(--a-fill);color:var(--a-accent);border:0;border-radius:12px;min-height:48px;font-weight:600}
+html body .mff-banner button{background:var(--a-accent);border-radius:10px;min-height:36px;font-weight:600}
+html body .mff-sync-bar-btn,html body .mff-sync-dir-btn{border:0!important;background:var(--surface);color:var(--a-accent);box-shadow:var(--shadow-card);font-weight:600}
+html body .mff-modal-add-row,html body .mff-money-add-btn{border:.5px dashed var(--ink-faint);color:var(--a-accent);font-weight:600}
+html body .mff-money-line-row .money-remove,html body .mff-money-line-row2 .money-remove{background:rgba(224,48,63,.12);color:var(--a-neg)}
+
+/* banners / bars */
+html body .mff-banner{background:rgba(255,159,10,.14);border:0;color:#8A5A00}
+html[data-theme="dark"] body .mff-banner{color:#FFD27A}
+html body .mff-sync-bar{background:var(--a-fill);border:0;color:var(--ink-soft)}
+
+/* edit popup */
+html body .mff-modal-section-head,html body .mff-modal-section-head.income,html body .mff-modal-section-head.fixed,html body .mff-modal-section-head.variable{background:var(--a-fill);color:var(--ink-soft);font-size:12px;font-weight:700}
+html body .mff-modal-row{border-bottom:.5px solid var(--line)}
+html body .mff-modal-live-summary{border-top:.5px solid var(--line)}
+html body .mff-modal-row input,html body .mff-modal-row-daily input.edit-amt,html body .mff-modal-row-daily input.edit-note,html body .mff-field-row input,html body .mff-field-row select,html body .mff-field-row textarea,html body .mff-money-line-row select,html body .mff-money-line-row input.money-amount,html body .mff-money-line-row2 select,html body .mff-money-line-row2 .amt-field input{border:.5px solid var(--line);background:var(--surface);color:var(--ink)}
+html body .mff-money-hub-tile .ic{background:var(--a-fill);color:var(--a-accent)}

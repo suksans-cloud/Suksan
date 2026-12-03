@@ -1157,6 +1157,7 @@ main{padding-top:0 !important}
       </div>
     </div>
 
+    <div class="filters" id="ownerFilters"></div>
     <div class="panel">
       <p class="panel-title">สัดส่วนเงินลงทุนตามเจ้าของพอร์ต</p>
       <div class="alloc-caption">ยอดลงทุน / เป้าหมาย • ป้าย % คือความคืบหน้าเทียบเป้าหมายของแต่ละคน</div>
@@ -1165,7 +1166,6 @@ main{padding-top:0 !important}
       </div>
     </div>
 
-    <div class="filters" id="ownerFilters"></div>
     <div class="summary-grid" id="smartSummary"></div>
     <div class="notice-list" id="smartNotices"></div>
 
@@ -1918,7 +1918,7 @@ function updateLastUpdated(){
   }
   const d=new Date(ts);
   el.textContent='อัปเดตล่าสุด: '+d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})+' • '+d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' น.';
-  el.textContent+=' · v78';
+  el.textContent+=' · v89';
 }
 function saveData(data){
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
@@ -2213,6 +2213,15 @@ function publishPlanFeed(){
 }
 function renderTaxTracker(){
   const panel=document.getElementById('taxTrackerPanel'); if(!panel||!window.MFFSettings) return;
+  /* never rebuild the panel while the user is typing in it (that closed the card + keyboard) */
+  const isField=el=>!!el&&/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)&&panel.contains(el);
+  if(isField(document.activeElement)){ panel._mtxPending=true; return; }
+  panel._mtxPending=false;
+  if(!panel._mtxBound){
+    panel._mtxBound=true;
+    panel.addEventListener('focusout',()=>setTimeout(()=>{ if(panel._mtxPending&&!isField(document.activeElement)) renderTaxTracker(); },300));
+    panel.addEventListener('toggle',e=>{ if(e.target.classList.contains('mtx-tax')) panel._mtxOpen=e.target.open; if(e.target.classList.contains('mtx-set')) panel._mtxSetOpen=e.target.open; },true);
+  }
   const Y=new Date().getFullYear(), curM=new Date().getMonth()+1;
   const plan=MFFSettings.get('taxPlan',{})||{};
   const P={pct:Number(plan.pct)||30,rmfCap:Number(plan.rmfCap)||500000,esgCap:Number(plan.esgCap)||300000,owners:plan.owners||{}};
@@ -2241,7 +2250,8 @@ function renderTaxTracker(){
       ${o.rmf.plan>0?line('RMF',o.rmf,rmfCap):''}${o.esg.plan>0?line('Thai ESG',o.esg,esgCap):''}
       ${saved>0?`<div class="mtx-save">ประหยัดภาษีโดยประมาณถ้าซื้อตามแผน ≈ <b>${baht0(saved)}</b></div>`:''}</div>`;
   }).join('');
-  const settingsOpen=panel.querySelector('.mtx-set')?.open;
+  const settingsOpen=panel.querySelector('.mtx-set')?panel.querySelector('.mtx-set').open:!!panel._mtxSetOpen;
+  const taxOpen=panel.querySelector('.mtx-tax')?panel.querySelector('.mtx-tax').open:!!panel._mtxOpen;
   panel.innerHTML=`<details class="mtx-tax"><summary>💰 ลดหย่อนภาษี RMF / Thai ESG <small style="font-weight:500;color:var(--ink-soft,#7C8DA0)">ปีภาษี ${Y+543}</small></summary><div class="mtx-tax-body">
     <div class="mtx-module-heading"><div class="mtx-module-icon" aria-hidden="true">🧾</div><div><div class="mtx-module-title">ติดตามสิทธิ์ลดหย่อนภาษี</div><div class="mtx-module-caption">สรุปแผนลงทุนและยอดซื้อจริง แยกตามบุคคล</div></div></div>
     <div class="mtx-sub">คำนวณจากแผนลงทุนรายเดือนของปีนี้ • แถบเข้ม = ซื้อแล้วถึงเดือนนี้ • แถบจาง = รวมแผนทั้งปี</div>${blocks}
@@ -2250,16 +2260,17 @@ function renderTaxTracker(){
       <label>เพดาน RMF (รวมออมเกษียณอื่น)<input type="number" data-g="rmfCap" value="${P.rmfCap}"></label>
       <label>เพดาน Thai ESG<input type="number" data-g="esgCap" value="${P.esgCap}"></label></div>
       <div class="mat-note">ค่าเริ่มต้นตามเกณฑ์ที่เผยแพร่: RMF ไม่เกิน 30% ของรายได้ และไม่เกิน 500,000 บาท (รวมกองทุนเกษียณอื่นไม่เกิน 500,000) • Thai ESG ไม่เกิน 30% และไม่เกิน 300,000 บาท แยกจากกลุ่มเกษียณ โปรดตรวจเกณฑ์ของปีภาษีนี้กับกรมสรรพากรก่อนตัดสินใจ ข้อมูลนี้ไม่ใช่คำแนะนำด้านภาษี</div></details></div></details>`;
+  if(taxOpen) panel.querySelector('.mtx-tax').open=true;
   if(settingsOpen) panel.querySelector('.mtx-set').open=true;
   panel.querySelectorAll('[data-o]').forEach(el=>el.addEventListener('change',()=>{
     const cur=Object.assign({},MFFSettings.get('taxPlan',{})); cur.owners=Object.assign({},cur.owners||{});
     cur.owners[el.dataset.o]=Object.assign({},cur.owners[el.dataset.o]||{},{[el.dataset.f]:Math.max(0,parseFloat(el.value)||0)});
-    MFFSettings.set('taxPlan',cur); renderTaxTracker();
+    MFFSettings.set('taxPlan',cur); panel._mtxPending=true; setTimeout(()=>{ if(!isField(document.activeElement)) renderTaxTracker(); },350);
   }));
   panel.querySelectorAll('[data-g]').forEach(el=>el.addEventListener('change',()=>{
     const cur=Object.assign({},MFFSettings.get('taxPlan',{})); const v=parseFloat(el.value);
     if(v>0) cur[el.dataset.g]=v; else delete cur[el.dataset.g];
-    MFFSettings.set('taxPlan',cur); renderTaxTracker();
+    MFFSettings.set('taxPlan',cur); panel._mtxPending=true; setTimeout(()=>{ if(!isField(document.activeElement)) renderTaxTracker(); },350);
   }));
 }
 
@@ -4602,7 +4613,7 @@ html body strong,html body .num,html body td,html body .privacy-number{font-vari
 /* top / large title */
 html body .pf-back{color:var(--a-accent);opacity:1;min-height:44px;font-weight:500}
 html body .pf-eyebrow{color:var(--ink-faint);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
-html body .pf-title{font-size:26px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+html body .pf-title{font-size:clamp(15px,4.9vw,20px);line-height:1.3;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html body .topbar.pf-hero .last-updated{color:var(--ink-faint);font-weight:500;font-size:12px}
 
 /* cards */
@@ -4687,7 +4698,7 @@ html body .sync-btn{min-height:44px;border-radius:12px}
 html body .mtx-panel{background:var(--surface);border:0;border-radius:20px;box-shadow:var(--shadow-card);color:var(--ink)}
 html body .mtx-tax-body{border-top:.5px solid var(--line)}
 html body .mtx-owner,html body .mtx-set{background:var(--bg);border:0;box-shadow:none}
-html body .mtx-inputs input,html body .mtx-inputs select{background:var(--surface);color:var(--ink);border:.5px solid var(--line)}
+html body .mtx-inputs input,html body .mtx-inputs select{font-size:16px;min-height:44px;background:var(--surface);color:var(--ink);border:.5px solid var(--line)}
 html body .mtx-line{border-top:.5px solid var(--line)}
 html body .mtx-bar{background:var(--a-fill)}
 html body .mtx-save{background:var(--a-tag-bg);color:var(--a-tag-fg);border:0}
@@ -4758,5 +4769,80 @@ html body .mff-pop{animation:mffPop .35s ease}
 })();
 </script>
 
+<style id="mff-compact-v79">
+/* 1) ย่อแถวสัดส่วนสินทรัพย์ + ย่อโดนัท */
+@media(max-width:700px){
+ html body .asset-allocation-head{padding:12px 12px 2px}
+ html body .asset-allocation-body{grid-template-columns:104px minmax(0,1fr)!important;gap:8px!important;padding:2px 12px 8px 10px!important}
+ html body .asset-donut-wrap{padding:4px 0!important;min-height:0!important}
+ html body .asset-donut{width:100px!important;height:100px!important}
+ html body .asset-donut::after{inset:21px!important}
+ html body .asset-donut-center strong{font-size:11px!important}
+ html body .asset-donut-center span{font-size:7px!important}
+ html body .asset-legend-item{padding:4px 0!important;gap:0 5px!important;grid-template-columns:8px minmax(0,1fr) auto!important;grid-template-areas:"dot name pct" "dot money money"!important}
+ html body .asset-legend-name{font-size:12px!important;line-height:1.2!important}
+ html body .asset-legend-name small{display:inline-block!important;margin:0 0 0 4px!important;font-size:8px!important;padding:1px 5px!important;vertical-align:middle}
+ html body .asset-legend-money{font-size:11.5px!important;line-height:1.2!important}
+ html body .asset-legend-pct{font-size:12px!important}
+ html body .calc-inline-summary{margin:2px 12px 0;padding:10px 0 12px}
+ html body .calc-inline-metric{padding:9px 10px}
+}
+/* 2) ซ่อนการ์ดภาษี RMF/ESG และ ETF/STOCK WATCH ออกจากหน้าภาพรวม */
+html body #taxTrackerPanel,html body .market-panel{display:none!important}
+/* 3) เอาปุ่มรีเฟรชออก (ยังอัปเดตอัตโนมัติ) */
+html body #calcDashboardRefreshBtn{display:none!important}
+html body .asset-total-box{padding:8px 12px!important}
+/* v80: ซ่อนสรุปพอร์ต/แจ้งเตือนใต้แท็บ + แท็บเจ้าของอยู่เหนือการ์ดสัดส่วนเจ้าของ */
+html body #smartSummary,html body #smartNotices{display:none!important}
+html body #ownerFilters{margin-top:12px;margin-bottom:12px}
+/* v81: ลดขนาดฟอนต์/ตัวเลขในการ์ดสัดส่วน ให้ภาพคงที่เวลาสลับรายบุคคล */
+html body .asset-allocation-head{padding:10px 12px 2px!important;gap:8px!important;align-items:center!important}
+html body .panel.asset-allocation-panel .panel-title,html body .asset-allocation-head .panel-title{font-size:13.5px!important;line-height:1.25!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .asset-allocation-sub{font-size:9.5px!important;line-height:1.3!important;margin-top:2px!important}
+html body .asset-total-box{min-width:92px!important;padding:6px 10px!important;font-size:9px!important}
+html body .asset-total-box strong{font-size:clamp(15px,4.4vw,19px)!important}
+html body .asset-allocation-body{grid-template-columns:96px minmax(0,1fr)!important;gap:6px!important;padding:0 12px 6px 8px!important}
+html body .asset-donut{width:92px!important;height:92px!important}
+html body .asset-donut::after{inset:20px!important}
+html body .asset-donut-center strong{font-size:10px!important}
+html body .asset-donut-center span{font-size:6.5px!important}
+html body .asset-legend-item{padding:3px 0!important}
+html body .asset-legend-name{font-size:11px!important}
+html body .asset-legend-name small{font-size:7.5px!important}
+html body .asset-legend-money{font-size:10px!important}
+html body .asset-legend-pct{font-size:11px!important}
+html body .calc-inline-summary-head{font-size:12.5px!important}
+html body .calc-inline-summary-head small{font-size:9.5px!important}
+html body .calc-inline-metric{padding:8px 9px!important}
+html body .calc-inline-label small{font-size:10px!important}
+html body .calc-inline-label span{width:20px!important;height:20px!important;font-size:10.5px!important}
+html body .calc-inline-metric strong{font-size:clamp(12.5px,3.6vw,15px)!important}
+/* v86: รายการสัดส่วนสินทรัพย์เล็กลงอีกนิด + แท็บเจ้าของเล็กลง */
+html body .asset-legend-name{font-size:10px!important}
+html body .asset-legend-name small{font-size:7px!important}
+html body .asset-legend-money{font-size:9.5px!important}
+html body .asset-legend-pct{font-size:10px!important}
+html body .pill{min-height:36px!important;padding:6px 12px!important;font-size:13.5px!important}
+html body .asset-allocation-body{grid-template-columns:124px minmax(0,1fr)!important;column-gap:14px!important}
+html body .asset-donut-wrap{width:124px!important}
+html body .asset-donut{width:120px!important;height:120px!important}
+html body .asset-donut::after{inset:26px!important}
+html body .asset-donut-center strong{font-size:12px!important}
+html body .asset-donut-center span{font-size:7.5px!important}
+</style>
+<script id="mff-auto-refresh-v79">
+(function(){
+ /* Auto refresh ยอดสรุปจาก Calc_Dashboard: ตอนเปิดหน้า, ตอนกลับมาที่แอป, และทุก 5 นาที */
+ function go(force){
+  try{
+   if(typeof refreshCalcDashboard!=='function'||!sheetsToken||document.hidden)return;
+   if(force||!calcDashboardLastLoaded||Date.now()-calcDashboardLastLoaded>60000)refreshCalcDashboard();
+  }catch(e){}
+ }
+ window.addEventListener('load',function(){setTimeout(function(){go(true)},1200)});
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)go(false)});
+ setInterval(function(){go(true)},300000);
+})();
+</script>
 </body>
 </html>
