@@ -1918,7 +1918,7 @@ function updateLastUpdated(){
   }
   const d=new Date(ts);
   el.textContent='อัปเดตล่าสุด: '+d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})+' • '+d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' น.';
-  el.textContent+=' · v90';
+  el.textContent+=' · v91';
 }
 function saveData(data){
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
@@ -4830,6 +4830,11 @@ html body .asset-donut{width:120px!important;height:120px!important}
 html body .asset-donut::after{inset:26px!important}
 html body .asset-donut-center strong{font-size:12px!important}
 html body .asset-donut-center span{font-size:7.5px!important}
+/* v91: การ์ดสรุปพอร์ต 4 ช่อง ตัวอักษร +1 และตัวเลขอยู่ระดับเดียวกัน */
+html body .calc-inline-label small{font-size:11px!important}
+html body .calc-inline-metric strong{font-size:clamp(13.5px,calc(3.6vw + 1px),16px)!important}
+html body .calc-inline-metric{display:flex!important;flex-direction:column!important;justify-content:space-between!important}
+html body .calc-inline-label{margin-bottom:6px!important}
 </style>
 <script id="mff-auto-refresh-v79">
 (function(){
