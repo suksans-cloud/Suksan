@@ -28,11 +28,11 @@ html body .resultrow{border-top:.5px solid var(--line)}
 html body .positive{color:var(--a-pos,#1E9E4A)}
 html body .negative{color:var(--a-neg,#E0303F)}
 
-/* ---------- เมนูไอคอน (รูปแบบเดียวกับกริดหน้าหลัก: สี่เหลี่ยมมน) ---------- */
+/* ---------- เมนูไอคอน (วงกลมเหมือนกริดหน้าหลัก) ---------- */
 html body .menu button{border:0;border-radius:16px;background:transparent;box-shadow:none}
 html body .menu button.active{background:var(--a-fill,rgba(118,118,128,.1));border:0;box-shadow:none}
-html body .menu.menu-grid .ico,html body .ico{border-radius:18px!important;box-shadow:none!important;border:0!important}
-html body .menu.menu-grid .ico{width:60px;height:60px;min-width:60px;min-height:60px}
+html body .menu.menu-grid .ico,html body .ico{border-radius:50%!important;border:0!important;box-shadow:inset 0 0 0 1px rgba(58,108,147,.10),0 5px 12px rgba(35,68,100,.07)!important}
+html body .menu.menu-grid .ico{width:64px;height:64px;min-width:64px;min-height:64px}
 html body .menu .badge,html body .menu .new,html body .menu-grid .new,html body .menu-grid .badge,html body .menu button .tag{background:var(--a-accent,#0A7AFF)!important;color:#fff!important;box-shadow:none!important}
 
 /* ---------- ปุ่ม ---------- */
@@ -73,3 +73,9 @@ html body .ret-hero{border:0!important;border-radius:20px!important;box-shadow:v
 html body .ret-hero .ret-kicker,html body .ret-hero .ret-sub{color:var(--ink-faint)!important}
 html body .ret-hero .ret-title{color:var(--ink)!important}
 html body .ret-stat{border:0!important;background:var(--a-fill,rgba(118,118,128,.1))!important;border-radius:14px!important}
+
+/* ===== Desktop: ความกว้างเท่าหน้าอื่น (มือถือไม่เปลี่ยน) ===== */
+@media(min-width:900px){
+ html body .hero{max-width:var(--desk-w,900px);margin-left:auto!important;margin-right:auto!important;width:100%;box-sizing:border-box}
+ html body .wrap{max-width:var(--desk-w,900px)!important}
+}

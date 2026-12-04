@@ -115,3 +115,23 @@ html body .mff-money-hub-tile .ic{background:var(--a-fill);color:var(--a-accent)
 
 /* settings: ปุ่ม push ใช้สีเดียวกับปุ่มหลักอื่น */
 html body .mff-sync-all-btn.push{background:var(--a-accent);color:#fff}
+
+/* ===== Desktop: ทุกหน้าใช้ความกว้างเดียวกัน (มือถือไม่เปลี่ยน) ===== */
+:root{--desk-w:900px}
+@media(min-width:900px){
+ html body .mff-app,html body .mff-bottomnav,html body .mff-settings-body{max-width:var(--desk-w)}
+}
+
+/* ===== รูปแบบไอคอน (ตั้งค่าที่ Settings) — ค่าเริ่มต้น circle ไม่มีกฎเพิ่ม ===== */
+html[data-icon-style="rounded"] body .hm-ico,html[data-icon-style="rounded"] body .pf-ico,html[data-icon-style="rounded"] body .menu.menu-grid .ico{border-radius:18px!important}
+html[data-icon-style="squircle"] body .hm-ico,html[data-icon-style="squircle"] body .pf-ico,html[data-icon-style="squircle"] body .menu.menu-grid .ico{border-radius:26px!important}
+html[data-icon-style="solidcircle"] body .hm-ico,html[data-icon-style="solidcircle"] body .pf-ico,html[data-icon-style="solidcircle"] body .menu.menu-grid .ico{border-radius:50%!important;background:var(--tile-ink,#3869C8)!important;border-color:transparent!important;box-shadow:0 5px 12px color-mix(in srgb,var(--tile-ink,#3869C8) 30%,transparent)!important}
+html[data-icon-style="solidcircle"] body .hm-ico svg,html[data-icon-style="solidcircle"] body .pf-ico svg,html[data-icon-style="solidcircle"] body .menu.menu-grid .ico svg{stroke:#fff!important;filter:none!important}
+html[data-icon-style="solidcircle"] body .hm-ico svg .ac,html[data-icon-style="solidcircle"] body .pf-ico svg .ac,html[data-icon-style="solidcircle"] body .menu.menu-grid .ico svg .ac{stroke:#fff!important;opacity:.9}
+html[data-icon-style="solidcircle"] body .hm-ico svg .fl,html[data-icon-style="solidcircle"] body .pf-ico svg .fl,html[data-icon-style="solidcircle"] body .menu.menu-grid .ico svg .fl{fill:rgba(255,255,255,.28)!important;stroke:#fff!important}
+html[data-icon-style="solidsquare"] body .hm-ico,html[data-icon-style="solidsquare"] body .pf-ico,html[data-icon-style="solidsquare"] body .menu.menu-grid .ico{border-radius:22px!important;background:var(--tile-ink,#3869C8)!important;border-color:transparent!important;box-shadow:0 5px 12px color-mix(in srgb,var(--tile-ink,#3869C8) 30%,transparent)!important}
+html[data-icon-style="solidsquare"] body .hm-ico svg,html[data-icon-style="solidsquare"] body .pf-ico svg,html[data-icon-style="solidsquare"] body .menu.menu-grid .ico svg{stroke:#fff!important;filter:none!important}
+html[data-icon-style="solidsquare"] body .hm-ico svg .ac,html[data-icon-style="solidsquare"] body .pf-ico svg .ac,html[data-icon-style="solidsquare"] body .menu.menu-grid .ico svg .ac{stroke:#fff!important;opacity:.9}
+html[data-icon-style="solidsquare"] body .hm-ico svg .fl,html[data-icon-style="solidsquare"] body .pf-ico svg .fl,html[data-icon-style="solidsquare"] body .menu.menu-grid .ico svg .fl{fill:rgba(255,255,255,.28)!important;stroke:#fff!important}
+html[data-icon-style="bare"] body .hm-ico,html[data-icon-style="bare"] body .pf-ico,html[data-icon-style="bare"] body .menu.menu-grid .ico{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+html[data-icon-style="bare"] body .hm-ico svg,html[data-icon-style="bare"] body .pf-ico svg,html[data-icon-style="bare"] body .menu.menu-grid .ico svg{width:42px!important;height:42px!important;max-width:42px;max-height:42px;filter:none!important}

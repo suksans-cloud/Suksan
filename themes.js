@@ -53,3 +53,18 @@
   window.addEventListener('storage',function(e){if(e.key===KEY)apply(get());});
   window.MFFTheme={get:get,set:set,list:T};
 })();
+
+
+/* My Family Funds — รูปแบบไอคอน (เก็บค่าในเครื่อง ไม่ซิงก์ขึ้น Sheets)
+ * ใช้: MFFIconStyle.set('rounded') / MFFIconStyle.get() / MFFIconStyle.list
+ * ค่าเริ่มต้น 'circle' = แบบเดิม (ไม่มี CSS เพิ่ม) */
+(function(){
+  'use strict';
+  var KEY='mff_icon_style_v1';
+  var L={circle:'วงกลมพื้นอ่อน (ค่าเริ่มต้น)',rounded:'สี่เหลี่ยมมน',squircle:'มนโค้งมาก',solidcircle:'วงกลมสีทึบ',solidsquare:'มนสีทึบ',bare:'ไม่มีพื้น'};
+  function get(){try{var v=localStorage.getItem(KEY);return L[v]?v:'circle';}catch(e){return 'circle';}}
+  function apply(v){try{document.documentElement.setAttribute('data-icon-style',v);}catch(e){}}
+  function set(v){if(!L[v])v='circle';try{localStorage.setItem(KEY,v);}catch(e){}apply(v);}
+  window.MFFIconStyle={get:get,set:set,list:L};
+  apply(get());
+})();

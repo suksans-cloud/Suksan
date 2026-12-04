@@ -179,7 +179,8 @@ if('serviceWorker' in navigator){
         items:wl.map(function(w){ return {label:w.title||'(หนังสือ)', sub:(w.author?w.author+' · ':'')+(w.status==='bought'?'ซื้อแล้ว':'รอซื้อ')}; })});
     }
     var gls=readJSON('mff_goals_cache_v1',null);
-    if(Array.isArray(gls)){
+    /* My Goals ปิดใช้งานชั่วคราว — ลบ 'false&&' ออกเพื่อเปิดค้นหากลับ */
+    if(false&&Array.isArray(gls)){
       groups.push({key:'goals',title:'My Goals',icon:'🎯',href:'goals/index.html',
         items:gls.map(function(g){ return {label:g.title||'(เป้าหมาย)', sub:'ปี '+g.year}; })});
     }

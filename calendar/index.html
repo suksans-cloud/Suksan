@@ -134,7 +134,7 @@ body{background:linear-gradient(160deg,#fff0e4 0%,#f8f4ff 34%,#eaf7f8 100%);colo
 .color-swatch[aria-pressed="true"]{outline:2px solid #596b85;outline-offset:2px}
 .color-swatch[aria-pressed="true"]:after{content:'✓';font-weight:700;font-size:17px;color:#334155;text-shadow:0 1px 2px #fff}
 .color-swatch.standard{background:linear-gradient(135deg,#7986cb 0 20%,#33b679 20% 40%,#8e24aa 40% 60%,#e67c73 60% 80%,#f6bf26 80%)}
-@media(min-width:600px){.top,.sheet{max-width:620px;width:100%;margin-left:auto;margin-right:auto}.sheet{left:50%;transform:translateX(-50%)}#fab{right:max(18px,calc((100vw - 620px)/2 + 18px))}}
+@media(min-width:600px){.top,.sheet{max-width:620px;width:100%;margin-left:auto;margin-right:auto}@media(min-width:900px){.top,.sheet{max-width:var(--desk-w,900px)}}.sheet{left:50%;transform:translateX(-50%)}#fab{right:max(18px,calc((100vw - 620px)/2 + 18px))}}
 
 
 /* V12.1 — My Calendar follows the active My Family Funds app theme.

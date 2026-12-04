@@ -263,6 +263,40 @@
       if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',render); else render();
     })();
     </script>
+    <section class="mff-settings-card" id="iconStyleCard">
+      <h2>🧩 รูปแบบไอคอน</h2>
+      <p class="hint">เลือกรูปทรงไอคอนเมนูหน้าหลัก My Plan และ My Tools ระบบจะจำไว้ในเครื่องนี้</p>
+      <div id="iconStyleGrid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px"></div>
+    </section>
+    <script>
+    (function(){
+      var TINT=[['#EAF1FF','#3869C8'],['#FFF5DF','#C88A20'],['#EAF7F3','#27866B']];
+      var SHAPE={circle:['50%',0],rounded:['9px',0],squircle:['13px',0],solidcircle:['50%',1],solidsquare:['11px',1],bare:['0',2]};
+      var GLYPH='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>';
+      function tile(id,k){
+        var sh=SHAPE[id],c=TINT[k],st='display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:'+sh[0]+';';
+        var ink=c[1];
+        if(sh[1]===0) st+='background:'+c[0]+';color:'+ink+';';
+        else if(sh[1]===1) st+='background:'+ink+';color:#fff;';
+        else st+='background:transparent;color:'+ink+';';
+        return '<span style="'+st+'">'+GLYPH.replace('<svg ','<svg stroke="currentColor" ')+'</span>';
+      }
+      function render(){
+        var g=document.getElementById('iconStyleGrid'); if(!g||!window.MFFIconStyle) return;
+        var cur=MFFIconStyle.get(); g.innerHTML='';
+        Object.keys(MFFIconStyle.list).forEach(function(id){
+          var b=document.createElement('button'); b.type='button';
+          b.setAttribute('aria-pressed',id===cur?'true':'false');
+          b.style.cssText='display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:10px;border-radius:12px;background:var(--surface);color:var(--ink);font:600 11.5px inherit;text-align:left;cursor:pointer;border:2px solid '+(id===cur?'var(--primary)':'var(--line)');
+          b.innerHTML='<span style="display:flex;gap:6px">'+tile(id,0)+tile(id,1)+tile(id,2)+'</span><span>'+(id===cur?'✓ ':'')+MFFIconStyle.list[id]+'</span>';
+          b.onclick=function(){MFFIconStyle.set(id);render();if(typeof toast==='function')try{toast('เปลี่ยนรูปแบบไอคอนแล้ว');}catch(e){}};
+          g.appendChild(b);
+        });
+      }
+      render();
+    })();
+    </script>
+
 
     <section class="mff-settings-card" id="advancedGoogleSession">
       <h2>🔐 Google Session</h2>
@@ -503,6 +537,9 @@ const SYNC_TARGETS = [
     toRow:s=>[s.id,s.value,s.updatedAt],
     fromRow:r=>({id:r[0],value:r[1]||'',updatedAt:r[2]||''}), lastSyncKey:'sheet_last_sync_settings' },
 ];
+/* My Goals ปิดใช้งานชั่วคราว (ข้อมูลยังอยู่ครบ) — เปลี่ยนเป็น true เพื่อเปิดซิงก์กลับ */
+const GOALS_ENABLED=false;
+if(!GOALS_ENABLED){for(let i=SYNC_TARGETS.length-1;i>=0;i--){if(SYNC_TARGETS[i].key==='goals')SYNC_TARGETS.splice(i,1);}}
 const SYNC_BASE_PREFIX='mff_sync_base_v1_';
 const SYNC_DIRTY_PREFIX='mff_sync_dirty_v1_';
 
