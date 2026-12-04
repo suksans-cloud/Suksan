@@ -1918,7 +1918,7 @@ function updateLastUpdated(){
   }
   const d=new Date(ts);
   el.textContent='อัปเดตล่าสุด: '+d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})+' • '+d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' น.';
-  el.textContent+=' · v93';
+  el.textContent+=' · v94';
 }
 function saveData(data){
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
@@ -4844,6 +4844,8 @@ html body .owner-total{font-size:11.5px!important}
 html body .add-fund-link{font-size:12px!important}
 html body .owner-group .fund-row{padding:9px 0!important}
 @media(min-width:900px){html body .bottom-nav{left:calc(50% - 450px)!important;right:calc(50% - 450px)!important;width:auto!important;border-radius:20px 20px 0 0}}
+/* v94: ขอบข้างทั้งโมดูล = 16px เท่าหน้าหลัก/My Money */
+html body main{padding-left:16px!important;padding-right:16px!important}
 </style>
 <script id="mff-auto-refresh-v79">
 (function(){
