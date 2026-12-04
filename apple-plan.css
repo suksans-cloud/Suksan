@@ -79,3 +79,6 @@ html body .ret-stat{border:0!important;background:var(--a-fill,rgba(118,118,128,
  html body .hero{max-width:var(--desk-w,900px);margin-left:auto!important;margin-right:auto!important;width:100%;box-sizing:border-box}
  html body .wrap{max-width:var(--desk-w,900px)!important}
 }
+
+/* ปุ่มสุดท้ายของเมนู My Plan ต้องไม่ขยายเต็มแถวเมื่อจำนวนเมนูเป็นเลขคี่ (กริด 3 คอลัมน์) */
+html body nav.menu.menu-grid button:last-child:nth-child(odd){grid-column:auto!important}
