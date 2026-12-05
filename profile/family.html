@@ -52,6 +52,15 @@
 .mfd-datelab{flex-direction:column;align-items:stretch;gap:1px;font-size:10px}
 .mfd-view{padding:5px 0}
 .mfd-vt{font-size:13px}
+/* Family list reordering: clear, mobile-friendly controls */
+.mff-order-toolbar{display:flex;justify-content:flex-end;padding:0 14px 10px}
+.mff-order-toggle{border:1px solid var(--line);background:var(--surface);color:var(--primary);border-radius:11px;padding:8px 12px;font:600 12px 'Noto Sans Thai',sans-serif}
+.mff-person-card{position:relative;touch-action:pan-y}
+.mff-person-card.is-dragging{opacity:.45;outline:2px dashed var(--primary)}
+.mff-person-card.is-drop-target{outline:2px solid var(--primary);transform:scale(.98)}
+.mff-order-controls{display:flex;justify-content:center;gap:6px;margin-top:8px}
+.mff-order-controls button{min-width:34px;height:32px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--primary);font-size:16px;font-weight:700}
+.mff-order-hint{font-size:11px;color:var(--ink-faint);text-align:center;padding:0 14px 8px}
 </style>
 <style id="mff-no-flash">html{overscroll-behavior-y:contain;touch-action:manipulation}button,a,[role=button],.back{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}button,[role=button],.back,.hm-menu a{-webkit-user-select:none;user-select:none}</style><script src="../icon-system.js"></script><link rel="stylesheet" href="../apple-ui.css">
 </head>
@@ -101,6 +110,8 @@ let sheetsToken=null, sheetsTokenExpiresAt=0;
 let sheetId=localStorage.getItem('google_sheet_id')||'';
 let sheetsClient=null;
 let people=[]; // in-memory list of profile records
+let reorderMode=false;
+let draggedPersonId=null;
 let view={mode:'list', id:null, editing:false}; // 'list' | 'detail'
 
 function getGoogleClientId(){return localStorage.getItem('google_client_id')||'';}
@@ -344,16 +355,19 @@ function renderList(){
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
       </button>`;
   }
-  const cards=people.map(p=>`
-    <div class="mff-person-card" data-id="${esc(p.id)}">
+  const cards=people.map((p,index)=>`
+    <div class="mff-person-card ${reorderMode?'is-reorderable':''}" data-id="${esc(p.id)}" ${reorderMode?'draggable="true"':''}>
       ${p.photo?`<img class="mff-person-photo" src="${p.photo}" alt="">`:`<div class="mff-person-photo">${personIcon()}</div>`}
       <h4>${esc(p.firstName)} ${esc(p.lastName)}</h4>
       <div class="mff-person-meta">
         ${p.relation?`<span class="mff-chip">${esc(p.relation)}</span>`:''}
         ${p.bloodGroup?`<span class="mff-chip">กรุ๊ป ${esc(p.bloodGroup)}</span>`:''}
       </div>
+      ${reorderMode?`<div class="mff-order-controls"><button type="button" data-order-up="${esc(p.id)}" aria-label="เลื่อนขึ้น" ${index===0?'disabled':''}>↑</button><button type="button" data-order-down="${esc(p.id)}" aria-label="เลื่อนลง" ${index===people.length-1?'disabled':''}>↓</button></div>`:''}
     </div>`).join('');
   return `
+    <div class="mff-order-toolbar"><button type="button" class="mff-order-toggle" id="toggleOrderMode">${reorderMode?'เสร็จสิ้นการจัดเรียง':'↕ จัดลำดับสมาชิก'}</button></div>
+    ${reorderMode?'<div class="mff-order-hint">ลากการ์ดเพื่อสลับตำแหน่ง หรือใช้ปุ่ม ↑ ↓ (มือถือใช้ปุ่มได้สะดวก)</div>':''}
     <div class="mff-list-wrap">
       <div class="mff-people-grid">${cards}</div>
     </div>
@@ -542,14 +556,40 @@ function renderBankSection(accounts, editing){
 }
 
 /* ===================== event wiring ===================== */
+function movePersonBy(id,delta){
+  const index=people.findIndex(p=>p.id===id), next=index+delta;
+  if(index<0||next<0||next>=people.length)return;
+  const [item]=people.splice(index,1);people.splice(next,0,item);
+  saveCache();syncSave();render();toast('เปลี่ยนลำดับแล้ว • บันทึกในเครื่อง รอ Smart Sync');
+}
+function reorderPerson(fromId,toId){
+  const from=people.findIndex(p=>p.id===fromId),to=people.findIndex(p=>p.id===toId);
+  if(from<0||to<0||from===to)return;
+  const [item]=people.splice(from,1);people.splice(to,0,item);
+  saveCache();syncSave();render();toast('สลับลำดับแล้ว • บันทึกในเครื่อง รอ Smart Sync');
+}
+
 function wireList(){
+  document.getElementById('toggleOrderMode')?.addEventListener('click',()=>{reorderMode=!reorderMode;render();});
+  const grid=document.querySelector('.mff-people-grid');
+  if(grid && reorderMode){
+    grid.querySelectorAll('.mff-person-card').forEach(card=>{
+      card.addEventListener('dragstart',e=>{draggedPersonId=card.dataset.id;card.classList.add('is-dragging');e.dataTransfer?.setData('text/plain',draggedPersonId);if(e.dataTransfer)e.dataTransfer.effectAllowed='move';});
+      card.addEventListener('dragend',()=>{draggedPersonId=null;grid.querySelectorAll('.mff-person-card').forEach(c=>c.classList.remove('is-dragging','is-drop-target'));});
+      card.addEventListener('dragover',e=>{e.preventDefault();card.classList.add('is-drop-target');});
+      card.addEventListener('dragleave',()=>card.classList.remove('is-drop-target'));
+      card.addEventListener('drop',e=>{e.preventDefault();card.classList.remove('is-drop-target');const from=draggedPersonId||e.dataTransfer?.getData('text/plain');if(from && from!==card.dataset.id)reorderPerson(from,card.dataset.id);});
+    });
+    grid.querySelectorAll('[data-order-up]').forEach(btn=>btn.addEventListener('click',e=>{e.stopPropagation();movePersonBy(btn.dataset.orderUp,-1);}));
+    grid.querySelectorAll('[data-order-down]').forEach(btn=>btn.addEventListener('click',e=>{e.stopPropagation();movePersonBy(btn.dataset.orderDown,1);}));
+  }
   document.getElementById('addBtn')?.addEventListener('click',()=>{
     view={mode:'detail', id:null, editing:true};
     render();
   });
   document.querySelectorAll('.mff-person-card').forEach(card=>{
     card.addEventListener('click',()=>{
-      view={mode:'detail', id:card.dataset.id, editing:false};
+      reorderMode=false; view={mode:'detail', id:card.dataset.id, editing:false};
       render();
     });
   });
