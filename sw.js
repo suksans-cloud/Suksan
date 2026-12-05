@@ -1,4 +1,4 @@
-const CACHE='mff-shell-v114-mybook-meta-layout';
+const CACHE='mff-shell-v115-mybook-cover-upload-fix';
 const SHELL=[
   './index.html','./shell.css','./apple-ui.css','./apple-plan.css','./icon-system.js','./config.js','./data-safety.js','./admin-login.js','./settings-store.js','./themes.js','./reminders.js','./goals-core.js','./privacy-eye.js',
   './money/index.html','./money/daily.html','./money/monthly.html',

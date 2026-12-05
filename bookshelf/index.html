@@ -75,6 +75,12 @@
 .mbk-cover-preview{height:145px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;border:1px dashed var(--line);border-radius:12px;background:var(--surface);color:var(--ink-soft);font-size:25px;margin:10px 0}
 .mbk-cover-preview span{font-size:11px}
 .mbk-cover-preview img{height:100%;max-width:100%;object-fit:contain}
+.mbk-cover-upload-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.mbk-cover-upload-btn{border:1px solid var(--line);background:var(--surface);color:var(--primary);border-radius:10px;padding:9px 12px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.mbk-cover-upload-hint{font-size:11px;color:var(--ink-soft)}
+.mbk-wish-card .cover{box-sizing:border-box}
+.mbk-wish-card .cover-placeholder{width:100%;aspect-ratio:2/3;display:grid;place-items:center;font-size:28px;border-radius:7px;background:var(--bg);color:var(--ink-soft)}
+.mbk-wish-card img.cover{height:auto;aspect-ratio:2/3}
 @media(min-width:480px){.mbk-cover-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 13px}}
 .mbk-wish-viewbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 12px}
 .mbk-view-toggle{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);padding:3px;border-radius:11px}
@@ -573,7 +579,7 @@ function renderWishCard(w){
   const bought=w.status==='bought';
   return `<article class="mbk-wish-card"><div data-wopen="${esc(w.id)}" role="button" tabindex="0" style="cursor:pointer">
     ${cover?`<img class="cover" src="${esc(cover)}" loading="lazy" alt="ปก ${esc(w.title)}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`:''}
-    <div class="cover" style="${cover?'display:none;':''}display:grid;place-items:center;font-size:28px">📚</div>
+    <div class="cover-placeholder" style="${cover?'display:none;':''}">📚</div>
     <div class="ctitle">${esc(d.title||w.title)}</div><div class="cauthor">${esc(d.authors||w.author||'ผู้แต่งยังไม่ระบุ')}</div>
     ${d.pages?`<div class="cmeta">${esc(d.pages)} หน้า</div>`:''}${d.publisher?`<div class="cmeta">${esc(d.publisher)}</div>`:''}
     </div><div class="w-acts"><button class="b-edit w-buy${bought?' undo':''}" data-wbuy="${esc(w.id)}">${bought?'↩':'✓'}</button><button class="b-edit" data-wedit="${esc(w.id)}">✎</button><button class="b-del" data-wdel="${esc(w.id)}">✕</button></div></article>`;
@@ -849,13 +855,43 @@ function openGoalModal(){
     }}
   ]);
 }
+/* Local cover upload: compress image so it remains safe for Sheets sync */
+async function mbkImageFileToDataUrl(file){
+  if(!file||!file.type||!file.type.startsWith('image/')) throw new Error('เลือกไฟล์รูปภาพเท่านั้น');
+  if(file.size>12*1024*1024) throw new Error('รูปต้นฉบับใหญ่เกิน 12MB');
+  const raw=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(new Error('อ่านไฟล์รูปไม่สำเร็จ'));r.readAsDataURL(file);});
+  const img=await new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=()=>reject(new Error('เปิดรูปภาพไม่ได้'));i.src=raw;});
+  let scale=Math.min(1,720/img.width,1080/img.height),canvas=document.createElement('canvas');
+  canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
+  let ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+  let q=.78,out=canvas.toDataURL('image/jpeg',q);
+  while(out.length>42000&&q>.38){q-=.08;out=canvas.toDataURL('image/jpeg',q);}
+  while(out.length>42000&&canvas.width>240){canvas.width=Math.round(canvas.width*.82);canvas.height=Math.round(canvas.height*.82);ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);out=canvas.toDataURL('image/jpeg',Math.max(.38,q));}
+  if(out.length>48000)throw new Error('รูปนี้ยังใหญ่เกินระบบ กรุณาเลือกรูปที่เล็กลง');
+  return out;
+}
+function mbkBindCoverUpload(inputId,buttonId,urlInputId,previewId){
+  const input=document.getElementById(inputId),button=document.getElementById(buttonId),url=document.getElementById(urlInputId),preview=document.getElementById(previewId);
+  if(!input||!button||!url)return;
+  button.addEventListener('click',()=>input.click());
+  input.addEventListener('change',async()=>{
+    const file=input.files&&input.files[0];if(!file)return;
+    button.disabled=true;button.textContent='กำลังเตรียมรูป...';
+    try{const data=await mbkImageFileToDataUrl(file);url.value=data;if(preview)preview.innerHTML=`<img src="${data}" alt="ตัวอย่างปกที่อัปโหลด">`;toast('เพิ่มรูปปกจากเครื่องแล้ว อย่าลืมกดบันทึก');}
+    catch(e){toast(e.message||'อัปโหลดรูปไม่สำเร็จ');}
+    finally{button.disabled=false;button.textContent='📷 อัปโหลดรูปปกจากเครื่อง';input.value='';}
+  });
+}
+
 function openBookModal(id){
   const bk=books.find(x=>x.id===id); if(!bk) return;
   const pr=Math.max(0,Math.min(100,Number(bk.progress)||0));
   modal(bk.title, `<div class="mbk-form">
       <label>ชื่อหนังสือ<input id="mbkTitle" value="${esc(bk.title||'')}" placeholder="ชื่อหนังสือ"></label>
       <label>ผู้แต่ง<input id="mbkAuthor" value="${esc(bk.author||'')}" placeholder="ผู้แต่ง"></label>
-      <label>URL รูปปก<input id="mbkCover" value="${esc(bk.cover||'')}" placeholder="https://..."></label>
+      <label>URL รูปปก<input id="mbkCover" value="${esc(bk.cover||'')}" placeholder="วาง URL หรืออัปโหลดรูปด้านล่าง"></label>
+      <div class="mbk-cover-upload-row"><input id="mbkCoverFile" type="file" accept="image/*" hidden><button type="button" id="mbkCoverUploadBtn" class="mbk-cover-upload-btn">📷 อัปโหลดรูปปกจากเครื่อง</button><span class="mbk-cover-upload-hint">เลือก JPG / PNG / WebP</span></div>
+      <div id="mbkEditCoverPreview" class="mbk-cover-preview">${bk.cover?`<img src="${esc(bk.cover)}" alt="ปกหนังสือ" onerror="this.parentNode.textContent='โหลดปกไม่สำเร็จ'">`:'📕<span>ตัวอย่างปกจะแสดงตรงนี้</span>'}</div>
       <label>ลิงก์ร้านค้า<input id="mbkSource" value="${esc(bk.sourceUrl||'')}" placeholder="Shopee / TikTok / แหล่งข้อมูล"></label>
       <button type="button" id="mbkFindMetadata" class="mff-btn mff-btn-ghost" style="width:100%;margin:5px 0 8px">🔎 ค้นหาข้อมูลหนังสือและปก</button>
       <div class="mbk-book-extra"><label>สำนักพิมพ์<input id="mbkPublisher" value="${esc(bk.publisher||'')}" placeholder="สำนักพิมพ์"></label><label>จำนวนหน้า<input id="mbkPages" type="number" value="${esc(bk.pages||'')}" placeholder="จำนวนหน้า"></label><label>ISBN<input id="mbkISBN" value="${esc(bk.isbn||'')}" placeholder="ISBN"></label></div>
@@ -882,6 +918,8 @@ function openBookModal(id){
       bk.updatedAt=now; closeModal(); render(); await syncSave();
     }}
   ]);
+  mbkBindCoverUpload('mbkCoverFile','mbkCoverUploadBtn','mbkCover','mbkEditCoverPreview');
+  document.getElementById('mbkCover').addEventListener('input',e=>{const v=e.target.value.trim(),pv=document.getElementById('mbkEditCoverPreview');if(!pv)return;if(v&&(/^(https:\/\/|data:image\/)/i.test(v)))pv.innerHTML=`<img src="${esc(v)}" alt="ตัวอย่างปก" onerror="this.parentNode.textContent='โหลดภาพตัวอย่างไม่ได้'">`;else pv.innerHTML='📕<span>ตัวอย่างปกจะแสดงตรงนี้</span>';});
   document.getElementById('mbkFindMetadata').addEventListener('click',async()=>{
     const term=(document.getElementById('mbkTitle').value||bk.driveFileName||bk.title||'').replace(/\.pdf$/i,'').trim();
     if(!term){toast('ใส่ชื่อหนังสือหรือชื่อไฟล์ก่อนค้นหา');return;}
@@ -954,7 +992,8 @@ function openCoverImportModal(shelfKey){
       <button type="button" id="mbkTikTokFind">ค้นใน TikTok Shop ↗</button>
     </div>
     <label class="mbk-import-label">ลิงก์สินค้าหรือแหล่งที่มา (ถ้ามี)<input id="mbkSourceUrl" placeholder="วางลิงก์สินค้าหนังสือ"></label>
-    <label class="mbk-import-label">ลิงก์รูปปกโดยตรง<input id="mbkCoverUrl" inputmode="url" placeholder="https://...jpg หรือ ...png"></label>
+    <label class="mbk-import-label">ลิงก์รูปปกโดยตรง<input id="mbkCoverUrl" inputmode="url" placeholder="วาง URL รูปปก หรืออัปโหลดจากเครื่อง"></label>
+    <div class="mbk-cover-upload-row"><input id="mbkImportCoverFile" type="file" accept="image/*" hidden><button type="button" id="mbkImportCoverUploadBtn" class="mbk-cover-upload-btn">📷 อัปโหลดรูปปกจากเครื่อง</button><span class="mbk-cover-upload-hint">JPG / PNG / WebP</span></div>
     <div id="mbkCoverPreview" class="mbk-cover-preview">📕<span>ตัวอย่างรูปปกจะแสดงตรงนี้</span></div>
     <label class="mbk-import-label">ชื่อหนังสือ<input id="mbkImportTitle" placeholder="ยังไม่ทราบก็เว้นไว้ได้"></label>
     <label class="mbk-import-label">ผู้แต่ง<input id="mbkImportAuthor" placeholder="ผู้แต่ง (ถ้าทราบ)"></label>
@@ -976,6 +1015,7 @@ function openCoverImportModal(shelfKey){
     }}
   ]);
   const coverInput=document.getElementById('mbkCoverUrl'), preview=document.getElementById('mbkCoverPreview');
+  mbkBindCoverUpload('mbkImportCoverFile','mbkImportCoverUploadBtn','mbkCoverUrl','mbkCoverPreview');
   coverInput.addEventListener('input',()=>{
     const u=coverInput.value.trim();
     if(/^https:\/\/\S+/i.test(u)){preview.innerHTML=`<img src="${esc(u)}" alt="ตัวอย่างปก" onerror="this.parentNode.textContent='โหลดภาพตัวอย่างไม่ได้ ตรวจสอบ URL รูปภาพ'">`;}
