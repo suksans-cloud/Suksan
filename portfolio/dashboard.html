@@ -537,7 +537,9 @@ function loadData(){
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
   return data;
 }
-let DATA = loadData();
+/* ซ่อนเจ้าของที่กำหนดจากทุกการคำนวณ (อ่านอย่างเดียว ไม่แก้ข้อมูลจริง) */
+function hideOwners(d){d.funds=(d.funds||[]).filter(f=>!/^(wirocha|วิโรจา|วิโรชา|วิรุชา|วิโรช)$/i.test(String(f.owner||'').trim()));return d;}
+let DATA = hideOwners(loadData());
 let selectedYear = CURRENT_YEAR;
 let lastRaw = localStorage.getItem(STORAGE_KEY);
 let ownerFilter = 'ALL';
@@ -914,7 +916,7 @@ function checkForUpdates(){
   const raw = localStorage.getItem(STORAGE_KEY);
   if(raw !== lastRaw){
     lastRaw = raw;
-    DATA = loadData();
+    DATA = hideOwners(loadData());
     renderAll();
   }
 }

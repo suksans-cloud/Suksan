@@ -126,6 +126,25 @@
 </style>
 <style id="mff-no-flash">html{overscroll-behavior-y:contain;touch-action:manipulation}button,a,[role=button],.back{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}button,[role=button],.back,.hm-menu a{-webkit-user-select:none;user-select:none}</style><script src="../icon-system.js"></script><link rel="stylesheet" href="../apple-ui.css">
 <style>.mff-search-wrap{gap:8px}.mbk-search-submit{flex:0 0 auto;border:0;border-radius:10px;background:var(--primary);color:#fff;padding:8px 12px;font:600 12px 'Noto Sans Thai',sans-serif;cursor:pointer;white-space:nowrap}</style>
+<style id="mff-bk-apple-v1">
+/* ช่องค้นหา + ปุ่มค้นหา: อยู่ในกรอบเดียวกัน สูงเท่าปุ่มอื่น (42px) ไม่ล้นแถว */
+html body .mff-search-wrap{display:flex!important;align-items:center;gap:8px!important;height:42px;min-height:42px!important;padding:0 4px 0 12px!important;margin:8px 12px 10px!important;border:1.5px solid var(--line);border-radius:12px!important;background:var(--surface);box-sizing:border-box;position:relative}
+html body .mff-search-wrap>svg{position:static!important;transform:none!important;flex:0 0 18px;width:18px!important;height:18px!important;color:var(--ink-faint)}
+html body .mff-search-wrap .mff-search-input{flex:1 1 auto;min-width:0;width:auto!important;border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;min-height:0!important;height:100%;font-size:14px!important;text-overflow:ellipsis}
+html body .mff-search-wrap .mbk-search-submit{flex:0 0 auto;height:32px;padding:0 14px!important;border-radius:9px!important;font-size:13px!important;line-height:1;background:var(--a-accent,var(--primary))!important;color:#fff!important}
+
+/* ให้เข้ากับ Apple UI ของแอปอื่น: การ์ดไม่มีขอบ, ปุ่มหลักสี accent, ปุ่มรองพื้นเทา, ไอคอน SVG */
+html body .mff-shelf{border:0!important;border-radius:20px!important;box-shadow:var(--shadow-card,0 1px 3px rgba(0,0,0,.06))!important}
+html body .mbk-import-primary,html body .mbk-view-toggle button.active{background:var(--a-accent,var(--primary))!important;color:#fff!important;box-shadow:none!important}
+html body .mbk-import-secondary{background:var(--a-fill,rgba(118,118,128,.12))!important;color:var(--a-accent,var(--primary))!important;border:0!important}
+html body .mbk-view-toggle{border:0!important;background:var(--a-fill,rgba(118,118,128,.12))!important}
+html body .mbk-view-toggle button:not(.active){color:var(--ink-soft)}
+html body .mbk-goal{border-color:var(--a-accent,var(--primary))!important;color:var(--a-accent,var(--primary))!important}
+.bkic{width:14px;height:14px;vertical-align:-2px;margin-right:2px}
+html body .mbk-online-search{margin:8px 12px 0!important;padding:12px 14px!important;border:0!important;border-radius:20px!important;background:var(--surface);box-shadow:var(--shadow-card,0 1px 3px rgba(0,0,0,.06))!important;box-sizing:border-box}
+html body .mbk-online-search h3{margin:2px 0 6px!important;font-size:14.5px}
+html body #refreshBookSearch{border:0!important;background:var(--a-fill,rgba(118,118,128,.12))!important;color:var(--a-accent,var(--primary))!important}
+</style>
 </head>
 <body>
 
@@ -496,7 +515,7 @@ function onlineBookCardHtml(b,i){
       ${b.isbn?`<div class="mbk-online-meta">ISBN: ${esc(b.isbn)}</div>`:''}
       ${b.pages?`<div class="mbk-online-meta">${esc(b.pages)} หน้า</div>`:''}
       <div class="mbk-online-source">แหล่งข้อมูล: ${esc(b.source)}</div>
-      <div class="mbk-online-actions"><button type="button" class="mff-btn mff-btn-primary" data-save-online="${i}">＋ เก็บเข้าคลัง</button>
+      <div class="mbk-online-actions"><button type="button" class="mff-btn mff-btn-primary" data-save-online="${i}">+ เก็บเข้าคลัง</button>
       ${b.link?`<a href="${esc(b.link)}" target="_blank" rel="noopener">รายละเอียด ↗</a>`:''}</div>
     </div></article>`;
 }
@@ -629,8 +648,8 @@ function renderWish(){
   const list=wishes.slice(), want=list.filter(w=>w.status!=='bought'), got=list.filter(w=>w.status==='bought');
   let mode='list';try{mode=localStorage.getItem('mbk_wishlist_view')||'list';}catch(e){}
   return `<div class="mff-shelf" id="wishCard"><div class="mff-shelf-head"><h4>🛒 Wish List <span class="count">${list.length}</span></h4><button class="mff-shelf-add" id="wishAdd">+ เพิ่มเล่มที่อยากซื้อ</button></div>
-    <div style="text-align:right;margin:-2px 0 6px"><button type="button" id="bookKeyBtn" style="border:0;background:transparent;color:var(--ink-faint);font-size:11.5px;text-decoration:underline;padding:4px">⚙ API key ค้นหนังสือ${(()=>{try{return localStorage.getItem('google_books_api_key')?' (ตั้งแล้ว ✓)':''}catch(e){return ''}})()}</button></div>
-    <div class="mbk-wish-viewbar"><span class="mbk-hint">เลือกรูปแบบแสดงหนังสือ</span><div class="mbk-view-toggle"><button type="button" data-wview="list" class="${mode==='list'?'active':''}">☷ รายการ</button><button type="button" data-wview="grid" class="${mode==='grid'?'active':''}">▦ ปกหนังสือ</button></div></div>
+    <div style="text-align:right;margin:-2px 0 6px"><button type="button" id="bookKeyBtn" style="border:0;background:transparent;color:var(--ink-faint);font-size:11.5px;text-decoration:underline;padding:4px">⚙️ API key ค้นหนังสือ${(()=>{try{return localStorage.getItem('google_books_api_key')?' (ตั้งแล้ว ✓)':''}catch(e){return ''}})()}</button></div>
+    <div class="mbk-wish-viewbar"><span class="mbk-hint">เลือกรูปแบบแสดงหนังสือ</span><div class="mbk-view-toggle"><button type="button" data-wview="list" class="${mode==='list'?'active':''}"><svg class="bkic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg> รายการ</button><button type="button" data-wview="grid" class="${mode==='grid'?'active':''}"><svg class="bkic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg> ปกหนังสือ</button></div></div>
     ${list.length?`<button type="button" id="wishFetchAll" class="mff-btn mff-btn-ghost" style="width:100%;margin:0 0 10px;min-height:38px;font-size:12.5px">📚 ดึงรายละเอียดหนังสือทุกเล่ม (${list.filter(x=>!(loadInfo()[x.id]||{}).title).length} เล่มที่ยังไม่มี)</button>`:''}
     ${renderWishGroup(want,'หนังสือที่อยากได้',mode)}${renderWishGroup(got,'หนังสือที่ซื้อแล้ว',mode)}</div>`;
 }
@@ -809,11 +828,11 @@ function render(){
   root.innerHTML=`
     <div class="mff-search-wrap">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <input id="bookSearch" class="mff-search-input" placeholder="ค้นหาหนังสือ / ผู้แต่ง / ISBN (Drive + ออนไลน์)..." autocomplete="off">
+      <input id="bookSearch" class="mff-search-input" placeholder="ค้นหาหนังสือ / ผู้แต่ง / ISBN …" autocomplete="off">
       <button type="button" class="mbk-search-submit" id="bookSearchSubmit" aria-label="ค้นหา">ค้นหา</button>
     </div>
     <div class="mbk-discovery-actions">
-      <button type="button" id="mbkImportBook" class="mbk-import-primary">＋ เพิ่มหนังสือ / นำเข้าปก</button>
+      <button type="button" id="mbkImportBook" class="mbk-import-primary">+ เพิ่มหนังสือ / นำเข้าปก</button>
       <button type="button" id="mbkBrowseBook" class="mbk-import-secondary">ค้นหาหนังสือออนไลน์ ↗</button>
     </div>
     ${renderGoalCard()}
@@ -999,7 +1018,7 @@ function renderShelf(sh){
   }).join('');
   return `<div class="mff-shelf mbk-goodreads-shelf" data-shelf="${sh.key}">
     <div class="mff-shelf-head"><h4>${sh.icon} ${sh.title} <span class="count">${list.length}</span></h4><button class="mff-shelf-add" data-addmanual="${sh.key}">+ เพิ่มหนังสือ</button></div>
-    <div class="mbk-shelf-viewbar"><div class="mbk-view-toggle"><button type="button" data-shelf-view="${sh.key}" data-mode="list" class="${mode==='list'?'active':''}">☷ รายการ</button><button type="button" data-shelf-view="${sh.key}" data-mode="grid" class="${mode==='grid'?'active':''}">▦ ปกหนังสือ</button></div></div>
+    <div class="mbk-shelf-viewbar"><div class="mbk-view-toggle"><button type="button" data-shelf-view="${sh.key}" data-mode="list" class="${mode==='list'?'active':''}"><svg class="bkic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg> รายการ</button><button type="button" data-shelf-view="${sh.key}" data-mode="grid" class="${mode==='grid'?'active':''}"><svg class="bkic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg> ปกหนังสือ</button></div></div>
     ${list.length?`<div class="${mode==='list'?'mbk-shelf-list':'mbk-shelf-grid'}">${cards}</div>`:`<div class="mff-shelf-empty">ยังไม่มีหนังสือในหมวดนี้ — เพิ่มจากร้านค้า หรือเพิ่มรูปปกได้เลย</div>`}
   </div>`;
 }
@@ -1177,7 +1196,7 @@ function renderSearchView(){
     </div>
     <div class="mff-search-wrap">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <input id="searchInput2" class="mff-search-input" placeholder="ค้นหาหนังสือ / ผู้แต่ง / ISBN (Drive + ออนไลน์)..." autocomplete="off">
+      <input id="searchInput2" class="mff-search-input" placeholder="ค้นหาหนังสือ / ผู้แต่ง / ISBN …" autocomplete="off">
       <button type="button" class="mbk-search-submit" id="searchSubmit2" aria-label="ค้นหา">ค้นหา</button>
     </div>
     <div class="mff-search-status" id="searchStatus" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>${searchResults.length?`พบ ${searchResults.length} รายการ${selCount?` • เลือกไว้ ${selCount} เล่ม`:''}`:'พิมพ์ชื่อหนังสือเพื่อค้นหา'}</span><button type="button" id="refreshBookSearch" style="border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:5px 8px;font:inherit;font-size:11px;color:var(--primary)">↻ อัปเดตข้อมูล</button></div>
