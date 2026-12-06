@@ -126,48 +126,6 @@
 </style>
 <style id="mff-no-flash">html{overscroll-behavior-y:contain;touch-action:manipulation}button,a,[role=button],.back{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}button,[role=button],.back,.hm-menu a{-webkit-user-select:none;user-select:none}</style><script src="../icon-system.js"></script><link rel="stylesheet" href="../apple-ui.css">
 <style>.mff-search-wrap{gap:8px}.mbk-search-submit{flex:0 0 auto;border:0;border-radius:10px;background:var(--primary);color:#fff;padding:8px 12px;font:600 12px 'Noto Sans Thai',sans-serif;cursor:pointer;white-space:nowrap}</style>
-<style id="mff-bk-apple-v1">
-/* ช่องค้นหา + ปุ่มค้นหา: อยู่ในกรอบเดียวกัน สูงเท่าปุ่มอื่น (42px) ไม่ล้นแถว */
-html body .mff-search-wrap{display:flex!important;align-items:center;gap:8px!important;height:42px;min-height:42px!important;padding:0 4px 0 12px!important;margin:8px 12px 10px!important;border:1.5px solid var(--line);border-radius:12px!important;background:var(--surface);box-sizing:border-box;position:relative}
-html body .mff-search-wrap>svg{position:static!important;transform:none!important;flex:0 0 18px;width:18px!important;height:18px!important;color:var(--ink-faint)}
-html body .mff-search-wrap .mff-search-input{flex:1 1 auto;min-width:0;width:auto!important;border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;min-height:0!important;height:100%;font-size:14px!important;text-overflow:ellipsis}
-html body .mff-search-wrap .mbk-search-submit{flex:0 0 auto;height:32px;padding:0 14px!important;border-radius:9px!important;font-size:13px!important;line-height:1;background:var(--a-accent,var(--primary))!important;color:#fff!important}
-
-/* ให้เข้ากับ Apple UI ของแอปอื่น: การ์ดไม่มีขอบ, ปุ่มหลักสี accent, ปุ่มรองพื้นเทา, ไอคอน SVG */
-html body .mff-shelf{border:0!important;border-radius:20px!important;box-shadow:var(--shadow-card,0 1px 3px rgba(0,0,0,.06))!important}
-html body .mbk-import-primary,html body .mbk-view-toggle button.active{background:var(--a-accent,var(--primary))!important;color:#fff!important;box-shadow:none!important}
-html body .mbk-import-secondary{background:var(--a-fill,rgba(118,118,128,.12))!important;color:var(--a-accent,var(--primary))!important;border:0!important}
-html body .mbk-view-toggle{border:0!important;background:var(--a-fill,rgba(118,118,128,.12))!important}
-html body .mbk-view-toggle button:not(.active){color:var(--ink-soft)}
-html body .mbk-goal{border-color:var(--a-accent,var(--primary))!important;color:var(--a-accent,var(--primary))!important}
-.bkic{width:14px;height:14px;vertical-align:-2px;margin-right:2px}
-.mbk-migrate{display:flex;align-items:center;gap:10px;margin:0 12px 12px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--a-accent,var(--primary)) 10%,transparent)}
-.mbk-migrate>div{flex:1;min-width:0}.mbk-migrate b{display:block;font-size:12.5px;color:var(--ink)}.mbk-migrate small{display:block;font-size:11px;color:var(--ink-soft);margin-top:1px;line-height:1.35}
-.mbk-migrate button{flex:0 0 auto;border:0;border-radius:10px;padding:0 14px;min-height:34px;background:var(--a-accent,var(--primary));color:#fff;font:600 12.5px inherit}
-
-/* Wish List ใช้รูปแบบเดียวกับชั้นหนังสืออื่น (รายการ/ปกหนังสือ) + ปุ่มแบบเดียวกันทุกชั้น */
-html body .mbk-shelf-list .mbk-cover-card,html body .mbk-shelf-grid .mbk-cover-card{border:0!important;background:color-mix(in srgb,var(--ink) 4.5%,transparent)!important;border-radius:14px!important}
-html body .mbk-cover-tap{border-radius:9px!important}
-html body .mbk-cover-tools{align-items:center}
-html body .mbk-cover-tools button{border:0!important;background:var(--a-fill,rgba(118,118,128,.12))!important;color:var(--a-accent,var(--primary))!important;border-radius:9px!important;font-weight:600;min-height:28px;display:inline-flex;align-items:center;justify-content:center;gap:4px;line-height:1}
-html body .mbk-cover-tools button:last-child:not(.w-edit){color:var(--ink-soft)!important}
-html body .mbk-wish-cov .mbk-cover-tools{flex-wrap:wrap}
-html body .mbk-wish-cov .mbk-cover-tools button{margin-left:0!important}
-html body .mbk-wish-cov .w-detail{order:1;flex:1 0 calc(100% - 34px)}
-html body .mbk-wish-cov .w-del{order:2;flex:0 0 28px;padding:0!important;color:var(--a-neg,#E0303F)!important;font-size:15px}
-html body .mbk-wish-cov .w-buy{order:3;flex:1 1 0;min-width:0;color:var(--a-pos,#1E9E4A)!important;background:color-mix(in srgb,var(--a-pos,#1E9E4A) 14%,transparent)!important}
-html body .mbk-wish-cov .w-buy.undo{color:var(--ink-soft)!important;background:var(--a-fill,rgba(118,118,128,.12))!important}
-html body .mbk-wish-cov .w-edit{order:4;flex:1 1 0;min-width:0}
-html body .mbk-shelf-list .mbk-wish-cov .w-detail{flex:0 0 auto;padding:0 12px!important}
-html body .mbk-shelf-list .mbk-wish-cov .w-del{order:5;margin-left:auto!important}
-html body .mbk-shelf-list .mbk-wish-cov .w-buy,html body .mbk-shelf-list .mbk-wish-cov .w-edit{flex:0 0 auto;padding:0 10px!important}
-html body .mbk-shelf-list .mbk-wish-cov .mbk-cover-tools{row-gap:5px}
-html body .mbk-shelf-grid .mbk-wish-cov .mbk-cover-tools button{font-size:9.5px;padding:0 3px!important;white-space:nowrap}
-html body .mbk-cover-tools .bkic{width:12px;height:12px;margin:0;flex:none}
-html body .mbk-online-search{margin:8px 12px 0!important;padding:12px 14px!important;border:0!important;border-radius:20px!important;background:var(--surface);box-shadow:var(--shadow-card,0 1px 3px rgba(0,0,0,.06))!important;box-sizing:border-box}
-html body .mbk-online-search h3{margin:2px 0 6px!important;font-size:14.5px}
-html body #refreshBookSearch{border:0!important;background:var(--a-fill,rgba(118,118,128,.12))!important;color:var(--a-accent,var(--primary))!important}
-</style>
 </head>
 <body>
 
@@ -538,7 +496,7 @@ function onlineBookCardHtml(b,i){
       ${b.isbn?`<div class="mbk-online-meta">ISBN: ${esc(b.isbn)}</div>`:''}
       ${b.pages?`<div class="mbk-online-meta">${esc(b.pages)} หน้า</div>`:''}
       <div class="mbk-online-source">แหล่งข้อมูล: ${esc(b.source)}</div>
-      <div class="mbk-online-actions"><button type="button" class="mff-btn mff-btn-primary" data-save-online="${i}">+ เก็บเข้าคลัง</button>
+      <div class="mbk-online-actions"><button type="button" class="mff-btn mff-btn-primary" data-save-online="${i}">＋ เก็บเข้าคลัง</button>
       ${b.link?`<a href="${esc(b.link)}" target="_blank" rel="noopener">รายละเอียด ↗</a>`:''}</div>
     </div></article>`;
 }
@@ -651,38 +609,28 @@ function wishRow(w){
 }
 function renderWishCard(w){
   const d=loadInfo()[w.id]||{}, cover=d.cover||w.cover||'';
-  const bought=w.status==='bought', id=esc(w.id);
-  const author=d.authors||w.author||'';
-  const meta=[d.publisher||'', d.pages?d.pages+' หน้า':''].filter(Boolean).join(' · ');
-  const bmeta=bought&&w.boughtAt?'ซื้อเมื่อ '+bkFmtDate(String(w.boughtAt).slice(0,10)):'';
-  const S='class="bkic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"';
-  const icBuy=bought?`<svg ${S}><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>`:`<svg ${S}><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>`;
-  const icEdit=`<svg ${S} stroke-width="2.1"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z"/></svg>`;
-  return `<article class="mbk-cover-card mbk-wish-cov" data-wid="${id}">
-    <button class="mbk-cover-tap" type="button" data-wopen="${id}" aria-label="รายละเอียด ${esc(w.title)}">
-      ${cover?`<img class="mbk-cover-img" src="${esc(cover)}" alt="ปก ${esc(w.title)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`:''}
-      <span class="mbk-cover-placeholder" style="${cover?'display:none':''}">📚<small>เพิ่มรูปปก</small></span>
-    </button>
-    <div class="mbk-cover-title">${esc(d.title||w.title)}</div>
-    ${author?`<div class="mbk-cover-author">${esc(author)}</div>`:''}
-    ${meta?`<div class="mbk-cover-author">${esc(meta)}</div>`:''}
-    ${bmeta?`<div class="mbk-cover-author">${bmeta}</div>`:''}
-    <div class="mbk-cover-tools"><button type="button" class="w-detail" data-wopen="${id}">รายละเอียด</button><button type="button" class="w-del" data-wdel="${id}" aria-label="ลบ">×</button><button type="button" class="w-buy${bought?' undo':''}" data-wbuy="${id}" aria-label="${bought?'ย้อนกลับเป็นรอซื้อ':'ทำเครื่องหมายว่าซื้อแล้ว'}">${icBuy}${bought?'ย้อนกลับ':'ซื้อแล้ว'}</button><button type="button" class="w-edit" data-wedit="${id}" aria-label="แก้ไข">${icEdit}แก้ไข</button></div>
-  </article>`;
+  const bought=w.status==='bought';
+  return `<article class="mbk-wish-card"><div data-wopen="${esc(w.id)}" role="button" tabindex="0" style="cursor:pointer">
+    ${cover?`<img class="cover" src="${esc(cover)}" loading="lazy" alt="ปก ${esc(w.title)}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`:''}
+    <div class="cover-placeholder" style="${cover?'display:none;':''}">📚</div>
+    <div class="ctitle">${esc(d.title||w.title)}</div><div class="cauthor">${esc(d.authors||w.author||'ผู้แต่งยังไม่ระบุ')}</div>
+    ${d.pages?`<div class="cmeta">${esc(d.pages)} หน้า</div>`:''}${d.publisher?`<div class="cmeta">${esc(d.publisher)}</div>`:''}
+    </div><div class="w-acts"><button class="b-edit w-buy${bought?' undo':''}" data-wbuy="${esc(w.id)}">${bought?'↩':'✓'}</button><button class="b-edit" data-wedit="${esc(w.id)}">✎</button><button class="b-del" data-wdel="${esc(w.id)}">✕</button></div></article>`;
 }
 function renderWishGroup(arr,label,mode){
   const bought=label==='หนังสือที่ซื้อแล้ว';
   let body='';
   if(!arr.length) body='<div class="mff-shelf-empty">ยังไม่มีหนังสือในหมวดนี้</div>';
-  else body=`<div class="${mode==='grid'?'mbk-shelf-grid':'mbk-shelf-list'}">${arr.map(renderWishCard).join('')}</div>`;
+  else if(mode==='grid') body=`<div class="mbk-wish-cards">${arr.map(renderWishCard).join('')}</div>`;
+  else body=arr.map(wishRow).join('');
   return `<div class="mbk-hint" style="margin:10px 0 4px;font-weight:700;color:var(--ink-soft);${bought?'border-top:1px dashed var(--line);padding-top:10px':''}">${label} (${arr.length})</div>${body}`;
 }
 function renderWish(){
   const list=wishes.slice(), want=list.filter(w=>w.status!=='bought'), got=list.filter(w=>w.status==='bought');
   let mode='list';try{mode=localStorage.getItem('mbk_wishlist_view')||'list';}catch(e){}
   return `<div class="mff-shelf" id="wishCard"><div class="mff-shelf-head"><h4>🛒 Wish List <span class="count">${list.length}</span></h4><button class="mff-shelf-add" id="wishAdd">+ เพิ่มเล่มที่อยากซื้อ</button></div>
-    <div style="text-align:right;margin:-2px 0 6px"><button type="button" id="bookKeyBtn" style="border:0;background:transparent;color:var(--ink-faint);font-size:11.5px;text-decoration:underline;padding:4px">⚙️ API key ค้นหนังสือ${(()=>{try{return localStorage.getItem('google_books_api_key')?' (ตั้งแล้ว ✓)':''}catch(e){return ''}})()}</button></div>
-    <div class="mbk-wish-viewbar"><span class="mbk-hint">เลือกรูปแบบแสดงหนังสือ</span><div class="mbk-view-toggle"><button type="button" data-wview="list" class="${mode==='list'?'active':''}"><svg class="bkic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg> รายการ</button><button type="button" data-wview="grid" class="${mode==='grid'?'active':''}"><svg class="bkic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg> ปกหนังสือ</button></div></div>
+    <div style="text-align:right;margin:-2px 0 6px"><button type="button" id="bookKeyBtn" style="border:0;background:transparent;color:var(--ink-faint);font-size:11.5px;text-decoration:underline;padding:4px">⚙ API key ค้นหนังสือ${(()=>{try{return localStorage.getItem('google_books_api_key')?' (ตั้งแล้ว ✓)':''}catch(e){return ''}})()}</button></div>
+    <div class="mbk-wish-viewbar"><span class="mbk-hint">เลือกรูปแบบแสดงหนังสือ</span><div class="mbk-view-toggle"><button type="button" data-wview="list" class="${mode==='list'?'active':''}">☷ รายการ</button><button type="button" data-wview="grid" class="${mode==='grid'?'active':''}">▦ ปกหนังสือ</button></div></div>
     ${list.length?`<button type="button" id="wishFetchAll" class="mff-btn mff-btn-ghost" style="width:100%;margin:0 0 10px;min-height:38px;font-size:12.5px">📚 ดึงรายละเอียดหนังสือทุกเล่ม (${list.filter(x=>!(loadInfo()[x.id]||{}).title).length} เล่มที่ยังไม่มี)</button>`:''}
     ${renderWishGroup(want,'หนังสือที่อยากได้',mode)}${renderWishGroup(got,'หนังสือที่ซื้อแล้ว',mode)}</div>`;
 }
@@ -861,15 +809,14 @@ function render(){
   root.innerHTML=`
     <div class="mff-search-wrap">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <input id="bookSearch" class="mff-search-input" placeholder="ค้นหาหนังสือ / ผู้แต่ง / ISBN …" autocomplete="off">
+      <input id="bookSearch" class="mff-search-input" placeholder="ค้นหาหนังสือ / ผู้แต่ง / ISBN (Drive + ออนไลน์)..." autocomplete="off">
       <button type="button" class="mbk-search-submit" id="bookSearchSubmit" aria-label="ค้นหา">ค้นหา</button>
     </div>
     <div class="mbk-discovery-actions">
-      <button type="button" id="mbkImportBook" class="mbk-import-primary">+ เพิ่มหนังสือ / นำเข้าปก</button>
+      <button type="button" id="mbkImportBook" class="mbk-import-primary">＋ เพิ่มหนังสือ / นำเข้าปก</button>
       <button type="button" id="mbkBrowseBook" class="mbk-import-secondary">ค้นหาหนังสือออนไลน์ ↗</button>
     </div>
     ${renderGoalCard()}
-    ${renderCoverMigrateBar()}
     ${renderWish()}
     ${SHELVES.map(sh=>renderShelf(sh)).join('')}
   `;
@@ -898,7 +845,6 @@ function render(){
 
   document.getElementById('mbkImportBook')?.addEventListener('click',()=>openCoverImportModal('reading'));
   document.getElementById('mbkBrowseBook')?.addEventListener('click',()=>{view={mode:'search'};render();});
-  document.getElementById('mbkMigrateCovers')?.addEventListener('click',migrateCoversToDrive);
   wireShelfEvents();
   wireWish();
 }
@@ -966,77 +912,6 @@ async function mbkImageFileToDataUrl(file){
   if(out.length>48000)throw new Error('รูปนี้ยังใหญ่เกินระบบ กรุณาเลือกรูปที่เล็กลง');
   return out;
 }
-
-/* ===================== รูปปกเก็บใน Google Drive (แทน data URL ในเซลล์ชีต) =====================
-   - อัปโหลดรูปไปโฟลเดอร์ "Suksan Book Covers" ใน Drive ของคุณ (สิทธิ์ drive.file เห็นเฉพาะไฟล์ที่แอปสร้าง)
-   - ตั้งให้ "ใครมีลิงก์ดูได้" เฉพาะไฟล์รูปปก เพื่อให้ <img> แสดงได้ทุกเครื่องโดยไม่ต้องล็อกอิน
-   - เก็บเป็น URL สั้นๆ ในชีต (CoverURL) ไม่ใช้ data URL ยาวๆ อีก */
-const COVER_SCOPE='https://www.googleapis.com/auth/drive.file';
-const COVER_FOLDER_NAME='Suksan Book Covers', COVER_FOLDER_KEY='mbk_cover_folder_id_v1';
-let coverToken=null, coverTokenExp=0, coverClient=null;
-function isDataCover(c){ return /^data:image\//i.test(c||''); }
-function coverUrlFromId(id){ return 'https://lh3.googleusercontent.com/d/'+id+'=w600'; }
-function dataUrlToBlob(d){ const m=/^data:([^;,]+)(;base64)?,(.*)$/s.exec(d||''); if(!m) throw new Error('รูปไม่ถูกต้อง'); const bin=m[2]?atob(m[3]):decodeURIComponent(m[3]); const u8=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i); return new Blob([u8],{type:m[1]}); }
-/* ขอสิทธิ์ drive.file — เรียกจากการกดปุ่มของผู้ใช้เท่านั้น (กัน popup ถูกบล็อก) */
-function ensureCoverToken(interactive){
-  if(coverToken && Date.now()<coverTokenExp) return Promise.resolve(coverToken);
-  if(!interactive) return Promise.resolve(null);
-  const cid=getGoogleClientId();
-  if(!cid || !window.google?.accounts?.oauth2){ toast('กรุณาเชื่อมต่อ Google ก่อน (Client ID เดียวกับโมดูลอื่น)'); return Promise.resolve(null); }
-  return new Promise(resolve=>{
-    let done=false; const fin=v=>{ if(!done){ done=true; resolve(v); } };
-    try{
-      coverClient=google.accounts.oauth2.initTokenClient({client_id:cid,scope:COVER_SCOPE,callback:r=>{
-        if(r.error){ fin(null); return; }
-        coverToken=r.access_token; coverTokenExp=Date.now()+Math.max(60,(Number(r.expires_in)||3600)-60)*1000; fin(coverToken);
-      }});
-      coverClient.requestAccessToken({prompt:''});
-    }catch(e){ fin(null); }
-    setTimeout(()=>fin(coverToken),20000);
-  });
-}
-async function coverApi(url,opts){
-  const r=await fetch(url,Object.assign({},opts,{headers:Object.assign({Authorization:'Bearer '+coverToken},(opts&&opts.headers)||{})}));
-  if(r.status===401||r.status===403){ coverToken=null; throw new Error('สิทธิ์ Drive ไม่พอหรือหมดอายุ กดอีกครั้งเพื่ออนุญาต'); }
-  if(!r.ok) throw new Error('Drive ตอบกลับ '+r.status);
-  return r.json();
-}
-async function ensureCoverFolder(){
-  let id=''; try{ id=localStorage.getItem(COVER_FOLDER_KEY)||''; }catch(e){}
-  if(id){ try{ const f=await coverApi('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(id)+'?fields=id,trashed'); if(f&&!f.trashed) return id; id=''; }catch(e){ if(!coverToken) throw e; id=''; } }
-  const q=encodeURIComponent("name='"+COVER_FOLDER_NAME+"' and mimeType='application/vnd.google-apps.folder' and trashed=false");
-  const l=await coverApi('https://www.googleapis.com/drive/v3/files?q='+q+'&fields=files(id)&spaces=drive');
-  id=(l.files&&l.files[0]&&l.files[0].id)||'';
-  if(!id){ const c=await coverApi('https://www.googleapis.com/drive/v3/files?fields=id',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:COVER_FOLDER_NAME,mimeType:'application/vnd.google-apps.folder'})}); id=c.id; }
-  try{ localStorage.setItem(COVER_FOLDER_KEY,id); }catch(e){}
-  return id;
-}
-async function uploadCoverBlobToDrive(blob,name){
-  const folder=await ensureCoverFolder();
-  const meta={name:(name||'cover')+'.jpg',parents:[folder],mimeType:blob.type||'image/jpeg'};
-  const form=new FormData(); form.append('metadata',new Blob([JSON.stringify(meta)],{type:'application/json'})); form.append('file',blob);
-  const f=await coverApi('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',body:form});
-  await coverApi('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(f.id)+'/permissions?fields=id',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role:'reader',type:'anyone'})});
-  return coverUrlFromId(f.id);
-}
-/* ย้ายรูปปกที่เป็น data URL ทั้งหมดไป Drive แล้วแทนด้วย URL */
-async function migrateCoversToDrive(){
-  const targets=books.filter(b=>isDataCover(b.cover));
-  if(!targets.length){ toast('ไม่มีรูปปกที่ต้องย้าย'); return; }
-  const tok=await ensureCoverToken(true); if(!tok){ toast('ยังไม่ได้รับสิทธิ์ Drive — กดอนุญาตแล้วลองใหม่'); return; }
-  let ok=0, fail=0;
-  for(const b of targets){
-    try{ toast('กำลังย้ายรูปปก '+(ok+fail+1)+'/'+targets.length+' ...'); b.cover=await uploadCoverBlobToDrive(dataUrlToBlob(b.cover),'cover-'+b.id); b.updatedAt=new Date().toISOString(); ok++; saveCache(); }
-    catch(e){ fail++; if(!coverToken) break; }
-  }
-  if(ok){ await syncSave(); }
-  toast(fail?`ย้ายสำเร็จ ${ok} / ไม่สำเร็จ ${fail} เล่ม — ลองกดอีกครั้ง`:`ย้ายรูปปก ${ok} เล่มไป Google Drive แล้ว ✅ กด Smart Sync ที่ Settings เพื่อซิงก์`);
-  render();
-}
-function renderCoverMigrateBar(){
-  const n=books.filter(b=>isDataCover(b.cover)).length; if(!n) return '';
-  return `<div class="mbk-migrate"><div><b>☁️ รูปปก ${n} เล่มยังเก็บในเครื่อง/ชีต</b><small>ย้ายไป Google Drive แล้วใช้ลิงก์แทน ซิงก์เร็วขึ้นและรูปไม่หาย</small></div><button type="button" id="mbkMigrateCovers">ย้ายไป Drive</button></div>`;
-}
 function mbkBindCoverUpload(inputId,buttonId,urlInputId,previewId){
   const input=document.getElementById(inputId),button=document.getElementById(buttonId),url=document.getElementById(urlInputId),preview=document.getElementById(previewId);
   if(!input||!button||!url)return;
@@ -1044,7 +919,7 @@ function mbkBindCoverUpload(inputId,buttonId,urlInputId,previewId){
   input.addEventListener('change',async()=>{
     const file=input.files&&input.files[0];if(!file)return;
     button.disabled=true;button.textContent='กำลังเตรียมรูป...';
-    try{let data=await mbkImageFileToDataUrl(file),shown=data,viaDrive=false;if(coverToken&&Date.now()<coverTokenExp){try{data=await uploadCoverBlobToDrive(dataUrlToBlob(shown),'cover-'+Date.now());viaDrive=true;}catch(e){}}url.value=data;if(preview)preview.innerHTML=`<img src="${shown}" alt="ตัวอย่างปกที่อัปโหลด">`;toast(viaDrive?'อัปโหลดรูปปกไป Google Drive แล้ว อย่าลืมกดบันทึก':'เพิ่มรูปปกแล้ว (เก็บในเครื่องก่อน) • ใช้ปุ่ม “ย้ายไป Drive” เพื่อเก็บเป็นลิงก์');}
+    try{const data=await mbkImageFileToDataUrl(file);url.value=data;if(preview)preview.innerHTML=`<img src="${data}" alt="ตัวอย่างปกที่อัปโหลด">`;toast('เพิ่มรูปปกจากเครื่องแล้ว อย่าลืมกดบันทึก');}
     catch(e){toast(e.message||'อัปโหลดรูปไม่สำเร็จ');}
     finally{button.disabled=false;button.textContent='📷 อัปโหลดรูปปกจากเครื่อง';input.value='';}
   });
@@ -1124,7 +999,7 @@ function renderShelf(sh){
   }).join('');
   return `<div class="mff-shelf mbk-goodreads-shelf" data-shelf="${sh.key}">
     <div class="mff-shelf-head"><h4>${sh.icon} ${sh.title} <span class="count">${list.length}</span></h4><button class="mff-shelf-add" data-addmanual="${sh.key}">+ เพิ่มหนังสือ</button></div>
-    <div class="mbk-shelf-viewbar"><div class="mbk-view-toggle"><button type="button" data-shelf-view="${sh.key}" data-mode="list" class="${mode==='list'?'active':''}"><svg class="bkic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg> รายการ</button><button type="button" data-shelf-view="${sh.key}" data-mode="grid" class="${mode==='grid'?'active':''}"><svg class="bkic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg> ปกหนังสือ</button></div></div>
+    <div class="mbk-shelf-viewbar"><div class="mbk-view-toggle"><button type="button" data-shelf-view="${sh.key}" data-mode="list" class="${mode==='list'?'active':''}">☷ รายการ</button><button type="button" data-shelf-view="${sh.key}" data-mode="grid" class="${mode==='grid'?'active':''}">▦ ปกหนังสือ</button></div></div>
     ${list.length?`<div class="${mode==='list'?'mbk-shelf-list':'mbk-shelf-grid'}">${cards}</div>`:`<div class="mff-shelf-empty">ยังไม่มีหนังสือในหมวดนี้ — เพิ่มจากร้านค้า หรือเพิ่มรูปปกได้เลย</div>`}
   </div>`;
 }
@@ -1302,7 +1177,7 @@ function renderSearchView(){
     </div>
     <div class="mff-search-wrap">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <input id="searchInput2" class="mff-search-input" placeholder="ค้นหาหนังสือ / ผู้แต่ง / ISBN …" autocomplete="off">
+      <input id="searchInput2" class="mff-search-input" placeholder="ค้นหาหนังสือ / ผู้แต่ง / ISBN (Drive + ออนไลน์)..." autocomplete="off">
       <button type="button" class="mbk-search-submit" id="searchSubmit2" aria-label="ค้นหา">ค้นหา</button>
     </div>
     <div class="mff-search-status" id="searchStatus" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>${searchResults.length?`พบ ${searchResults.length} รายการ${selCount?` • เลือกไว้ ${selCount} เล่ม`:''}`:'พิมพ์ชื่อหนังสือเพื่อค้นหา'}</span><button type="button" id="refreshBookSearch" style="border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:5px 8px;font:inherit;font-size:11px;color:var(--primary)">↻ อัปเดตข้อมูล</button></div>
