@@ -151,19 +151,30 @@ html body .mbk-cover-tap{border-radius:9px!important}
 html body .mbk-cover-tools{align-items:center}
 html body .mbk-cover-tools button{border:0!important;background:var(--a-fill,rgba(118,118,128,.12))!important;color:var(--a-accent,var(--primary))!important;border-radius:9px!important;font-weight:600;min-height:28px;display:inline-flex;align-items:center;justify-content:center;gap:4px;line-height:1}
 html body .mbk-cover-tools button:last-child:not(.w-edit){color:var(--ink-soft)!important}
-html body .mbk-wish-cov .mbk-cover-tools{flex-wrap:wrap}
 html body .mbk-wish-cov .mbk-cover-tools button{margin-left:0!important}
-html body .mbk-wish-cov .w-detail{order:1;flex:1 0 calc(100% - 34px)}
-html body .mbk-wish-cov .w-del{order:2;flex:0 0 28px;padding:0!important;color:var(--a-neg,#E0303F)!important;font-size:15px}
-html body .mbk-wish-cov .w-buy{order:3;flex:1 1 0;min-width:0;color:var(--a-pos,#1E9E4A)!important;background:color-mix(in srgb,var(--a-pos,#1E9E4A) 14%,transparent)!important}
+/* ชื่อ 2 บรรทัด + ผู้แต่ง 1 บรรทัด ล็อกความสูงให้ทุกการ์ดเท่ากัน */
+html body .mbk-wish-cov .mbk-cover-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
+html body .mbk-wish-cov .mbk-cover-author{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+/* โหมดปกหนังสือ: เหลือแต่ไอคอน ✓ ✎ × อยู่แถวเดียว ไม่มีปุ่มรายละเอียด (แตะที่ปกเพื่อเปิด) */
+html body .mbk-shelf-grid .mbk-wish-cov .mbk-cover-title{min-height:2.6em}
+html body .mbk-shelf-grid .mbk-wish-cov .mbk-cover-author{min-height:1.3em}
+html body .mbk-shelf-grid .mbk-wish-cov .mbk-cover-tools{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:6px}
+html body .mbk-shelf-grid .mbk-wish-cov .w-detail,html body .mbk-shelf-grid .mbk-wish-cov .lbl{display:none!important}
+html body .mbk-shelf-grid .mbk-wish-cov .mbk-cover-tools button{padding:0!important;min-width:0;min-height:30px;font-size:15px}
+html body .mbk-shelf-grid .mbk-wish-cov .w-buy{order:1}
+html body .mbk-shelf-grid .mbk-wish-cov .w-edit{order:2}
+html body .mbk-shelf-grid .mbk-wish-cov .w-del{order:3}
+/* โหมดรายการ: 4 ปุ่มอยู่แถวเดียวพอดี */
+html body .mbk-shelf-list .mbk-wish-cov .mbk-cover-tools{display:flex!important;flex-wrap:nowrap!important;gap:5px}
+html body .mbk-shelf-list .mbk-wish-cov .mbk-cover-tools button{font-size:11px;padding:0 8px!important;min-height:30px;white-space:nowrap;min-width:0}
+html body .mbk-shelf-list .mbk-wish-cov .w-detail{order:1;flex:0 1 auto}
+html body .mbk-shelf-list .mbk-wish-cov .w-buy{order:2;flex:0 1 auto}
+html body .mbk-shelf-list .mbk-wish-cov .w-edit{order:3;flex:0 1 auto}
+html body .mbk-shelf-list .mbk-wish-cov .w-del{order:4;flex:0 0 30px;margin-left:auto!important;padding:0!important;font-size:15px}
+html body .mbk-wish-cov .w-del{color:var(--a-neg,#E0303F)!important}
+html body .mbk-wish-cov .w-buy{color:var(--a-pos,#1E9E4A)!important;background:color-mix(in srgb,var(--a-pos,#1E9E4A) 14%,transparent)!important}
 html body .mbk-wish-cov .w-buy.undo{color:var(--ink-soft)!important;background:var(--a-fill,rgba(118,118,128,.12))!important}
-html body .mbk-wish-cov .w-edit{order:4;flex:1 1 0;min-width:0}
-html body .mbk-shelf-list .mbk-wish-cov .w-detail{flex:0 0 auto;padding:0 12px!important}
-html body .mbk-shelf-list .mbk-wish-cov .w-del{order:5;margin-left:auto!important}
-html body .mbk-shelf-list .mbk-wish-cov .w-buy,html body .mbk-shelf-list .mbk-wish-cov .w-edit{flex:0 0 auto;padding:0 10px!important}
-html body .mbk-shelf-list .mbk-wish-cov .mbk-cover-tools{row-gap:5px}
-html body .mbk-shelf-grid .mbk-wish-cov .mbk-cover-tools button{font-size:9.5px;padding:0 3px!important;white-space:nowrap}
-html body .mbk-cover-tools .bkic{width:12px;height:12px;margin:0;flex:none}
+html body .mbk-cover-tools .bkic{width:13px;height:13px;margin:0;flex:none}
 html body .mbk-online-search{margin:8px 12px 0!important;padding:12px 14px!important;border:0!important;border-radius:20px!important;background:var(--surface);box-shadow:var(--shadow-card,0 1px 3px rgba(0,0,0,.06))!important;box-sizing:border-box}
 html body .mbk-online-search h3{margin:2px 0 6px!important;font-size:14.5px}
 html body #refreshBookSearch{border:0!important;background:var(--a-fill,rgba(118,118,128,.12))!important;color:var(--a-accent,var(--primary))!important}
@@ -665,9 +676,7 @@ function renderWishCard(w){
     </button>
     <div class="mbk-cover-title">${esc(d.title||w.title)}</div>
     ${author?`<div class="mbk-cover-author">${esc(author)}</div>`:''}
-    ${meta?`<div class="mbk-cover-author">${esc(meta)}</div>`:''}
-    ${bmeta?`<div class="mbk-cover-author">${bmeta}</div>`:''}
-    <div class="mbk-cover-tools"><button type="button" class="w-detail" data-wopen="${id}">รายละเอียด</button><button type="button" class="w-del" data-wdel="${id}" aria-label="ลบ">×</button><button type="button" class="w-buy${bought?' undo':''}" data-wbuy="${id}" aria-label="${bought?'ย้อนกลับเป็นรอซื้อ':'ทำเครื่องหมายว่าซื้อแล้ว'}">${icBuy}${bought?'ย้อนกลับ':'ซื้อแล้ว'}</button><button type="button" class="w-edit" data-wedit="${id}" aria-label="แก้ไข">${icEdit}แก้ไข</button></div>
+    <div class="mbk-cover-tools"><button type="button" class="w-detail" data-wopen="${id}">รายละเอียด</button><button type="button" class="w-del" data-wdel="${id}" aria-label="ลบ">×</button><button type="button" class="w-buy${bought?' undo':''}" data-wbuy="${id}" aria-label="${bought?'ย้อนกลับเป็นรอซื้อ':'ทำเครื่องหมายว่าซื้อแล้ว'}">${icBuy}<span class="lbl">${bought?'ย้อนกลับ':'ซื้อแล้ว'}</span></button><button type="button" class="w-edit" data-wedit="${id}" aria-label="แก้ไข">${icEdit}<span class="lbl">แก้ไข</span></button></div>
   </article>`;
 }
 function renderWishGroup(arr,label,mode){
@@ -754,6 +763,8 @@ function editWishInfo(id,done){
   modal('กรอก/แก้ไขรายละเอียดเอง',
    `<div style="padding-bottom:8px">${f('isbn','ISBN (เลขหลังเล่ม ถ้ามี)',b.isbn,'เช่น 9786161234567')}<button type="button" id="bi_fetch" class="mff-btn mff-btn-ghost" style="width:100%;margin:8px 0 2px">🔍 ดึงข้อมูลจาก ISBN</button>
    ${f('authors','ผู้แต่ง',b.authors||w.author)}${f('publisher','สำนักพิมพ์',b.publisher)}${f('published','วันที่พิมพ์/ปีที่พิมพ์',b.published)}${f('pages','จำนวนหน้า',b.pages)}${f('cover','ลิงก์รูปปก (ถ้ามี)',b.cover,'https://...')}
+   <div class="mbk-cover-upload-row"><input id="bi_coverFile" type="file" accept="image/*" hidden><button type="button" id="bi_coverUploadBtn" class="mbk-cover-upload-btn">📷 อัปโหลดรูปปกจากเครื่อง</button><span class="mbk-cover-upload-hint">JPG / PNG / WebP</span></div>
+   <div id="bi_coverPreview" class="mbk-cover-preview">${b.cover?`<img src="${esc(b.cover)}" alt="ปก">`:'📕<span>ตัวอย่างรูปปกจะแสดงตรงนี้</span>'}</div>
    <label style="display:block;font-size:12px;color:var(--ink-soft);margin:8px 0 0">เนื้อหาโดยย่อ<textarea id="bi_desc" rows="5" style="width:100%;box-sizing:border-box;margin-top:3px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px">${esc(b.desc||'')}</textarea></label></div>`,
    [{label:'ยกเลิก',ghost:true,onClick:()=>done?done():closeModal()},
     {label:'บันทึก',onClick:()=>{
@@ -762,6 +773,7 @@ function editWishInfo(id,done){
       m[id]=Object.assign({},old,{title:old.title||w.title,isbn:g('isbn'),authors:g('authors'),publisher:g('publisher'),published:g('published'),pages:g('pages'),cover:g('cover').replace(/^http:/,'https:'),desc:g('desc'),manual:true,fetchedAt:new Date().toISOString()});
       saveInfo(m); toast('บันทึกรายละเอียดแล้ว'); openWishDetail(id);
     }}]);
+  mbkBindCoverUpload('bi_coverFile','bi_coverUploadBtn','bi_cover','bi_coverPreview');
   document.getElementById('bi_fetch').onclick=async()=>{
     const isbn=document.getElementById('bi_isbn').value; if(!isbn.trim()){ toast('ใส่เลข ISBN ก่อน'); return; }
     const btn=document.getElementById('bi_fetch'); btn.textContent='⏳ กำลังค้นหา...';
@@ -1165,7 +1177,7 @@ function openCoverImportModal(shelfKey){
     <div id="mbkCoverPreview" class="mbk-cover-preview">📕<span>ตัวอย่างรูปปกจะแสดงตรงนี้</span></div>
     <label class="mbk-import-label">ชื่อหนังสือ<input id="mbkImportTitle" placeholder="ยังไม่ทราบก็เว้นไว้ได้"></label>
     <label class="mbk-import-label">ผู้แต่ง<input id="mbkImportAuthor" placeholder="ผู้แต่ง (ถ้าทราบ)"></label>
-    <label class="mbk-import-label">เลือกชั้นหนังสือ<select id="mbkImportShelf">${SHELVES.map(s=>`<option value="${s.key}" ${s.key===shelfKey?'selected':''}>${s.icon} ${s.title}</option>`).join('')}</select></label>
+    <label class="mbk-import-label">เลือกชั้นหนังสือ<select id="mbkImportShelf"><option value="wish" ${shelfKey==='wish'?'selected':''}>🛒 Wish List</option>${SHELVES.map(s=>`<option value="${s.key}" ${s.key===shelfKey?'selected':''}>${s.icon} ${s.title}</option>`).join('')}</select></label>
     <p class="mbk-import-note">หมายเหตุ: ลิงก์หน้าสินค้า Shopee/TikTok มักป้องกันการอ่านข้อมูลอัตโนมัติจากเว็บแอปโดยตรง หากดึงรายละเอียดไม่ได้ ให้วาง URL รูปปกโดยตรง และกรอกชื่อเองได้</p>`;
   modal('เพิ่มหนังสือจากร้านค้า / รูปปก',body,[
     {label:'ยกเลิก',ghost:true,onClick:closeModal},
@@ -1176,6 +1188,11 @@ function openCoverImportModal(shelfKey){
       const author=document.getElementById('mbkImportAuthor').value.trim();
       if(!title&&!cover&&!sourceUrl){toast('ใส่ชื่อหนังสือ รูปปก หรือลิงก์อย่างน้อย 1 อย่าง');return;}
       const now=new Date().toISOString(), id=uuid();
+      if(document.getElementById('mbkImportShelf').value==='wish'){
+        wishes.push({id,title:title||'หนังสือ (ยังไม่ได้กรอกชื่อ)',author,year:new Date().getFullYear(),status:'want',createdAt:now,updatedAt:now});
+        const info=loadInfo(); info[id]={title:title||'',authors:author,cover,sourceUrl,manual:true,fetchedAt:now}; saveInfo(info);
+        saveWish(); closeModal(); render(); toast(cover?'เพิ่มเข้า Wish List พร้อมรูปปกแล้ว':'เพิ่มเข้า Wish List แล้ว'); return;
+      }
       books.push({id,title:title||'หนังสือ (ยังไม่ได้กรอกชื่อ)',author,status:document.getElementById('mbkImportShelf').value,
         driveFileId:'',driveFileName:'',mimeType:'image/cover',size:'',webViewLink:sourceUrl,sourceUrl,cover,
         addedAt:now,updatedAt:now});

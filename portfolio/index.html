@@ -1479,7 +1479,7 @@ const CURRENT_YEAR = new Date().getFullYear();
 let selectedYear = CURRENT_YEAR;
 /* ซ่อนเจ้าของพอร์ตจากการแสดงผลและการคำนวณทั้งหมดของหน้านี้ (ข้อมูลจริงยังอยู่ ไม่ถูกลบ/ไม่ถูกแก้ใน Sheets)
    ลบชื่อออกจากรายการนี้เพื่อให้กลับมาแสดงอีกครั้ง */
-const HIDDEN_OWNERS = new Set(['Wirocha']);
+const HIDDEN_OWNERS = new Set((()=>{ try{ const v=JSON.parse(localStorage.getItem('mff_hidden_owners_v1')||'null'); if(Array.isArray(v)) return v; }catch(e){} return ['Wirocha']; })()); /* ตั้งค่าได้ที่ Settings → ซ่อนเจ้าของพอร์ต */
 function isHiddenOwner(o){ return HIDDEN_OWNERS.has(canonicalOwner(o)); }
 function visibleFunds(){ return (DATA.funds||[]).filter(f=>!isHiddenOwner(f.owner)); }
 const OWNER_COLORS = {}; // filled dynamically
@@ -1923,7 +1923,7 @@ function updateLastUpdated(){
   }
   const d=new Date(ts);
   el.textContent='อัปเดตล่าสุด: '+d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})+' • '+d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' น.';
-  el.textContent+=' · v95';
+  el.textContent+=' · v96';
 }
 function saveData(data){
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));

@@ -538,7 +538,7 @@ function loadData(){
   return data;
 }
 /* ซ่อนเจ้าของที่กำหนดจากทุกการคำนวณ (อ่านอย่างเดียว ไม่แก้ข้อมูลจริง) */
-function hideOwners(d){d.funds=(d.funds||[]).filter(f=>!/^(wirocha|วิโรจา|วิโรชา|วิรุชา|วิโรช)$/i.test(String(f.owner||'').trim()));return d;}
+function hideOwners(d){let hid=['Wirocha'];try{const v=JSON.parse(localStorage.getItem('mff_hidden_owners_v1')||'null');if(Array.isArray(v))hid=v;}catch(e){}const alias={wirocha:/^(wirocha|วิโรจา|วิโรชา|วิรุชา|วิโรช)$/i};d.funds=(d.funds||[]).filter(f=>{const o=String(f.owner||'').trim();return !hid.some(h=>(alias[String(h).toLowerCase()]||new RegExp('^'+String(h).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$','i')).test(o));});return d;}
 let DATA = hideOwners(loadData());
 let selectedYear = CURRENT_YEAR;
 let lastRaw = localStorage.getItem(STORAGE_KEY);

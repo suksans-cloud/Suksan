@@ -263,6 +263,19 @@
       if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',render); else render();
     })();
     </script>
+    <section class="mff-settings-card" id="hideOwnerCard">
+      <h2>👁️ ซ่อนเจ้าของพอร์ตใน Portfolio</h2>
+      <p class="hint">ซ่อนเฉพาะการแสดงผลและยอดรวมของหน้า Portfolio เท่านั้น ข้อมูลและการซิงก์ยังอยู่ครบ ปิดสวิตช์เพื่อแสดงกลับมา</p>
+      <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 4px;font-weight:600;cursor:pointer"><span>ซ่อนข้อมูล Wirocha</span><input type="checkbox" id="hideWirochaToggle" style="width:46px;height:28px;accent-color:var(--primary)"></label>
+    </section>
+    <script>
+    (function(){
+      var K='mff_hidden_owners_v1', el=document.getElementById('hideWirochaToggle'); if(!el) return;
+      function get(){ try{ var v=JSON.parse(localStorage.getItem(K)||'null'); if(Array.isArray(v)) return v; }catch(e){} return ['Wirocha']; }
+      el.checked=get().indexOf('Wirocha')>-1;
+      el.onchange=function(){ var a=get().filter(function(x){return x!=='Wirocha';}); if(el.checked) a.push('Wirocha'); try{ localStorage.setItem(K,JSON.stringify(a)); }catch(e){} if(typeof toast==='function')try{ toast(el.checked?'ซ่อนข้อมูล Wirocha ใน Portfolio แล้ว':'แสดงข้อมูล Wirocha ใน Portfolio แล้ว'); }catch(e){} };
+    })();
+    </script>
     <section class="mff-settings-card" id="iconStyleCard">
       <h2>🧩 รูปแบบไอคอน</h2>
       <p class="hint">เลือกรูปทรงไอคอนเมนูหน้าหลัก My Plan และ My Tools ระบบจะจำไว้ในเครื่องนี้</p>
