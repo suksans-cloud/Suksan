@@ -1477,6 +1477,11 @@ const APP_BUILD = 'V83 Admin PIN Login';
 const MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 const CURRENT_YEAR = new Date().getFullYear();
 let selectedYear = CURRENT_YEAR;
+/* ซ่อนเจ้าของพอร์ตจากการแสดงผลและการคำนวณทั้งหมดของหน้านี้ (ข้อมูลจริงยังอยู่ ไม่ถูกลบ/ไม่ถูกแก้ใน Sheets)
+   ลบชื่อออกจากรายการนี้เพื่อให้กลับมาแสดงอีกครั้ง */
+const HIDDEN_OWNERS = new Set(['Wirocha']);
+function isHiddenOwner(o){ return HIDDEN_OWNERS.has(canonicalOwner(o)); }
+function visibleFunds(){ return (DATA.funds||[]).filter(f=>!isHiddenOwner(f.owner)); }
 const OWNER_COLORS = {}; // filled dynamically
 const PALETTE = ['#5B4AE8','#2F8F83','#D49A2A','#E05A78','#3B82C4','#8A63D2','#2E9E8E'];
 const OWNER_FIXED_COLORS = {
@@ -1918,7 +1923,7 @@ function updateLastUpdated(){
   }
   const d=new Date(ts);
   el.textContent='อัปเดตล่าสุด: '+d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})+' • '+d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' น.';
-  el.textContent+=' · v94';
+  el.textContent+=' · v95';
 }
 function saveData(data){
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
@@ -1936,7 +1941,7 @@ let currentOwnerFilter = 'ALL';
 function allTransactions(){return DATA.funds.flatMap(f=>(f.transactions||[]).map(t=>({...t,fundId:f.id,owner:f.owner,fundName:f.name})));}
 function monthTotalForYearMonth(year,month){return allTransactions().filter(t=>Number(t.year)===Number(year)&&Number(t.month)===Number(month)).reduce((s,t)=>s+(Number(t.amount)||0),0);}
 function currentMonthIndex(){return new Date().getMonth()+1;}
-function scopedFunds(){ return currentOwnerFilter==='ALL' ? DATA.funds : DATA.funds.filter(f=>f.owner===currentOwnerFilter); }
+function scopedFunds(){ const vf=visibleFunds(); return currentOwnerFilter==='ALL' ? vf : vf.filter(f=>f.owner===currentOwnerFilter); }
 function monthlyPlanTotal(){
   const y=selectedYear, m=currentMonthIndex();
   return scopedFunds().reduce((s,f)=>{
@@ -1967,7 +1972,7 @@ function annualActualTotal(){
   return scopedFunds().reduce((s,f)=>s+fundActual(f),0);
 }
 function filteredFunds(){
-  return DATA.funds.filter(f=>currentOwnerFilter==='ALL'||f.owner===currentOwnerFilter);
+  return visibleFunds().filter(f=>currentOwnerFilter==='ALL'||f.owner===currentOwnerFilter);
 }
 function getScopedCalcDashboardMetrics(){
   const overall=window.__calcDashboardMetrics;
@@ -2064,7 +2069,7 @@ function fundPlan(f){
   return Object.values(yd.planMonths||{}).reduce((a,b)=>a+(Number(b)||0),0);
 }
 function fundTarget(f){ const yd=yearData(f,selectedYear,true); return Number(Object.prototype.hasOwnProperty.call(yd,'masterTarget')?yd.masterTarget:yd.target)||0; }
-function owners(){ return [...new Set(DATA.funds.map(f=>f.owner))]; }
+function owners(){ return [...new Set(visibleFunds().map(f=>f.owner))]; }
 function ownerColor(owner){
   if(!OWNER_COLORS[owner]){
     OWNER_COLORS[owner] = OWNER_FIXED_COLORS[owner] || PALETTE[Object.keys(OWNER_COLORS).length % PALETTE.length];
@@ -2189,7 +2194,7 @@ function renderAllocTargets(total,totals){
 }
 function taxFundTotals(Y,curM){
   const per={};
-  DATA.funds.forEach(f=>{
+  visibleFunds().forEach(f=>{
     const code=canonicalFundCode(f.name), ac=String(FUND_MASTER[code]?.assetClass||'');
     const kind=(/^RMF/i.test(ac)||/RMF/i.test(code))?'rmf':(/thai\s*esg/i.test(ac)||/ESG/i.test(code))?'esg':null;
     if(!kind) return;
@@ -2204,7 +2209,7 @@ function publishPlanFeed(){
     const now=new Date(), Y=now.getFullYear(), M=now.getMonth()+1, owners={};
     const per=taxFundTotals(Y,M);
     Object.keys(per).forEach(n=>{ owners[n]=Object.assign({},owners[n]||{},{rmfPlan:per[n].rmf.plan,rmfDone:per[n].rmf.done,esgPlan:per[n].esg.plan,esgDone:per[n].esg.done}); });
-    DATA.funds.forEach(f=>{
+    visibleFunds().forEach(f=>{
       const yd=yearData(f,Y,false), n=Number(((yd&&yd.planMonths)||{})[M])||0; if(!n) return;
       const o=owners[f.owner]||(owners[f.owner]={}); o.monthPlan=(o.monthPlan||0)+n;
     });
@@ -2618,7 +2623,8 @@ async function refreshCalcDashboard(){
   const metrics={invested:pick('Total Invested'),value:pick('Current Portfolio Value'),pnl:pick('Net Profit/Loss'),returnPct:pick('Total Return')};
   const allocation=rows.slice(1).filter(r=>r[0]&&String(r[0]).toLowerCase()!=='total').map(r=>({label:r[0],value:calcDashNum(r[2]),share:calcDashNum(r[3])}));
   const owners={};fundRows.slice(1).forEach(r=>{const owner=String(r[0]||'').trim();if(!owner)return;const x=owners[owner]||(owners[owner]={owner,fundCount:0,invested:0,value:0,pnl:0});x.fundCount++;x.invested+=calcDashNum(r[5])||0;x.value+=calcDashNum(r[9])||0;x.pnl+=calcDashNum(r[10])||0;});
-  const ownerList=Object.values(owners).map(x=>({...x,returnPct:x.invested?x.pnl/x.invested:null})).sort((a,b)=>b.invested-a.invested);
+  const ownerList=Object.values(owners).filter(x=>!isHiddenOwner(x.owner)).map(x=>({...x,returnPct:x.invested?x.pnl/x.invested:null})).sort((a,b)=>b.invested-a.invested);
+   if(ownerList.length){const sum=k=>ownerList.reduce((s,x)=>s+(Number(x[k])||0),0),inv=sum('invested'),val=sum('value'),pnl=sum('pnl');metrics.invested=inv;metrics.value=val;metrics.pnl=pnl;metrics.returnPct=inv?pnl/inv:null;} /* รวมใหม่โดยไม่นับเจ้าของที่ซ่อน */
   window.__calcDashboardMetrics=metrics;window.__calcDashboardOwners=ownerList;window.__calcDashboardAllocation=allocation;
   renderCalcDashboard(metrics,allocation);renderSmartSummary();calcDashboardLastLoaded=Date.now();status.textContent='อัปเดตจาก Calc_Dashboard แล้ว • '+new Date().toLocaleString('th-TH')+' • อ่านอย่างเดียว';
  }catch(e){console.warn('Calc_Dashboard read-only load failed',e);status.textContent='อ่าน Calc_Dashboard ไม่สำเร็จ ตรวจสอบสิทธิ์บัญชี Google และการแชร์ชีตให้บัญชีที่เชื่อมต่อ';}
@@ -3032,7 +3038,7 @@ document.getElementById('importMasterBtn')?.addEventListener('click', importPlan
 /* ================= EXPORT CSV ================= */
 document.getElementById('exportBtn').addEventListener('click', ()=>{
   let rows = [['เจ้าของพอร์ต','กองทุน', ...MONTHS, 'เงินลงทุนจริง','เป้าหมาย/ปี','% ของเป้าหมาย']];
-  DATA.funds.forEach(f=>{
+  visibleFunds().forEach(f=>{
     const actual = fundActual(f);
     const target = fundTarget(f);
     const pct = target ? Math.round((actual/target)*100) : 0;
@@ -3233,12 +3239,12 @@ let managerTab=financeTab;
 // added Market Watch tickers, so it always reflects what's actually being invested in.
 function financeFundOwners(code){
  const owners=new Set();
- DATA.funds.forEach(f=>{if(fundMatchKey(f.name)===fundMatchKey(code))owners.add(f.owner);});
+ visibleFunds().forEach(f=>{if(fundMatchKey(f.name)===fundMatchKey(code))owners.add(f.owner);});
  return [...owners].join(' / ');
 }
 function financeMyFundsList(){
  const map=new Map();
- DATA.funds.forEach(f=>{
+ visibleFunds().forEach(f=>{
   const code=canonicalFundCode(f.name);
   if(!map.has(code))map.set(code,{ticker:code,name:FUND_MASTER[code]?.displayName||code,exchange:'FUND',group:FUND_MASTER[code]?.assetClass||'กองทุน'});
  });
@@ -3269,7 +3275,7 @@ function financeListForTab(tab){
 }
 function financeFundPortfolio(code){
  const canonical=canonicalFundCode(code);
- const records=DATA.funds.filter(f=>canonicalFundCode(f.name)===canonical);
+ const records=visibleFunds().filter(f=>canonicalFundCode(f.name)===canonical);
  let invested=0, investedWithUnits=0, pendingInvested=0, usedPlanFallback=false, totalTransactions=0, pendingTransactions=0;
  const txRecords=[];
  records.forEach(f=>{
@@ -3881,7 +3887,7 @@ document.getElementById('marketRefreshBtn')?.addEventListener('click',()=>pullMa
 function publishHomeSummary(){
   publishPlanFeed();
   try{
-    const codes=[...new Set(DATA.funds.map(f=>canonicalFundCode(f.name)))];
+    const codes=[...new Set(visibleFunds().map(f=>canonicalFundCode(f.name)))];
     let value=0,inv=0,day=0,funds=0,pending=0;
     codes.forEach(c=>{
       const p=financeFundPortfolio(c);
