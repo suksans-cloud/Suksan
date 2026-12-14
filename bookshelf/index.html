@@ -142,6 +142,81 @@ html body .mbk-view-toggle button:not(.active){color:var(--ink-soft)}
 html body .mbk-goal{border-color:var(--a-accent,var(--primary))!important;color:var(--a-accent,var(--primary))!important}
 .bkic{width:14px;height:14px;vertical-align:-2px;margin-right:2px}
 
+html body .mbk-shelf-list .mbk-lib-cov>*:not(.mbk-cover-tap){grid-column:2!important}
+html body .mbk-shelf-list .mbk-lib-cov .mbk-cover-tap{grid-row:1/span 6!important}
+html body .mbk-shelf-list .mbk-lib-cov .mbk-cover-author{min-height:0}
+html body .mbk-shelf-list .mbk-lib-cov .mbk-lib-pub:empty{display:none}
+html body .mbk-shelf-list .mbk-lib-cov .mbk-badges{margin:2px 0 4px}
+html body .mbk-cover-card .ico-d{display:none}
+html body .mbk-shelf-grid .mbk-cover-card:not(.mbk-lib-cov):not(.mbk-wish-cov) .b-detail .lbl{display:none}
+html body .mbk-shelf-grid .mbk-cover-card:not(.mbk-lib-cov):not(.mbk-wish-cov) .b-detail .ico-d{display:inline-block}
+html body .mbk-shelf-grid .mbk-cover-card:not(.mbk-lib-cov):not(.mbk-wish-cov) .mbk-cover-tools .b-detail,html body .mbk-shelf-grid .mbk-cover-card:not(.mbk-lib-cov):not(.mbk-wish-cov) .mbk-cover-tools .b-lib,html body .mbk-shelf-grid .mbk-cover-card:not(.mbk-lib-cov):not(.mbk-wish-cov) .mbk-cover-tools .b-del{flex:1 1 24px!important;min-width:0;padding:0!important;min-height:30px}
+html body .mbk-shelf-grid .mbk-cover-card:not(.mbk-lib-cov):not(.mbk-wish-cov) .mbk-cover-tools.has-file .b-read{flex:1 0 calc(100% - 36px)!important}
+html body .mbk-shelf-grid .mbk-cover-card:not(.mbk-lib-cov):not(.mbk-wish-cov) .mbk-cover-tools.has-file .b-dl{flex:0 0 30px!important}
+.mbk-toolrow{display:flex;gap:6px;overflow-x:auto;padding:0 12px 8px;scrollbar-width:none}
+.mbk-toolrow::-webkit-scrollbar{display:none}
+.mbk-toolrow button{flex:0 0 auto;border:0;border-radius:10px;min-height:34px;padding:0 12px;background:var(--a-fill,rgba(118,118,128,.12));color:var(--a-accent,var(--primary));font:600 12.5px inherit;cursor:pointer;white-space:nowrap}
+.mbk-scan-view{position:relative;flex:1;background:#000;overflow:hidden}
+.mbk-scan-view video{width:100%;height:100%;object-fit:cover}
+.mbk-scan-box{position:absolute;left:10%;right:10%;top:34%;height:22%;border:3px solid #fff;border-radius:14px;box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}
+.mbk-csv-preview{margin-top:10px;font-size:13px;color:var(--ink)}
+.mbk-csv-preview .err{color:var(--a-neg,#e0303f);font-weight:600}
+.mbk-csv-sample{margin-top:6px;font-size:12px;color:var(--ink-soft);line-height:1.6}
+.mbk-stats h5{margin:14px 0 6px;font-size:12.5px;color:var(--ink-soft)}
+.mbk-stat-big{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.mbk-stat-big>div{background:var(--a-fill,rgba(118,118,128,.1));border-radius:12px;padding:10px 6px;text-align:center}
+.mbk-stat-big b{display:block;font-size:19px;color:var(--ink)}.mbk-stat-big span{font-size:11px;color:var(--ink-soft)}
+.mbk-stat-row{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:12.5px}
+.mbk-stat-row .k{flex:0 0 38%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mbk-stat-row .b{flex:1;height:8px;border-radius:4px;background:var(--a-fill,rgba(118,118,128,.14));overflow:hidden}
+.mbk-stat-row .b i{display:block;height:100%;border-radius:4px;background:var(--a-accent,var(--primary))}
+.mbk-stat-row .v{flex:0 0 26px;text-align:right;font-weight:700}
+.mbk-stat-empty{font-size:12px;color:var(--ink-faint)}
+
+/* ===== ห้องสมุด: แท็บ ตัวกรอง การ์ด ===== */
+.mbk-tabs{display:flex;gap:4px;margin:6px 12px 12px;padding:3px;border-radius:12px;background:var(--a-fill,rgba(118,118,128,.12))}
+.mbk-tabs button{flex:1;border:0;border-radius:10px;min-height:38px;background:transparent;color:var(--ink-soft);font:600 13.5px inherit;cursor:pointer}
+.mbk-tabs button.active{background:var(--a-seg-on,#fff);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.mbk-tabs .count{display:inline-block;min-width:18px;padding:0 6px;margin-left:3px;border-radius:9px;background:color-mix(in srgb,var(--a-accent,var(--primary)) 14%,transparent);color:var(--a-accent,var(--primary));font-size:11px}
+.mbk-lib-stats{padding:0 14px 8px;font-size:12px;color:var(--ink-soft)}
+.mbk-lib-search{display:flex;align-items:center;gap:8px;margin:0 12px 8px;padding:0 12px;height:40px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface)}
+.mbk-lib-search svg{width:17px;height:17px;flex:none;color:var(--ink-faint)}
+.mbk-lib-search input{flex:1;min-width:0;border:0;background:transparent;outline:0;font:inherit;font-size:14px;color:var(--ink)}
+.mbk-chips{display:flex;gap:6px;overflow-x:auto;padding:0 12px 8px;scrollbar-width:none}
+.mbk-chips::-webkit-scrollbar{display:none}
+.mbk-chips button{flex:0 0 auto;border:0;border-radius:16px;min-height:32px;padding:0 12px;background:var(--a-fill,rgba(118,118,128,.12));color:var(--ink-soft);font:600 12.5px inherit;cursor:pointer}
+.mbk-chips button small{opacity:.7;margin-left:2px}
+.mbk-chips button.active{background:var(--a-accent,var(--primary));color:#fff}
+.mbk-sort{height:34px;border:0;border-radius:10px;background:var(--a-fill,rgba(118,118,128,.12));color:var(--ink);padding:0 8px;font:600 12px inherit}
+.mbk-lib-shelf .mbk-shelf-viewbar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mbk-badges{display:flex;flex-wrap:wrap;gap:3px;margin:3px 0 4px;min-height:18px}
+.mbk-badge{display:inline-block;padding:1px 7px;border-radius:9px;background:var(--a-fill,rgba(118,118,128,.12));color:var(--ink-soft);font-size:10px;font-weight:600;line-height:1.5}
+.mbk-badge.st-reading{background:color-mix(in srgb,var(--a-accent,#0a7aff) 16%,transparent);color:var(--a-accent,var(--primary))}
+.mbk-badge.st-finished{background:color-mix(in srgb,var(--a-pos,#1e9e4a) 16%,transparent);color:var(--a-pos,#1e9e4a)}
+.mbk-badge.st-library,.mbk-badge.st-queued{background:color-mix(in srgb,#d99b20 18%,transparent);color:#a8741a}
+.mbk-badge.warn{background:color-mix(in srgb,var(--a-neg,#e0303f) 14%,transparent);color:var(--a-neg,#e0303f)}
+html body .mbk-lib-cov .mbk-cover-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
+html body .mbk-lib-cov .mbk-cover-author{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3;min-height:1.3em}
+html body .mbk-lib-cov .mbk-cover-tools{flex-wrap:wrap}
+html body .mbk-lib-cov .l-act{order:1;flex:1 0 100%;background:var(--a-accent,var(--primary))!important;color:#fff!important}
+html body .mbk-lib-cov .l-act.ghost{background:var(--a-fill,rgba(118,118,128,.12))!important;color:var(--ink-soft)!important}
+html body .mbk-lib-cov .b-detail{order:2;flex:1 1 0;min-width:0}
+html body .mbk-lib-cov .b-del{order:3;flex:0 0 30px;margin-left:0!important;padding:0!important}
+html body .mbk-shelf-list .mbk-lib-cov .mbk-cover-tools{flex-wrap:nowrap}
+html body .mbk-shelf-list .mbk-lib-cov .l-act{flex:0 0 auto;padding:0 12px!important}
+html body .mbk-shelf-list .mbk-lib-cov .b-detail{flex:0 1 auto;padding:0 12px!important}
+html body .mbk-shelf-list .mbk-lib-cov .b-del{margin-left:auto!important}
+html body .mbk-lib-cov .lbl{font-size:12px}
+html body .mbk-cover-tools .b-lib{flex:0 0 30px;padding:0!important;font-size:14px;filter:grayscale(1);opacity:.65}
+html body .mbk-cover-tools .b-lib.on{filter:none;opacity:1;background:color-mix(in srgb,var(--a-accent,#0a7aff) 16%,transparent)!important}
+html body .mbk-shelf-grid .mbk-cover-card:not(.mbk-lib-cov):not(.mbk-wish-cov) .mbk-cover-tools:not(.has-file){flex-wrap:nowrap}
+html body .mbk-shelf-grid .mbk-cover-card:not(.mbk-lib-cov):not(.mbk-wish-cov) .mbk-cover-tools:not(.has-file) .b-detail{flex:1 1 0;min-width:0;padding:0 4px!important;font-size:11px}
+html body .mbk-lib-search input{border:0!important;background:transparent!important;box-shadow:none!important;height:100%!important;min-height:0!important;padding:0!important;border-radius:0!important}
+details.mbk-libfields{margin:8px 0;padding:8px 10px;border-radius:12px;background:var(--a-fill,rgba(118,118,128,.08))}
+details.mbk-libfields summary{font-weight:700;font-size:13px;cursor:pointer;padding:4px 0}
+.mbk-check{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;margin:6px 0}
+.mbk-check input{width:20px;height:20px}
+
 /* ปุ่มอ่าน/ดาวน์โหลด PDF + หน้าอ่านในแอป */
 html body .mbk-cover-tools.has-file{flex-wrap:wrap}
 html body .mbk-cover-tools .b-read{flex:1 1 0;min-width:0;background:var(--a-accent,var(--primary))!important;color:#fff!important}
@@ -244,7 +319,7 @@ const SEARCH_CACHE_KEY='mff_bookshelf_search_cache_v2';
 const BOOK_META_CACHE_KEY='mff_bookshelf_meta_cache_v1';
 const TAB='BookshelfItems';
 const WISH_KEY='mff_wishlist_cache_v1', WISH_DIRTY='mff_sync_dirty_v1_wishlist';
-const HEADERS=['ID','Title','Status','DriveFileId','DriveFileName','MimeType','Size','WebViewLink','AddedAt','UpdatedAt','Progress','Borrower','DueDate','FinishedAt','CoverURL','SourceURL','Author','Publisher','PageCount','ISBN','MyRating'];
+const HEADERS=['ID','Title','Status','DriveFileId','DriveFileName','MimeType','Size','WebViewLink','AddedAt','UpdatedAt','Progress','Borrower','DueDate','FinishedAt','CoverURL','SourceURL','Author','Publisher','PageCount','ISBN','MyRating','InLibrary','Format','Location','Series','SeriesNo','PurchasedAt','Price','Store','Tags','Language'];
 
 let sheetsToken=null, sheetsTokenExpiresAt=0, sheetsClient=null;
 let driveToken=null, driveTokenExpiresAt=0, driveClient=null;
@@ -362,7 +437,7 @@ function mergeById(localList, remoteList){
   return Array.from(map.values());
 }
 async function pullBooks(force){
-  const j=await sheetsApi(`https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sheetId)}/values/${TAB}!A:U`);
+  const j=await sheetsApi(`https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sheetId)}/values/${TAB}!A:AE`);
   const rows=(j.values||[]).slice(1);
   const remote=rows.filter(r=>r[0]).map(r=>({id:r[0],title:r[1]||'',status:r[2]||'queued',driveFileId:r[3]||'',driveFileName:r[4]||'',mimeType:r[5]||'',size:r[6]||'',webViewLink:r[7]||'',addedAt:r[8]||'',updatedAt:r[9]||'',...bookExtras(r)}));
   if(force){ books=remote; saveCache(); return; }
@@ -373,9 +448,9 @@ async function pullBooks(force){
   if(needsPushBack) await pushBooks();
 }
 async function pushBooks(){
-  const values=[HEADERS].concat(books.map(b=>[b.id,b.title,b.status,b.driveFileId,b.driveFileName,b.mimeType,b.size,b.webViewLink,b.addedAt,b.updatedAt,b.progress||'',b.borrower||'',b.dueDate||'',b.finishedAt||'',b.cover||'',b.sourceUrl||'',b.author||'',b.publisher||'',b.pages||'',b.isbn||'',b.rating||'']));
+  const values=[HEADERS].concat(books.map(b=>[b.id,b.title,b.status,b.driveFileId,b.driveFileName,b.mimeType,b.size,b.webViewLink,b.addedAt,b.updatedAt,b.progress||'',b.borrower||'',b.dueDate||'',b.finishedAt||'',b.cover||'',b.sourceUrl||'',b.author||'',b.publisher||'',b.pages||'',b.isbn||'',b.rating||'',...libCols(b)]));
   await ensureBookshelfTab();
-  await sheetsApi(`https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sheetId)}/values/${TAB}!A:U:clear`,{method:'POST',body:'{}'});
+  await sheetsApi(`https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sheetId)}/values/${TAB}!A:AE:clear`,{method:'POST',body:'{}'});
   await sheetsApi(`https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sheetId)}/values/${TAB}!A1?valueInputOption=USER_ENTERED`,{method:'PUT',body:JSON.stringify({range:`${TAB}!A1`,majorDimension:'ROWS',values})});
 }
 async function syncSave(){
@@ -896,6 +971,7 @@ function wireWish(){
     if(w.status==='bought'){ w.status='want'; delete w.boughtAt; toast('ย้ายกลับไปรอซื้อ'); }
     else { w.status='bought'; w.boughtAt=now; toast('ย้ายไปรายการที่ซื้อแล้ว ✅'); }
     w.updatedAt=now; saveWish(); render();
+    if(w.status==='bought') setTimeout(()=>askAddToLibrary(w),250);
   }));
   document.querySelectorAll('[data-wdel]').forEach(b=>b.addEventListener('click',()=>{
     const w=wishes.find(x=>x.id===b.dataset.wdel); if(!w) return;
@@ -910,7 +986,9 @@ function render(){
   try{ normalizeWishCovers(); }catch(e){}
   const root=document.getElementById('viewRoot');
   if(view.mode==='search'){ renderSearchView(); return; }
+  if(bkTab==='library'){ document.getElementById('bookBack')?.remove(); renderLibraryView(); return; }
   root.innerHTML=`
+    ${renderBkTabs()}
     <div class="mff-search-wrap">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
       <input id="bookSearch" class="mff-search-input" placeholder="ค้นหาหนังสือ / ผู้แต่ง / ISBN …" autocomplete="off">
@@ -951,11 +1029,303 @@ function render(){
   document.getElementById('mbkImportBook')?.addEventListener('click',()=>openCoverImportModal('reading'));
   document.getElementById('mbkBrowseBook')?.addEventListener('click',()=>{view={mode:'search'};render();});
   document.getElementById('mbkMigrateCovers')?.addEventListener('click',migrateCoversToDrive);
+  wireBkTabs();
   wireShelfEvents();
   wireWish();
 }
 
 
+
+/* ===================== ห้องสมุดของฉัน (My Library) =====================
+   เล่มเดียวกันกับชั้นอ่าน: ติดป้าย inLibrary หรือ status:'library' (อยู่เฉพาะห้องสมุด ไม่ขึ้นชั้นอ่าน)
+   ข้อมูล (ชื่อ ผู้แต่ง สำนักพิมพ์ ปก ISBN ไฟล์ PDF) ใช้ร่วมกัน แก้ที่เดียวเปลี่ยนทุกที่ */
+const LIB_FORMATS={paper:'เล่มจริง',ebook:'e-book',pdf:'PDF',audio:'หนังสือเสียง'};
+const LIB_STATUS={library:'ยังไม่เคยอ่าน',queued:'รออ่าน',reading:'กำลังอ่าน',finished:'อ่านจบแล้ว'};
+let bkTab='shelves', libFilter='all', libQuery='', libSort='new';
+try{ bkTab=localStorage.getItem('mbk_tab')==='library'?'library':'shelves'; }catch(e){}
+function inLib(b){ return !!(b&&(b.inLibrary||b.status==='library')); }
+function libCols(b){ return [inLib(b)?'1':'',b.format||'',b.location||'',b.series||'',b.seriesNo||'',b.purchasedAt||'',b.price||'',b.store||'',b.tags||'',b.language||'']; }
+function libFromRow(r){ const o={}; if(r[21]==='1'||r[21]===1||String(r[21]).toUpperCase()==='TRUE') o.inLibrary=true; ['format','location','series','seriesNo','purchasedAt','price','store','tags','language'].forEach((k,i)=>{ if(r[22+i]) o[k]=r[22+i]; }); return o; }
+function isbnDigits(s){ return String(s||'').replace(/[^0-9Xx]/g,'').toUpperCase(); }
+function findLibraryDuplicate(c,ignoreId){
+  const ic=isbnDigits(c.isbn), tc=normalizeSearchTerm(String(c.title||'').replace(/\.pdf$/i,'')), ac=normalizeSearchTerm(c.author);
+  return books.find(b=>{
+    if(b.id===ignoreId||!inLib(b)) return false;
+    if(ic&&isbnDigits(b.isbn)===ic) return true;
+    const tb=normalizeSearchTerm(String(b.title||'').replace(/\.pdf$/i,'')), ab=normalizeSearchTerm(b.author);
+    return !!tc&&tc===tb&&(!ac||!ab||ac===ab);
+  });
+}
+function confirmDuplicate(dup,onYes){
+  modal('มีเล่มนี้ในห้องสมุดแล้ว', `<p style="font-size:13.5px;color:var(--ink-soft);margin:14px 0;line-height:1.6">ในห้องสมุดมี “<b>${esc(dup.title)}</b>”${dup.author?' ('+esc(dup.author)+')':''} อยู่แล้ว<br>ต้องการเพิ่มซ้ำอีกเล่มไหม (เช่น มีหลายเล่ม)</p>`,
+    [{label:'ยกเลิก',ghost:true,onClick:closeModal},{label:'เพิ่มซ้ำ',onClick:()=>{closeModal();onYes();}}]);
+}
+async function commitLib(msg){ saveCache(); render(); await syncSave(); if(msg) toast(msg); }
+async function toggleLibrary(id){
+  const b=books.find(x=>x.id===id); if(!b) return;
+  if(b.status==='library'){ toast('เล่มนี้อยู่เฉพาะในห้องสมุด ใช้ปุ่ม × ในห้องสมุดเพื่อลบ'); return; }
+  const now=new Date().toISOString();
+  if(b.inLibrary){ delete b.inLibrary; b.updatedAt=now; await commitLib('นำออกจากห้องสมุดแล้ว (เล่มยังอยู่บนชั้นอ่าน)'); return; }
+  const go=async()=>{ b.inLibrary=true; b.updatedAt=now; await commitLib('เพิ่มเข้าห้องสมุดแล้ว 📚'); };
+  const dup=findLibraryDuplicate(b,b.id); if(dup) confirmDuplicate(dup,go); else go();
+}
+async function libStartReading(id){
+  const b=books.find(x=>x.id===id); if(!b) return;
+  const rereading=b.status==='finished';
+  const doIt=async()=>{ const now=new Date().toISOString(); b.status='reading'; b.inLibrary=true; if(rereading) b.progress=0; else b.progress=Number(b.progress)||0; b.updatedAt=now; await commitLib(rereading?'เริ่มอ่านซ้ำ ย้ายไปชั้น “กำลังอ่าน” แล้ว':'ย้ายไปชั้น “กำลังอ่าน” แล้ว 📖'); };
+  if(b.borrower){ modal('เล่มนี้ยืมให้คนอื่นอยู่', `<p style="font-size:13.5px;color:var(--ink-soft);margin:14px 0">“<b>${esc(b.title)}</b>” ยืมให้ ${esc(b.borrower)} อยู่ ยังจะเริ่มอ่านเลยไหม</p>`,[{label:'ยกเลิก',ghost:true,onClick:closeModal},{label:'เริ่มอ่าน',onClick:()=>{closeModal();doIt();}}]); return; }
+  doIt();
+}
+async function libPutBack(id){
+  const b=books.find(x=>x.id===id); if(!b) return;
+  b.status='library'; b.inLibrary=true; b.updatedAt=new Date().toISOString();
+  await commitLib('วางกลับห้องสมุดแล้ว (ออกจากชั้นอ่าน)');
+}
+function libRemoveAsk(id){
+  const b=books.find(x=>x.id===id); if(!b) return;
+  const only=b.status==='library';
+  modal(only?'ลบหนังสือเล่มนี้?':'นำออกจากห้องสมุด?', `<p style="font-size:13.5px;color:var(--ink-soft);margin:14px 0;line-height:1.6">${only?`“<b>${esc(b.title)}</b>” อยู่เฉพาะในห้องสมุด การลบจะลบเล่มนี้ทั้งหมด`:`“<b>${esc(b.title)}</b>” จะถูกนำออกจากห้องสมุด แต่ยังอยู่บนชั้น “${esc(LIB_STATUS[b.status]||'')}” ตามเดิม`}</p>`,
+    [{label:'ยกเลิก',ghost:true,onClick:closeModal},{label:only?'ลบ':'นำออก',onClick:async()=>{ closeModal(); if(only) books=books.filter(x=>x.id!==id); else{ delete b.inLibrary; b.updatedAt=new Date().toISOString(); } await commitLib(only?'ลบแล้ว':'นำออกจากห้องสมุดแล้ว'); }}]);
+}
+function wishToLibrary(w){
+  const info=loadInfo()[w.id]||{}, now=new Date().toISOString();
+  const cand={title:info.title||w.title,author:info.authors||w.author||'',isbn:info.isbn||''};
+  const make=async()=>{
+    books.push({id:uuid(),title:cand.title||'หนังสือ',author:cand.author,publisher:info.publisher||'',pages:info.pages||'',isbn:cand.isbn,cover:info.cover||w.cover||'',sourceUrl:info.sourceUrl||info.link||'',
+      status:'library',inLibrary:true,progress:0,purchasedAt:(w.boughtAt||now).slice(0,10),format:'paper',addedAt:now,updatedAt:now});
+    await commitLib('เพิ่ม “'+(cand.title||'หนังสือ')+'” เข้าห้องสมุดแล้ว 📚');
+  };
+  const dup=findLibraryDuplicate(cand,''); if(dup) confirmDuplicate(dup,make); else make();
+}
+function askAddToLibrary(w){
+  modal('เพิ่มเข้าห้องสมุดเลยไหม?', `<p style="font-size:13.5px;color:var(--ink-soft);margin:14px 0;line-height:1.6">ซื้อ “<b>${esc(w.title)}</b>” แล้ว<br>ต้องการเพิ่มเข้าห้องสมุดของฉัน พร้อมข้อมูลและรูปปกที่ดึงไว้ไหม</p>`,
+    [{label:'ไม่ต้อง',ghost:true,onClick:closeModal},{label:'เพิ่มเข้าห้องสมุด',onClick:()=>{closeModal();wishToLibrary(w);}}]);
+}
+function renderBkTabs(){
+  const n=books.filter(inLib).length;
+  return `<div class="mbk-tabs" role="tablist"><button type="button" role="tab" data-bktab="shelves" class="${bkTab==='shelves'?'active':''}">📖 ชั้นอ่าน</button><button type="button" role="tab" data-bktab="library" class="${bkTab==='library'?'active':''}">📚 ห้องสมุด <span class="count">${n}</span></button></div>`;
+}
+function wireBkTabs(){
+  document.querySelectorAll('[data-bktab]').forEach(b=>b.addEventListener('click',()=>{ bkTab=b.dataset.bktab; try{localStorage.setItem('mbk_tab',bkTab);}catch(e){} render(); window.scrollTo(0,0); }));
+}
+function libMatches(b,q){
+  if(!q) return true; const s=normalizeSearchTerm([b.title,b.author,b.publisher,b.isbn,b.tags,b.series,b.location,b.store].join(' '));
+  return q.split(' ').every(w=>s.includes(w));
+}
+function renderLibCard(b){
+  const meta=(loadBookMetaCache()['title:'+normalizeSearchTerm(b.title)]||{}), cover=b.cover||meta.cover||'';
+  const st=b.status, id=esc(b.id);
+  const act= st==='reading' ? `<button type="button" class="l-act ghost" data-lputback="${id}">↩ <span class="lbl">วางกลับ</span></button>`
+           : st==='finished' ? `<button type="button" class="l-act" data-lstart="${id}">🔁 <span class="lbl">อ่านซ้ำ</span></button>`
+           : `<button type="button" class="l-act" data-lstart="${id}">📖 <span class="lbl">เริ่มอ่าน</span></button>`;
+  const badges=[`<span class="mbk-badge st-${st}">${esc(LIB_STATUS[st]||st)}</span>`, b.format&&LIB_FORMATS[b.format]?`<span class="mbk-badge">${esc(LIB_FORMATS[b.format])}</span>`:'', b.borrower?`<span class="mbk-badge warn">ยืมอยู่</span>`:''].join('');
+  return `<article class="mbk-cover-card mbk-lib-cov" data-id="${id}">
+    <button class="mbk-cover-tap" type="button" ${bookHasFile(b)?`data-read="${id}"`:`data-edit="${id}"`} aria-label="${bookHasFile(b)?'เปิดอ่าน ':'รายละเอียด '}${esc(b.title)}">
+      ${cover?`<img class="mbk-cover-img" src="${esc(cover)}" alt="ปก ${esc(b.title)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`:''}
+      <span class="mbk-cover-placeholder" style="${cover?'display:none':''}">📚<small>เพิ่มรูปปก</small></span>
+    </button>
+    <div class="mbk-cover-title">${esc(b.title)}</div>
+    <div class="mbk-cover-author">${esc(b.author||'—')}</div>
+    <div class="mbk-cover-author mbk-lib-pub">${esc([b.publisher,b.series?(b.series+(b.seriesNo?' #'+b.seriesNo:'')):''].filter(Boolean).join(' · '))}</div>
+    <div class="mbk-badges">${badges}</div>
+    <div class="mbk-cover-tools">${act}<button type="button" class="b-detail" data-edit="${id}">รายละเอียด</button><button type="button" class="b-del" data-lrm="${id}" aria-label="ลบ/นำออก">×</button></div>
+  </article>`;
+}
+function renderLibraryView(){
+  const root=document.getElementById('viewRoot');
+  const all=books.filter(inLib), q=normalizeSearchTerm(libQuery);
+  const cnt={unread:all.filter(b=>b.status==='library'||b.status==='queued').length,reading:all.filter(b=>b.status==='reading').length,finished:all.filter(b=>b.status==='finished').length};
+  let list=all.filter(b=>libMatches(b,q)&&(libFilter==='all'||(libFilter==='unread'&&(b.status==='library'||b.status==='queued'))||(libFilter==='reading'&&b.status==='reading')||(libFilter==='finished'&&b.status==='finished')));
+  const cmp={new:(a,b)=>String(b.addedAt||'').localeCompare(String(a.addedAt||'')),title:(a,b)=>String(a.title).localeCompare(String(b.title),'th'),author:(a,b)=>String(a.author||'~').localeCompare(String(b.author||'~'),'th')}[libSort]||(()=>0);
+  list=list.slice().sort(cmp);
+  let mode='grid';try{mode=localStorage.getItem('mbk_lib_view')||'grid';}catch(e){}
+  const chip=(k,l,n)=>`<button type="button" data-lfilter="${k}" class="${libFilter===k?'active':''}">${l}${n!==undefined?` <small>${n}</small>`:''}</button>`;
+  root.innerHTML=`${renderBkTabs()}
+    <div class="mff-shelf mbk-lib-shelf">
+      <div class="mff-shelf-head"><h4>📚 ห้องสมุดของฉัน <span class="count">${all.length}</span></h4><button class="mff-shelf-add" id="mbkLibAdd">+ เพิ่มหนังสือ</button></div>
+      <div class="mbk-toolrow"><button type="button" id="libScan">📷 สแกน ISBN</button><button type="button" id="libImport">⬆️ นำเข้า CSV</button><button type="button" id="libExport">⬇️ ส่งออก</button><button type="button" id="libStats">📊 สถิติ</button></div>
+      <div class="mbk-lib-stats">มี ${all.length} เล่ม · ยังไม่เคยอ่าน ${cnt.unread} · กำลังอ่าน ${cnt.reading} · อ่านจบ ${cnt.finished}</div>
+      <div class="mbk-lib-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="libQ" value="${esc(libQuery)}" placeholder="ค้นหาในห้องสมุด (ชื่อ / ผู้แต่ง / สำนักพิมพ์ / แท็ก)" autocomplete="off"></div>
+      <div class="mbk-chips">${chip('all','ทั้งหมด',all.length)}${chip('unread','ยังไม่เคยอ่าน',cnt.unread)}${chip('reading','กำลังอ่าน',cnt.reading)}${chip('finished','อ่านจบ',cnt.finished)}</div>
+      <div class="mbk-shelf-viewbar"><select id="libSort" class="mbk-sort" aria-label="เรียงลำดับ"><option value="new" ${libSort==='new'?'selected':''}>เพิ่มล่าสุด</option><option value="title" ${libSort==='title'?'selected':''}>ชื่อเรื่อง ก-ฮ</option><option value="author" ${libSort==='author'?'selected':''}>ผู้แต่ง ก-ฮ</option></select><div class="mbk-view-toggle"><button type="button" data-lview="list" class="${mode==='list'?'active':''}"><svg class="bkic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg> รายการ</button><button type="button" data-lview="grid" class="${mode==='grid'?'active':''}"><svg class="bkic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg> ปกหนังสือ</button></div></div>
+      ${list.length?`<div class="${mode==='list'?'mbk-shelf-list':'mbk-shelf-grid'}">${list.map(renderLibCard).join('')}</div>`:`<div class="mff-shelf-empty">${all.length?'ไม่พบหนังสือที่ตรงกับตัวกรอง':'ยังไม่มีหนังสือในห้องสมุด — กด “+ เพิ่มหนังสือ” หรือกด 📚 ที่หนังสือในชั้นอ่าน / ซื้อแล้วใน Wish List'}</div>`}
+    </div>`;
+  wireBkTabs();
+  document.getElementById('mbkLibAdd')?.addEventListener('click',()=>openLibraryAddModal());
+  document.getElementById('libScan')?.addEventListener('click',scanAddFlow);
+  document.getElementById('libImport')?.addEventListener('click',openLibraryImportModal);
+  document.getElementById('libExport')?.addEventListener('click',exportLibraryCsv);
+  document.getElementById('libStats')?.addEventListener('click',openLibraryStats);
+  let comp=false; const qi=document.getElementById('libQ');
+  qi?.addEventListener('compositionstart',()=>comp=true); qi?.addEventListener('compositionend',()=>{comp=false;libQuery=qi.value;renderLibraryView();document.getElementById('libQ').focus();});
+  qi?.addEventListener('input',()=>{ if(comp) return; libQuery=qi.value; const pos=qi.selectionStart; renderLibraryView(); const n=document.getElementById('libQ'); n.focus(); try{n.setSelectionRange(pos,pos);}catch(e){} });
+  document.querySelectorAll('[data-lfilter]').forEach(b=>b.addEventListener('click',()=>{libFilter=b.dataset.lfilter;renderLibraryView();}));
+  document.getElementById('libSort')?.addEventListener('change',e=>{libSort=e.target.value;renderLibraryView();});
+  document.querySelectorAll('[data-lview]').forEach(b=>b.addEventListener('click',()=>{try{localStorage.setItem('mbk_lib_view',b.dataset.lview);}catch(e){}renderLibraryView();}));
+  document.querySelectorAll('[data-lstart]').forEach(b=>b.addEventListener('click',()=>libStartReading(b.dataset.lstart)));
+  document.querySelectorAll('[data-lputback]').forEach(b=>b.addEventListener('click',()=>libPutBack(b.dataset.lputback)));
+  document.querySelectorAll('[data-lrm]').forEach(b=>b.addEventListener('click',()=>libRemoveAsk(b.dataset.lrm)));
+  document.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>openBookModal(b.dataset.edit)));
+  document.querySelectorAll('[data-read]').forEach(b=>b.addEventListener('click',()=>openBookReader(b.dataset.read)));
+}
+function openLibraryAddModal(pre){
+  pre=pre||{};
+  const f=(id,label,ph,extra)=>`<label>${label}<input id="${id}" placeholder="${ph||''}" ${extra||''}></label>`;
+  modal('เพิ่มหนังสือเข้าห้องสมุด', `<div class="mbk-form">
+    <button type="button" id="lib_scan" class="mff-btn mff-btn-ghost" style="width:100%;margin:2px 0 8px">📷 สแกนบาร์โค้ด ISBN</button>
+    ${f('lib_title','ชื่อหนังสือ *','ชื่อเรื่อง','value="'+esc(pre.title||'')+'"')}${f('lib_author','ผู้แต่ง','ผู้แต่ง','value="'+esc(pre.authors||pre.author||'')+'"')}
+    <div class="mbk-book-extra"><label>สำนักพิมพ์<input id="lib_publisher" placeholder="สำนักพิมพ์" value="${esc(pre.publisher||'')}"></label><label>จำนวนหน้า<input id="lib_pages" type="number" placeholder="หน้า" value="${esc(pre.pages||'')}"></label><label>ISBN<input id="lib_isbn" placeholder="ISBN" value="${esc(pre.isbn||'')}"></label></div>
+    <button type="button" id="lib_find" class="mff-btn mff-btn-ghost" style="width:100%;margin:5px 0 8px">🔎 ดึงข้อมูลและปกจากชื่อ / ISBN</button>
+    ${f('lib_cover','URL รูปปก','https://...','value="'+esc(pre.cover||'')+'"')}
+    <div class="mbk-cover-upload-row"><input id="lib_coverFile" type="file" accept="image/*" hidden><button type="button" id="lib_coverUploadBtn" class="mbk-cover-upload-btn">📷 อัปโหลดรูปปกจากเครื่อง</button><span class="mbk-cover-upload-hint">JPG / PNG / WebP</span></div>
+    <div id="lib_coverPreview" class="mbk-cover-preview">${pre.cover?`<img src="${esc(pre.cover)}" alt="ปก">`:'📕<span>ตัวอย่างปกจะแสดงตรงนี้</span>'}</div>
+    <div class="mbk-book-extra"><label>รูปแบบ<select id="lib_format">${Object.entries(LIB_FORMATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label><label>ตำแหน่งเก็บ<input id="lib_location" placeholder="ตู้ A ชั้น 2"></label><label>ภาษา<input id="lib_language" placeholder="ไทย / EN"></label></div>
+    <div class="mbk-book-extra"><label>ซีรีส์<input id="lib_series" placeholder="ชื่อซีรีส์"></label><label>เล่มที่<input id="lib_seriesNo" placeholder="1"></label><label>ราคา (บาท)<input id="lib_price" type="number" placeholder="0"></label></div>
+    <div class="mbk-book-extra"><label>วันที่ซื้อ<input id="lib_purchasedAt" type="date"></label><label>ร้านที่ซื้อ<input id="lib_store" placeholder="ร้าน / ออนไลน์"></label><label>แท็ก<input id="lib_tags" placeholder="นิยาย, สืบสวน"></label></div>
+  </div>`, [
+    {label:'ยกเลิก',ghost:true,onClick:closeModal},
+    {label:'เพิ่มเข้าห้องสมุด',onClick:()=>{
+      const v=id=>(document.getElementById(id)?.value||'').trim();
+      const title=v('lib_title'); if(!title){ toast('กรุณาใส่ชื่อหนังสือ'); return; }
+      const now=new Date().toISOString();
+      const nb={id:uuid(),title,author:v('lib_author'),publisher:v('lib_publisher'),pages:v('lib_pages'),isbn:v('lib_isbn'),cover:v('lib_cover'),status:'library',inLibrary:true,progress:0,
+        format:v('lib_format'),location:v('lib_location'),language:v('lib_language'),series:v('lib_series'),seriesNo:v('lib_seriesNo'),price:v('lib_price'),purchasedAt:v('lib_purchasedAt'),store:v('lib_store'),tags:v('lib_tags'),addedAt:now,updatedAt:now};
+      const add=async()=>{ books.push(nb); closeModal(); bkTab='library'; try{localStorage.setItem('mbk_tab','library');}catch(e){} await commitLib('เพิ่ม “'+title+'” เข้าห้องสมุดแล้ว 📚'); };
+      const dup=findLibraryDuplicate(nb,''); if(dup) confirmDuplicate(dup,add); else add();
+    }}
+  ]);
+  mbkBindCoverUpload('lib_coverFile','lib_coverUploadBtn','lib_cover','lib_coverPreview');
+  document.getElementById('lib_scan').addEventListener('click',()=>openIsbnScanner(isbn=>{ const el=document.getElementById('lib_isbn'); if(el) el.value=isbn; document.getElementById('lib_find')?.click(); }));
+  document.getElementById('lib_find').addEventListener('click',async()=>{
+    const term=(document.getElementById('lib_title').value||'').trim()||(document.getElementById('lib_isbn').value||'').trim();
+    if(!term){ toast('ใส่ชื่อหนังสือหรือ ISBN ก่อนค้นหา'); return; }
+    const btn=document.getElementById('lib_find'); btn.disabled=true; btn.textContent='⏳ กำลังค้นหาข้อมูล...';
+    try{ const found=await searchBooks(term,document.getElementById('lib_author').value.trim(),document.getElementById('lib_isbn').value.trim());
+      if(!found.length){ toast('ไม่พบข้อมูลหนังสือ ลองค้นด้วยชื่อที่สั้นลงหรือ ISBN'); return; }
+      const x=found[0], set=(id,val)=>{const el=document.getElementById(id); if(el&&val&&!el.value) el.value=val;};
+      set('lib_title',x.title); set('lib_author',x.authors); set('lib_publisher',x.publisher); set('lib_pages',x.pages); set('lib_isbn',x.isbn); set('lib_cover',x.cover);
+      if(x.cover){ document.getElementById('lib_coverPreview').innerHTML=`<img src="${esc(x.cover)}" alt="ปก">`; }
+      toast('เติมข้อมูลจากผลค้นหาอันดับแรกแล้ว ตรวจสอบก่อนบันทึก');
+    }catch(e){ toast('ค้นหาไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตหรือ API key'); }finally{ btn.disabled=false; btn.textContent='🔎 ดึงข้อมูลและปกจากชื่อ / ISBN'; }
+  });
+}
+
+/* ===================== เฟส 2: สแกน ISBN / นำเข้า-ส่งออก CSV / สถิติ ===================== */
+function stopScanner(){ const o=document.getElementById('mbkScan'); if(o){ try{ o._stream&&o._stream.getTracks().forEach(t=>t.stop()); }catch(e){} o._stop=true; o.remove(); } document.documentElement.style.overflow=''; }
+function openIsbnScanner(onIsbn){
+  const manual=(msg)=>{
+    modal('พิมพ์ ISBN', `<p style="font-size:13px;color:var(--ink-soft);margin:12px 0">${esc(msg)}</p><label class="mbk-form"><span style="font-weight:600;font-size:13px">ISBN (13 หลัก)</span><input id="scanManual" inputmode="numeric" placeholder="978..." style="margin-top:6px"></label>`,
+      [{label:'ยกเลิก',ghost:true,onClick:closeModal},{label:'ตกลง',onClick:()=>{ const v=isbnDigits(document.getElementById('scanManual').value); if(v.length<10){ toast('ISBN ไม่ถูกต้อง'); return; } closeModal(); onIsbn(v); }}]);
+  };
+  if(!('BarcodeDetector' in window)||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ manual('เบราว์เซอร์นี้ยังสแกนบาร์โค้ดไม่ได้ (ใช้ Chrome บน Android จะสแกนได้) พิมพ์เลข ISBN แทนได้เลย'); return; }
+  stopScanner();
+  const el=document.createElement('div'); el.id='mbkScan'; el.className='mbk-reader mbk-scan';
+  el.innerHTML=`<div class="mbk-reader-bar"><button type="button" class="mbk-reader-x" aria-label="ปิด">✕</button><b>สแกนบาร์โค้ด ISBN</b><button type="button" class="mbk-reader-act" id="scanTyped">พิมพ์เอง</button></div><div class="mbk-scan-view"><video playsinline muted autoplay></video><div class="mbk-scan-box"></div></div><div class="mbk-reader-hint">เล็งบาร์โค้ดด้านหลังเล่ม (ขึ้นต้น 978 / 979) ให้อยู่ในกรอบ</div>`;
+  document.body.appendChild(el); document.documentElement.style.overflow='hidden';
+  el.querySelector('.mbk-reader-x').onclick=stopScanner;
+  el.querySelector('#scanTyped').onclick=()=>{ stopScanner(); manual('พิมพ์เลข ISBN ที่อยู่ใต้บาร์โค้ด'); };
+  (async()=>{
+    try{
+      const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false}); if(el._stop){ stream.getTracks().forEach(t=>t.stop()); return; }
+      el._stream=stream; const v=el.querySelector('video'); v.srcObject=stream; await v.play().catch(()=>{});
+      const det=new BarcodeDetector({formats:['ean_13','ean_8','upc_a']});
+      const loop=async()=>{
+        if(el._stop||!document.body.contains(el)) return;
+        try{ const r=await det.detect(v); const hit=r.map(x=>String(x.rawValue||'')).find(c=>/^97[89]\d{10}$/.test(c)); if(hit){ stopScanner(); toast('พบ ISBN '+hit); onIsbn(hit); return; } }catch(e){}
+        setTimeout(loop,250);
+      }; loop();
+    }catch(e){ stopScanner(); manual('เปิดกล้องไม่ได้ ('+(e&&e.name||'error')+') พิมพ์เลข ISBN แทนได้เลย'); }
+  })();
+}
+async function scanAddFlow(){
+  openIsbnScanner(async isbn=>{
+    const dup=findLibraryDuplicate({isbn},''); 
+    toast('กำลังดึงข้อมูลหนังสือ...');
+    let found=null; try{ const r=await searchBooks('', '', isbn); found=r&&r[0]; }catch(e){}
+    if(!found) toast('ไม่พบข้อมูลของ ISBN นี้ กรอกเองต่อได้');
+    openLibraryAddModal(Object.assign({isbn},found||{}));
+    if(dup) setTimeout(()=>toast('หมายเหตุ: ISBN นี้มีอยู่ในห้องสมุดแล้ว'),1200);
+  });
+}
+
+/* ---------- CSV ---------- */
+function parseCsv(text){
+  text=String(text||'').replace(/^\uFEFF/,'');
+  const first=text.split(/\r?\n/,1)[0]||''; const delim=(first.match(/\t/g)||[]).length>(first.match(/,/g)||[]).length?'\t':((first.match(/;/g)||[]).length>(first.match(/,/g)||[]).length?';':',');
+  const rows=[]; let row=[],cur='',q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){cur+='"';i++;} else q=false; } else cur+=c; }
+    else if(c==='"') q=true;
+    else if(c===delim){ row.push(cur); cur=''; }
+    else if(c==='\n'||c==='\r'){ if(c==='\r'&&text[i+1]==='\n') i++; row.push(cur); cur=''; if(row.some(x=>x.trim()!=='')) rows.push(row); row=[]; }
+    else cur+=c;
+  }
+  row.push(cur); if(row.some(x=>x.trim()!=='')) rows.push(row);
+  return rows;
+}
+function csvCell(v){ v=String(v==null?'':v); return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
+const CSV_COLS=[['title','ชื่อเรื่อง'],['author','ผู้แต่ง'],['publisher','สำนักพิมพ์'],['isbn','ISBN'],['pages','จำนวนหน้า'],['format','รูปแบบ'],['location','ตำแหน่งเก็บ'],['series','ซีรีส์'],['seriesNo','เล่มที่'],['price','ราคา'],['purchasedAt','วันที่ซื้อ'],['store','ร้านที่ซื้อ'],['tags','แท็ก'],['language','ภาษา'],['status','สถานะ'],['cover','URL รูปปก']];
+const CSV_SYN={title:['title','ชื่อเรื่อง','ชื่อหนังสือ','ชื่อ','name','book'],author:['author','authors','ผู้แต่ง','ผู้เขียน','นักเขียน'],publisher:['publisher','สำนักพิมพ์','สนพ'],isbn:['isbn','isbn13'],pages:['pages','pagecount','จำนวนหน้า','หน้า'],format:['format','รูปแบบ','ประเภท'],location:['location','ตำแหน่งเก็บ','ตำแหน่ง','ที่เก็บ','ชั้นวาง'],series:['series','ซีรีส์','ซีรีย์'],seriesNo:['seriesno','series no','เล่มที่','เล่ม','ลำดับ'],price:['price','ราคา'],purchasedAt:['purchasedat','วันที่ซื้อ','date','วันที่'],store:['store','ร้านที่ซื้อ','ร้าน','แหล่งที่ซื้อ'],tags:['tags','tag','แท็ก','หมวด','หมวดหมู่'],language:['language','ภาษา'],status:['status','สถานะ'],cover:['cover','coverurl','url รูปปก','รูปปก','ปก','image']};
+function csvFormat(v){ v=String(v||'').toLowerCase(); if(/pdf/.test(v)) return 'pdf'; if(/e-?book|อีบุ๊ก|digital|ดิจิทัล/.test(v)) return 'ebook'; if(/audio|เสียง/.test(v)) return 'audio'; if(v) return 'paper'; return ''; }
+function csvStatus(v){ v=String(v||'').toLowerCase(); if(/จบ|finish|read\b|done/.test(v)) return 'finished'; if(/กำลัง|reading/.test(v)) return 'reading'; if(/รออ่าน|queue|to-?read/.test(v)) return 'queued'; return 'library'; }
+function csvToBooks(rows){
+  if(!rows.length) return {items:[],map:{}};
+  const head=rows[0].map(h=>String(h).trim().toLowerCase().replace(/\s+/g,' '));
+  const idx={}; Object.entries(CSV_SYN).forEach(([k,syn])=>{ const i=head.findIndex(h=>syn.includes(h)); if(i>-1) idx[k]=i; });
+  if(idx.title===undefined) return {items:[],map:idx,error:'ไม่พบคอลัมน์ “ชื่อเรื่อง” (title) ในแถวแรกของไฟล์'};
+  const now=new Date().toISOString(), items=[];
+  rows.slice(1).forEach(r=>{
+    const g=k=>idx[k]===undefined?'':String(r[idx[k]]||'').trim(); const title=g('title'); if(!title) return;
+    items.push({id:uuid(),title,author:g('author'),publisher:g('publisher'),isbn:g('isbn'),pages:g('pages'),format:csvFormat(g('format')),location:g('location'),series:g('series'),seriesNo:g('seriesNo'),price:g('price'),purchasedAt:g('purchasedAt'),store:g('store'),tags:g('tags'),language:g('language'),cover:g('cover'),
+      status:csvStatus(g('status')),inLibrary:true,progress:0,addedAt:now,updatedAt:now});
+  });
+  return {items,map:idx};
+}
+function downloadText(name,text,mime){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:mime||'text/csv;charset=utf-8'})); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500); }
+function libraryCsv(){
+  const head=CSV_COLS.map(c=>c[1]).join(',');
+  const lines=books.filter(inLib).map(b=>CSV_COLS.map(([k])=>csvCell(k==='format'?(LIB_FORMATS[b.format]||''):k==='status'?(LIB_STATUS[b.status]||''):k==='cover'?(isDataCover(b.cover)?'':(b.cover||'')):b[k])).join(','));
+  return '\uFEFF'+[head].concat(lines).join('\r\n');
+}
+function exportLibraryCsv(){
+  const n=books.filter(inLib).length; if(!n){ toast('ยังไม่มีหนังสือในห้องสมุดให้ส่งออก'); return; }
+  downloadText('my-library-'+new Date().toISOString().slice(0,10)+'.csv',libraryCsv()); toast('ส่งออก '+n+' เล่มเป็น CSV แล้ว (เปิดใน Excel / Google Sheets ได้)');
+}
+function openLibraryImportModal(){
+  modal('นำเข้าหนังสือจากไฟล์ CSV', `<div class="mbk-form"><p style="font-size:13px;color:var(--ink-soft);line-height:1.6;margin:10px 0">ใช้ไฟล์ CSV (ถ้าเป็น Excel ให้ “บันทึกเป็น CSV UTF-8” ก่อน) แถวแรกเป็นหัวคอลัมน์ ต้องมี “ชื่อเรื่อง” อย่างน้อย คอลัมน์อื่นเลือกใส่ได้ (ผู้แต่ง สำนักพิมพ์ ISBN จำนวนหน้า รูปแบบ ตำแหน่งเก็บ ซีรีส์ เล่มที่ ราคา วันที่ซื้อ ร้านที่ซื้อ แท็ก ภาษา สถานะ URL รูปปก)</p>
+    <button type="button" id="csvTpl" class="mff-btn mff-btn-ghost" style="width:100%;margin:2px 0 8px">📄 ดาวน์โหลดไฟล์ตัวอย่าง</button>
+    <input id="csvFile" type="file" accept=".csv,text/csv,text/plain" hidden><button type="button" id="csvPick" class="mbk-cover-upload-btn" style="width:100%">เลือกไฟล์ CSV</button>
+    <div id="csvPreview" class="mbk-csv-preview"></div></div>`, [{label:'ปิด',ghost:true,onClick:closeModal},{label:'นำเข้า',onClick:()=>document.getElementById('csvDo')?.click()}]);
+  let parsed=null;
+  document.getElementById('csvTpl').onclick=()=>downloadText('library-template.csv','\uFEFF'+CSV_COLS.map(c=>c[1]).join(',')+'\r\n'+['ตัวอย่าง: หนังสือของฉัน','ผู้แต่งตัวอย่าง','สำนักพิมพ์ตัวอย่าง','9781234567897','320','เล่มจริง','ตู้ A ชั้น 2','','','250','2026-01-15','ร้านหนังสือ','นิยาย,สืบสวน','ไทย','ยังไม่เคยอ่าน',''].map(csvCell).join(','));
+  document.getElementById('csvPick').onclick=()=>document.getElementById('csvFile').click();
+  document.getElementById('csvFile').onchange=async e=>{
+    const f=e.target.files&&e.target.files[0]; if(!f) return;
+    const text=await f.text(); const res=csvToBooks(parseCsv(text)); const box=document.getElementById('csvPreview');
+    if(res.error){ box.innerHTML=`<p class="err">${esc(res.error)}</p>`; parsed=null; return; }
+    const dups=res.items.filter(b=>findLibraryDuplicate(b,'')).length;
+    parsed=res; box.innerHTML=`<p><b>${esc(f.name)}</b><br>พบ ${res.items.length} เล่ม${dups?` · ซ้ำกับที่มีอยู่ ${dups} เล่ม`:''}</p><label class="mbk-check"><input type="checkbox" id="csvSkip" checked> ข้ามเล่มที่ซ้ำ (ISBN หรือชื่อ+ผู้แต่งเดียวกัน)</label><button type="button" id="csvDo" hidden></button><div class="mbk-csv-sample">${res.items.slice(0,3).map(b=>`• ${esc(b.title)}${b.author?' — '+esc(b.author):''}`).join('<br>')}${res.items.length>3?'<br>…':''}</div>`;
+    document.getElementById('csvDo').onclick=async()=>{
+      if(!parsed||!parsed.items.length){ toast('ยังไม่มีข้อมูลให้นำเข้า'); return; }
+      const skip=document.getElementById('csvSkip')?.checked; let added=0, skipped=0;
+      parsed.items.forEach(b=>{ if(skip&&findLibraryDuplicate(b,'')){ skipped++; return; } books.push(b); added++; });
+      closeModal(); bkTab='library'; try{localStorage.setItem('mbk_tab','library');}catch(e){}
+      await commitLib('นำเข้า '+added+' เล่มแล้ว'+(skipped?' (ข้ามที่ซ้ำ '+skipped+')':''));
+    };
+  };
+}
+
+/* ---------- สถิติ ---------- */
+function openLibraryStats(){
+  const all=books.filter(inLib); if(!all.length){ toast('ยังไม่มีหนังสือในห้องสมุด'); return; }
+  const top=(fn,n)=>{ const m={}; all.forEach(b=>{ String(fn(b)||'').split(',').map(s=>s.trim()).filter(Boolean).forEach(k=>{m[k]=(m[k]||0)+1;}); }); return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,n); };
+  const bar=(rows)=>{ const mx=Math.max(1,...rows.map(r=>r[1])); return rows.length?rows.map(([k,v])=>`<div class="mbk-stat-row"><span class="k">${esc(k)}</span><span class="b"><i style="width:${Math.round(v/mx*100)}%"></i></span><span class="v">${v}</span></div>`).join(''):'<div class="mbk-stat-empty">ยังไม่มีข้อมูล</div>'; };
+  const value=all.reduce((s,b)=>s+(Number(String(b.price||'').replace(/[^0-9.]/g,''))||0),0);
+  const st={}; all.forEach(b=>{ const k=LIB_STATUS[b.status]||b.status; st[k]=(st[k]||0)+1; });
+  modal('สถิติห้องสมุด', `<div class="mbk-stats"><div class="mbk-stat-big"><div><b>${all.length}</b><span>เล่มทั้งหมด</span></div><div><b>${value?value.toLocaleString('th-TH'):'—'}</b><span>มูลค่า (บาท)</span></div><div><b>${all.filter(b=>b.status==='finished').length}</b><span>อ่านจบแล้ว</span></div></div>
+    <h5>สถานะการอ่าน</h5>${bar(Object.entries(st))}<h5>รูปแบบ</h5>${bar(top(b=>LIB_FORMATS[b.format]||'ไม่ระบุ',5))}<h5>สำนักพิมพ์ยอดนิยม</h5>${bar(top(b=>b.publisher,5))}<h5>ผู้แต่งที่มีมากสุด</h5>${bar(top(b=>b.author,5))}<h5>แท็ก</h5>${bar(top(b=>b.tags,6))}</div>`, [{label:'ปิด',ghost:true,onClick:closeModal}]);
+}
 /* ===================== ความคืบหน้า / การยืม / เป้าหมายการอ่าน ===================== */
 const BK_MON=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 function bookExtras(r){
@@ -967,6 +1337,7 @@ function bookExtras(r){
   if(r[14]) o.cover=r[14];
   if(r[15]) o.sourceUrl=r[15];
   if(r[16]) o.author=r[16]; if(r[17]) o.publisher=r[17]; if(r[18]) o.pages=r[18]; if(r[19]) o.isbn=r[19]; if(r[20]) o.rating=Number(r[20])||0;
+  Object.assign(o,libFromRow(r));
   return o;
 }
 function bkDaysTo(iso){
@@ -1130,7 +1501,13 @@ function openBookModal(id){
       <label>ลิงก์ร้านค้า<input id="mbkSource" value="${esc(bk.sourceUrl||'')}" placeholder="Shopee / TikTok / แหล่งข้อมูล"></label>
       <button type="button" id="mbkFindMetadata" class="mff-btn mff-btn-ghost" style="width:100%;margin:5px 0 8px">🔎 ค้นหาข้อมูลหนังสือและปก</button>
       <div class="mbk-book-extra"><label>สำนักพิมพ์<input id="mbkPublisher" value="${esc(bk.publisher||'')}" placeholder="สำนักพิมพ์"></label><label>จำนวนหน้า<input id="mbkPages" type="number" value="${esc(bk.pages||'')}" placeholder="จำนวนหน้า"></label><label>ISBN<input id="mbkISBN" value="${esc(bk.isbn||'')}" placeholder="ISBN"></label></div>
-      <label>ชั้นหนังสือ<select id="mbkShelf">${SHELVES.map(s=>`<option value="${s.key}" ${s.key===bk.status?'selected':''}>${s.icon} ${s.title}</option>`).join('')}</select></label>
+      <label>ชั้นหนังสือ<select id="mbkShelf"><option value="library" ${bk.status==='library'?'selected':''}>📚 ห้องสมุดเท่านั้น (ไม่ขึ้นชั้นอ่าน)</option>${SHELVES.map(s=>`<option value="${s.key}" ${s.key===bk.status?'selected':''}>${s.icon} ${s.title}</option>`).join('')}</select></label>
+      <details class="mbk-libfields" ${inLib(bk)?'open':''}><summary>📚 ข้อมูลห้องสมุด</summary>
+        <label class="mbk-check"><input type="checkbox" id="mbkInLib" ${inLib(bk)?'checked':''}> อยู่ในห้องสมุดของฉัน</label>
+        <div class="mbk-book-extra"><label>รูปแบบ<select id="mbkFormat"><option value="">—</option>${Object.entries(LIB_FORMATS).map(([k,v])=>`<option value="${k}" ${bk.format===k?'selected':''}>${v}</option>`).join('')}</select></label><label>ตำแหน่งเก็บ<input id="mbkLocation" value="${esc(bk.location||'')}" placeholder="ตู้ A ชั้น 2"></label><label>ภาษา<input id="mbkLanguage" value="${esc(bk.language||'')}" placeholder="ไทย / EN"></label></div>
+        <div class="mbk-book-extra"><label>ซีรีส์<input id="mbkSeries" value="${esc(bk.series||'')}"></label><label>เล่มที่<input id="mbkSeriesNo" value="${esc(bk.seriesNo||'')}"></label><label>ราคา (บาท)<input id="mbkPrice" type="number" value="${esc(bk.price||'')}"></label></div>
+        <div class="mbk-book-extra"><label>วันที่ซื้อ<input id="mbkPurchasedAt" type="date" value="${esc(bk.purchasedAt||'')}"></label><label>ร้านที่ซื้อ<input id="mbkStore" value="${esc(bk.store||'')}"></label><label>แท็ก<input id="mbkTags" value="${esc(bk.tags||'')}" placeholder="นิยาย, สืบสวน"></label></div>
+      </details>
       <label>ความคืบหน้าการอ่าน <b id="mbkPctLbl">${pr}%</b><input id="mbkPct" type="range" min="0" max="100" step="5" value="${pr}"></label>
       <label>คะแนนรีวิวของคุณ<select id="mbkRating"><option value="0" ${!bk.rating?'selected':''}>ยังไม่ให้คะแนน</option>${[1,2,3,4,5].map(n=>`<option value="${n}" ${Number(bk.rating)===n?'selected':''}>${'★'.repeat(n)}${'☆'.repeat(5-n)} · ${n}/5</option>`).join('')}</select></label>
 
@@ -1150,6 +1527,9 @@ function openBookModal(id){
         else if(bk.status==='finished'){ delete bk.finishedAt; }
       }
       bk.status=shelf; bk.progress=progress;
+      const gv=id=>(document.getElementById(id)?.value||'').trim();
+      bk.format=gv('mbkFormat'); bk.location=gv('mbkLocation'); bk.language=gv('mbkLanguage'); bk.series=gv('mbkSeries'); bk.seriesNo=gv('mbkSeriesNo'); bk.price=gv('mbkPrice'); bk.purchasedAt=gv('mbkPurchasedAt'); bk.store=gv('mbkStore'); bk.tags=gv('mbkTags');
+      if(shelf==='library'||document.getElementById('mbkInLib')?.checked) bk.inLibrary=true; else delete bk.inLibrary;
       bk.updatedAt=now; closeModal(); render(); await syncSave();
     }}
   ]);
@@ -1187,7 +1567,7 @@ function renderShelf(sh){
       ${(b.publisher||b.pages)?`<div class="mbk-cover-author">${esc(b.publisher||'')}${b.pages?' · '+esc(b.pages)+' หน้า':''}</div>`:''}
       ${b.rating?`<div class="mbk-cover-author" style="color:#d99b20">${'★'.repeat(Number(b.rating))}${'☆'.repeat(5-Number(b.rating))} ${b.rating}/5</div>`:''}
       ${bookMetaHtml(b)}
-      <div class="mbk-cover-tools${bookHasFile(b)?' has-file':''}">${bookHasFile(b)?`<button type="button" class="b-read" data-read="${esc(b.id)}">📖 <span class="lbl">อ่าน</span></button><button type="button" class="b-dl" data-dlbook="${esc(b.id)}" aria-label="ดาวน์โหลดไฟล์">⬇️</button>`:''}<button type="button" class="b-detail" data-edit="${esc(b.id)}">รายละเอียด</button><button type="button" class="b-del" data-del="${esc(b.id)}" aria-label="ลบ">×</button></div>
+      <div class="mbk-cover-tools${bookHasFile(b)?' has-file':''}">${bookHasFile(b)?`<button type="button" class="b-read" data-read="${esc(b.id)}">📖 <span class="lbl">อ่าน</span></button><button type="button" class="b-dl" data-dlbook="${esc(b.id)}" aria-label="ดาวน์โหลดไฟล์">⬇️</button>`:''}<button type="button" class="b-detail" data-edit="${esc(b.id)}" aria-label="รายละเอียด"><span class="lbl">รายละเอียด</span><svg class="ico-d bkic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z"/></svg></button><button type="button" class="b-lib${inLib(b)?' on':''}" data-lib="${esc(b.id)}" aria-label="${inLib(b)?'นำออกจากห้องสมุด':'เพิ่มเข้าห้องสมุด'}" title="${inLib(b)?'อยู่ในห้องสมุดแล้ว (กดเพื่อนำออก)':'เพิ่มเข้าห้องสมุด'}">📚</button><button type="button" class="b-del" data-del="${esc(b.id)}" aria-label="ลบ">×</button></div>
     </article>`;
   }).join('');
   return `<div class="mff-shelf mbk-goodreads-shelf" data-shelf="${sh.key}">
@@ -1202,6 +1582,7 @@ function wireShelfEvents(){
   document.getElementById('mbkGoalBtn')?.addEventListener('click',openGoalModal);
   document.querySelectorAll('[data-edit]').forEach(btn=>btn.addEventListener('click',()=>openBookModal(btn.dataset.edit)));
   document.querySelectorAll('[data-read]').forEach(btn=>btn.addEventListener('click',()=>openBookReader(btn.dataset.read)));
+  document.querySelectorAll('[data-lib]').forEach(btn=>btn.addEventListener('click',()=>toggleLibrary(btn.dataset.lib)));
   document.querySelectorAll('[data-dlbook]').forEach(btn=>btn.addEventListener('click',()=>{const b=books.find(x=>x.id===btn.dataset.dlbook);if(b)downloadDriveFile({id:bookDriveId(b),name:b.driveFileName||b.title||'book.pdf',mimeType:b.mimeType||''},btn);}));
   document.querySelectorAll('[data-addmanual]').forEach(btn=>{
     btn.addEventListener('click',()=>openManualAddModal(btn.dataset.addmanual));
