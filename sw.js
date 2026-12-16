@@ -1,4 +1,4 @@
-const CACHE='mff-shell-v123-library-pull';
+const CACHE='mff-shell-v124-wish-protect';
 const SHELL=[
   './index.html','./shell.css','./apple-ui.css','./apple-plan.css','./icon-system.js','./config.js','./data-safety.js','./admin-login.js','./settings-store.js','./themes.js','./reminders.js','./goals-core.js','./privacy-eye.js',
   './money/index.html','./money/daily.html','./money/monthly.html',
