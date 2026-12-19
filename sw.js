@@ -1,4 +1,4 @@
-const CACHE='mff-shell-v124-wish-protect';
+const CACHE='mff-shell-v125-multipick-desc';
 const SHELL=[
   './index.html','./shell.css','./apple-ui.css','./apple-plan.css','./icon-system.js','./config.js','./data-safety.js','./admin-login.js','./settings-store.js','./themes.js','./reminders.js','./goals-core.js','./privacy-eye.js',
   './money/index.html','./money/daily.html','./money/monthly.html',
