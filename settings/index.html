@@ -604,6 +604,17 @@ function stable(v){
   const o={};Object.keys(v).sort().forEach(k=>{o[k]=stable(v[k]);});return o;
 }
 function same(a,b){return JSON.stringify(stable(a))===JSON.stringify(stable(b));}
+/* Compare only the fields that are actually persisted in the target Sheet.
+   Device-only fields (e.g. Bookshelf localPdfId/localPdfName/localPdfSize) must
+   never cause a false read-back failure. Re-serializing both sides through
+   the target's toRow also normalizes omitted/blank/default values consistently. */
+function sameSheetData(t,a,b){
+  const rowMap=list=>{const m=new Map();(list||[]).filter(x=>x&&x.id).forEach(x=>m.set(String(x.id),stable(t.toRow(x))));return m;};
+  const A=rowMap(a),B=rowMap(b);
+  if(A.size!==B.size)return false;
+  for(const [id,row] of A){if(!B.has(id)||JSON.stringify(row)!==JSON.stringify(B.get(id)))return false;}
+  return true;
+}
 function listMap(list){const m=new Map();(list||[]).filter(x=>x&&x.id).forEach(x=>m.set(String(x.id),x));return m;}
 const SYNC_BACKUP_KEY='mff_sync_backup_v2';
 const SYNC_HISTORY_KEY='mff_sync_history_v2';
@@ -802,8 +813,8 @@ async function safeWriteRemote(token,sid,t,list,expectedRemote){
     try{
       await writeRemote(token,sid,t,list);
       const verify=await readRemote(token,sid,t);
-      if(same(verify,list)) return {verified:true,attempt};
-      lastErr=new Error('ตรวจสอบหลังเขียนแล้วข้อมูลใน Google Sheets ยังไม่ตรงกัน');
+      if(sameSheetData(t,verify,list)) return {verified:true,attempt};
+      lastErr=new Error(t.key==='bookshelf'?'บันทึกข้อมูลห้องสมุดแล้ว แต่ตรวจสอบเฉพาะข้อมูลที่เก็บใน Google Sheets ยังไม่ตรงกัน (ไฟล์ PDF ในเครื่องจะไม่ถูกนำมาเปรียบเทียบ)':'ตรวจสอบหลังเขียนแล้วข้อมูลใน Google Sheets ยังไม่ตรงกัน');
     }catch(e){ lastErr=e; }
     if(attempt<2) await new Promise(r=>setTimeout(r,700));
   }

@@ -1741,7 +1741,8 @@ function openBookModal(id){
 function openShelfBookDetail(id,skipLookup){
   const b=books.find(x=>x.id===id); if(!b) return;
   const cache=loadBookMetaCache(), meta=cache['title:'+normalizeSearchTerm(b.title)]||{};
-  if(!skipLookup&&!meta.desc&&!meta.publisher&&!meta.isbn&&!b.description&&!b.desc){
+  // The saved book record is authoritative. Online metadata is fallback-only.
+  if(!skipLookup&&!b.desc&&!b.description&&!b.publisher&&!b.isbn&&!meta.desc&&!meta.publisher&&!meta.isbn){
     modal('รายละเอียดหนังสือ',`<p style="padding:24px 0;text-align:center;color:var(--ink-soft)">กำลังค้นหารายละเอียดของ “${esc(b.title)}” …</p>`,[{label:'ปิด',ghost:true,onClick:closeModal}]);
     searchBooks(b.title,b.author||'').then(list=>{
       if(list&&list.length) cacheSearchResults(b.title,list);
@@ -1749,10 +1750,10 @@ function openShelfBookDetail(id,skipLookup){
     }).catch(()=>openShelfBookDetail(id,true));
     return;
   }
-  const info={title:meta.title||b.title,subtitle:meta.subtitle||'',authors:meta.authors||b.author||'ไม่ทราบผู้แต่ง',
-    publisher:meta.publisher||b.publisher||'',isbn:meta.isbn||b.isbn||'',published:meta.published||'',
-    pages:meta.pages||b.pages||'',lang:meta.lang||'',desc:meta.desc||b.description||b.desc||'',
-    cover:b.cover||meta.cover||'',link:meta.link||b.sourceUrl||''};
+  const info={title:b.title||meta.title||'',subtitle:b.subtitle||meta.subtitle||'',authors:b.author||meta.authors||'ไม่ทราบผู้แต่ง',
+    publisher:b.publisher||meta.publisher||'',isbn:b.isbn||meta.isbn||'',published:b.published||meta.published||'',
+    pages:b.pages||meta.pages||'',lang:b.language||meta.lang||'',desc:b.desc||b.description||meta.desc||'',
+    cover:b.cover||meta.cover||'',link:b.sourceUrl||meta.link||''};
   const status=({reading:'กำลังอ่าน',queued:'รออ่าน',finished:'อ่านจบแล้ว',library:'ยังไม่เคยอ่าน'}[b.status]||b.status||'ยังไม่ระบุ');
   const body=bookCardHtml(info,{title:b.title,author:b.author||''})+
     `<div style="margin:10px 0;padding:9px 11px;border-radius:10px;background:var(--bg);font-size:12px;color:var(--ink-soft)">สถานะ: <b>${esc(status)}</b>${b.progress!=null?` · อ่านแล้ว ${Math.max(0,Math.min(100,Number(b.progress)||0))}%`:''}</div>`;
