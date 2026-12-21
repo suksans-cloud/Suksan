@@ -1210,7 +1210,8 @@ function renderLibCard(b){
            : `<button type="button" class="l-act" data-lstart="${id}">📖 <span class="lbl">เริ่มอ่าน</span></button>`;
   const badges=[`<span class="mbk-badge st-${st}">${esc(LIB_STATUS[st]||st)}</span>`, b.format&&LIB_FORMATS[b.format]?`<span class="mbk-badge">${esc(LIB_FORMATS[b.format])}</span>`:'', b.borrower?`<span class="mbk-badge warn">ยืมอยู่</span>`:''].join('');
   return `<article class="mbk-cover-card mbk-lib-cov" data-id="${id}">
-    <button class="mbk-cover-tap" type="button" ${bookHasFile(b)?`data-read="${id}"`:`data-edit="${id}"`} aria-label="${bookHasFile(b)?'เปิดอ่าน ':'รายละเอียด '}${esc(b.title)}">
+    ${bookHasFile(b)?`<button type="button" data-bookdetail="${id}" aria-label="รายละเอียด ${esc(b.title)}" style="position:absolute;top:6px;left:6px;z-index:3;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-weight:700">i</button>`:''}
+    <button class="mbk-cover-tap" type="button" ${bookHasFile(b)?`data-read="${id}"`:`data-bookdetail="${id}"`} aria-label="${bookHasFile(b)?'อ่าน':'รายละเอียด'} ${esc(b.title)}">
       ${cover?`<img class="mbk-cover-img" src="${esc(cover)}" alt="ปก ${esc(b.title)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`:''}
       <span class="mbk-cover-placeholder" style="${cover?'display:none':''}">📚<small>เพิ่มรูปปก</small></span>
     </button>
@@ -1261,6 +1262,7 @@ function renderLibraryView(){
   document.querySelectorAll('[data-lrm]').forEach(b=>b.addEventListener('click',()=>libRemoveAsk(b.dataset.lrm)));
   document.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>openBookModal(b.dataset.edit)));
   document.querySelectorAll('[data-read]').forEach(b=>b.addEventListener('click',()=>openBookReader(b.dataset.read)));
+  document.querySelectorAll('[data-bookdetail]').forEach(b=>b.addEventListener('click',()=>openShelfBookDetail(b.dataset.bookdetail)));
 }
 function openLibraryAddModal(pre){
   pre=pre||{};
@@ -1690,6 +1692,29 @@ function openBookModal(id){
 
 }
 
+function openShelfBookDetail(id,skipLookup){
+  const b=books.find(x=>x.id===id); if(!b) return;
+  const cache=loadBookMetaCache(), meta=cache['title:'+normalizeSearchTerm(b.title)]||{};
+  if(!skipLookup&&!meta.desc&&!meta.publisher&&!meta.isbn&&!b.description&&!b.desc){
+    modal('รายละเอียดหนังสือ',`<p style="padding:24px 0;text-align:center;color:var(--ink-soft)">กำลังค้นหารายละเอียดของ “${esc(b.title)}” …</p>`,[{label:'ปิด',ghost:true,onClick:closeModal}]);
+    searchBooks(b.title,b.author||'').then(list=>{
+      if(list&&list.length) cacheSearchResults(b.title,list);
+      openShelfBookDetail(id,true);
+    }).catch(()=>openShelfBookDetail(id,true));
+    return;
+  }
+  const info={title:meta.title||b.title,subtitle:meta.subtitle||'',authors:meta.authors||b.author||'ไม่ทราบผู้แต่ง',
+    publisher:meta.publisher||b.publisher||'',isbn:meta.isbn||b.isbn||'',published:meta.published||'',
+    pages:meta.pages||b.pages||'',lang:meta.lang||'',desc:meta.desc||b.description||b.desc||'',
+    cover:b.cover||meta.cover||'',link:meta.link||b.sourceUrl||''};
+  const status=({reading:'กำลังอ่าน',queued:'รออ่าน',finished:'อ่านจบแล้ว',library:'ยังไม่เคยอ่าน'}[b.status]||b.status||'ยังไม่ระบุ');
+  const body=bookCardHtml(info,{title:b.title,author:b.author||''})+
+    `<div style="margin:10px 0;padding:9px 11px;border-radius:10px;background:var(--bg);font-size:12px;color:var(--ink-soft)">สถานะ: <b>${esc(status)}</b>${b.progress!=null?` · อ่านแล้ว ${Math.max(0,Math.min(100,Number(b.progress)||0))}%`:''}</div>`;
+  const actions=[{label:'ปิด',ghost:true,onClick:closeModal},{label:'แก้ไข',ghost:true,onClick:()=>{closeModal();openBookModal(id);}}];
+  if(bookHasFile(b)) actions.push({label:'📖 อ่าน',onClick:()=>{closeModal();openBookReader(id);}});
+  modal('รายละเอียดหนังสือ',`<div id="bkDet">${body}</div>`,actions);
+}
+
 function renderShelf(sh){
   const list=books.filter(b=>b.status===sh.key);
   let mode='grid';try{mode=localStorage.getItem('mbk_shelf_view_'+sh.key)||'grid';}catch(e){}
@@ -1697,7 +1722,7 @@ function renderShelf(sh){
     const meta=(loadBookMetaCache()['title:'+normalizeSearchTerm(b.title)]||{});
     const cover=b.cover||meta.cover||'';
     return `<article class="mbk-cover-card" data-id="${esc(b.id)}">
-      <button class="mbk-cover-tap" type="button" ${bookHasFile(b)?`data-read="${esc(b.id)}" aria-label="เปิดอ่าน ${esc(b.title)}"`:`data-edit="${esc(b.id)}" aria-label="รายละเอียด ${esc(b.title)}"`}>
+      <button class="mbk-cover-tap" type="button" data-bookdetail="${esc(b.id)}" aria-label="รายละเอียด ${esc(b.title)}">
         ${cover?`<img class="mbk-cover-img" src="${esc(cover)}" alt="ปก ${esc(b.title)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`:''}
         <span class="mbk-cover-placeholder" style="${cover?'display:none':''}">📚<small>เพิ่มรูปปก</small></span>
       </button>
@@ -1720,6 +1745,8 @@ function wireShelfEvents(){
   document.querySelectorAll('[data-shelf-view]').forEach(b=>b.addEventListener('click',()=>{try{localStorage.setItem('mbk_shelf_view_'+b.dataset.shelfView,b.dataset.mode);}catch(e){}render();}));
   document.getElementById('mbkGoalBtn')?.addEventListener('click',openGoalModal);
   document.querySelectorAll('[data-edit]').forEach(btn=>btn.addEventListener('click',()=>openBookModal(btn.dataset.edit)));
+  // ปกหนังสือในชั้นอ่านทั้ง 3 หมวดต้องเปิดรายละเอียด ไม่ใช่เปิดตัวอ่าน
+  document.querySelectorAll('[data-bookdetail]').forEach(btn=>btn.addEventListener('click',()=>openShelfBookDetail(btn.dataset.bookdetail)));
   document.querySelectorAll('[data-read]').forEach(btn=>btn.addEventListener('click',()=>openBookReader(btn.dataset.read)));
   document.querySelectorAll('[data-lib]').forEach(btn=>btn.addEventListener('click',()=>toggleLibrary(btn.dataset.lib)));
   document.querySelectorAll('[data-dlbook]').forEach(btn=>btn.addEventListener('click',()=>{const b=books.find(x=>x.id===btn.dataset.dlbook);if(b)downloadDriveFile({id:bookDriveId(b),name:b.driveFileName||b.title||'book.pdf',mimeType:b.mimeType||''},btn);}));

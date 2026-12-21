@@ -135,3 +135,30 @@ html[data-icon-style="solidsquare"] body .hm-ico svg .ac,html[data-icon-style="s
 html[data-icon-style="solidsquare"] body .hm-ico svg .fl,html[data-icon-style="solidsquare"] body .pf-ico svg .fl,html[data-icon-style="solidsquare"] body .menu.menu-grid .ico svg .fl{fill:rgba(255,255,255,.28)!important;stroke:#fff!important}
 html[data-icon-style="bare"] body .hm-ico,html[data-icon-style="bare"] body .pf-ico,html[data-icon-style="bare"] body .menu.menu-grid .ico{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
 html[data-icon-style="bare"] body .hm-ico svg,html[data-icon-style="bare"] body .pf-ico svg,html[data-icon-style="bare"] body .menu.menu-grid .ico svg{width:42px!important;height:42px!important;max-width:42px;max-height:42px;filter:none!important}
+
+/* ===== v37 polish: forms, buttons, cards, tables ===== */
+html body :is(input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file]),select,textarea){font-size:16px;border-radius:12px}
+html body .field :is(input,select,textarea){min-height:48px;background:var(--a-fill);border:1px solid transparent;transition:border-color .15s,box-shadow .15s}
+html body .field :is(input,select,textarea):focus{border-color:var(--a-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--a-accent) 22%,transparent);outline:0}
+html body .field input[readonly]{opacity:.7}
+html body .field label{font-size:13px;font-weight:600;color:var(--ink-soft)}
+html body :is(button.primary,button.secondary){min-height:44px;border-radius:12px;font-weight:600;transition:transform .1s,opacity .15s}
+html body button.secondary{background:var(--a-fill);color:var(--a-accent);border-color:transparent}
+html body button:active{transform:scale(.97);opacity:.85}
+html body .panel{border-radius:var(--radius-l,20px)}
+html body .panelhead h2{font-size:22px;letter-spacing:-.01em;line-height:1.3}
+html body .panelhead p{line-height:1.55;color:var(--ink-soft)}
+html body .fund-table-wrap{border:1px solid var(--line);border-radius:var(--radius-m,14px);overflow-x:auto}
+html body .fund-table{width:100%;border-collapse:collapse}
+html body .fund-table th{font-size:12px;font-weight:600;color:var(--ink-soft);background:var(--a-fill)}
+html body .fund-table :is(th,td){padding:10px 8px;border:0;border-bottom:1px solid var(--line)}
+html body .fund-table tbody tr:last-child td{border-bottom:0}
+html body :is(#cmpRows,#bsOut) td+td{text-align:right}
+html body #cmpRows tr:nth-child(2){background:color-mix(in srgb,var(--a-accent) 10%,transparent);font-weight:700}
+html body .bar{height:8px;border-radius:99px;background:var(--a-fill);overflow:hidden}
+html body #bsBox summary{min-height:32px;display:list-item;line-height:32px}
+@media (max-width:600px){
+  html body .panel .actions{display:flex;flex-wrap:wrap;gap:8px}
+  html body .panel .actions>button{flex:1 1 140px}
+}
+@media (prefers-reduced-motion:reduce){html body *{transition:none!important}html body button:active{transform:none}}

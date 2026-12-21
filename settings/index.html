@@ -392,8 +392,8 @@
         <input id="remName" placeholder="ชื่อรายการ เช่น ค่าบัตรเครดิต / DCA SCBAM" maxlength="60">
         <input id="remAmt" type="number" inputmode="decimal" placeholder="จำนวนเงิน (ไม่บังคับ)">
         <select id="remMode"><option value="month">ทุกเดือน ตามวันที่</option><option value="every">ทุกๆ N วัน</option></select>
-        <input id="remDay" type="number" min="1" max="31" placeholder="วันที่ของเดือน (1-31)">
-        <div id="remEveryBox" style="display:none;gap:8px"><input id="remEvery" type="number" min="1" placeholder="ทุกกี่วัน" style="flex:1"><input id="remStart" type="date" style="flex:1"></div>
+        <input id="remDay" type="number" min="1" max="31" placeholder="วันที่ของเดือน (1-31)" inputmode="numeric">
+        <div id="remEveryBox" style="display:none;gap:8px"><input id="remEvery" type="number" min="1" placeholder="ทุกกี่วัน" style="flex:1" inputmode="numeric"><input id="remStart" type="date" style="flex:1"></div>
         <select id="remLead"><option value="0">เตือนวันครบกำหนด</option><option value="1">เตือนล่วงหน้า 1 วัน</option><option value="3" selected>เตือนล่วงหน้า 3 วัน</option><option value="7">เตือนล่วงหน้า 7 วัน</option></select>
         <button type="button" id="remAdd" class="mff-sync-bar-btn">+ เพิ่มการแจ้งเตือน</button>
         <button type="button" id="remPerm" class="mff-sync-bar-btn">📲 เปิดแจ้งเตือนของเครื่อง</button>
