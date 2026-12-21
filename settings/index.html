@@ -644,7 +644,7 @@ function recordLabel(t,r){if(!r)return '(ลบรายการ)';return r.tit
    ("฿1,200", "29/11/2569", "Nov 2026") or shifted columns -> wrong data / false conflicts.
    Fix: read raw values (UNFORMATTED + serial dates), align columns by HEADER NAME, coerce by column type. */
 const SHEET_READ_QS='valueRenderOption=UNFORMATTED_VALUE&dateTimeRenderOption=SERIAL_NUMBER';
-const SHEET_READ_COLS='A:AD';
+const SHEET_READ_COLS='A:AF';
 const SYNC_COL_TYPES={
   daily:['id','date','text','num','text','ts','ts'],
   money:['id','month','text','text','num','ts','ts'],

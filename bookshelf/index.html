@@ -97,6 +97,18 @@
 .mbk-book-extra label{display:block;font-size:12px;color:var(--ink-soft)}
 .mbk-book-extra input{width:100%;box-sizing:border-box;margin-top:4px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px}
 @media(min-width:480px){.mbk-wish-cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Wishlist groups: compact collapsible sections, independently persisted */
+.mbk-wish-group{margin:9px 0 5px;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.mbk-wish-group-toggle{display:flex;align-items:center;gap:8px;width:100%;min-height:43px;padding:10px 11px;border:0;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.mbk-wish-group-name{font-size:12.5px;font-weight:700;flex:1}
+.mbk-wish-group-count{font-size:11px;color:var(--ink-soft);white-space:nowrap}
+.mbk-wish-group-chevron{font-size:10.5px;font-weight:700;color:var(--primary);white-space:nowrap}
+.mbk-wish-group-content{padding:0 9px 8px}
+.mbk-wish-group-content[hidden]{display:none!important}
+.mbk-wish-group.is-expanded .mbk-wish-group-toggle{border-bottom:1px solid var(--line)}
+.mbk-wish-group-content .mbk-shelf-grid,.mbk-wish-group-content .mbk-shelf-list{margin-top:7px}
+
 /* Compact bookshelf controls and consistent views across all three reading shelves */
 .mff-search-wrap{min-height:42px!important;padding:7px 10px!important;gap:7px!important;margin:8px 12px 10px!important;border-radius:12px!important}
 .mff-search-wrap svg{width:18px!important;height:18px!important;flex:0 0 18px}
@@ -862,12 +874,26 @@ function renderWishCard(w){
     <div class="mbk-cover-tools"><button type="button" class="w-detail" data-wopen="${id}">รายละเอียด</button><button type="button" class="w-del" data-wdel="${id}" aria-label="ลบ">×</button><button type="button" class="w-buy${bought?' undo':''}" data-wbuy="${id}" aria-label="${bought?'ย้อนกลับเป็นรอซื้อ':'ทำเครื่องหมายว่าซื้อแล้ว'}">${icBuy}<span class="lbl">${bought?'ย้อนกลับ':'ซื้อแล้ว'}</span></button><button type="button" class="w-edit" data-wedit="${id}" aria-label="แก้ไข">${icEdit}<span class="lbl">แก้ไข</span></button></div>
   </article>`;
 }
-function renderWishGroup(arr,label,mode){
-  const bought=label==='หนังสือที่ซื้อแล้ว';
+const WISH_GROUP_VIEW_KEY='mbk_wishlist_group_view_v1';
+function wishGroupExpanded(key){
+  try{ const v=JSON.parse(localStorage.getItem(WISH_GROUP_VIEW_KEY)||'{}'); return v[key]===true; }
+  catch(e){ return false; }
+}
+function setWishGroupExpanded(key,expanded){
+  try{ const v=JSON.parse(localStorage.getItem(WISH_GROUP_VIEW_KEY)||'{}'); v[key]=!!expanded; localStorage.setItem(WISH_GROUP_VIEW_KEY,JSON.stringify(v)); }
+  catch(e){}
+}
+function renderWishGroup(arr,label,mode,key){
+  const expanded=wishGroupExpanded(key);
   let body='';
   if(!arr.length) body='<div class="mff-shelf-empty">ยังไม่มีหนังสือในหมวดนี้</div>';
   else body=`<div class="${mode==='grid'?'mbk-shelf-grid':'mbk-shelf-list'}">${arr.map(renderWishCard).join('')}</div>`;
-  return `<div class="mbk-hint" style="margin:10px 0 4px;font-weight:700;color:var(--ink-soft);${bought?'border-top:1px dashed var(--line);padding-top:10px':''}">${label} (${arr.length})</div>${body}`;
+  return `<section class="mbk-wish-group ${expanded?'is-expanded':'is-collapsed'}">
+    <button type="button" class="mbk-wish-group-toggle" data-wtoggle="${key}" aria-expanded="${expanded?'true':'false'}" aria-controls="wishGroup-${key}">
+      <span class="mbk-wish-group-name">${label}</span><span class="mbk-wish-group-count">${arr.length} เล่ม</span><span class="mbk-wish-group-chevron" aria-hidden="true">${expanded?'ย่อ ▲':'ขยาย ▼'}</span>
+    </button>
+    <div class="mbk-wish-group-content" id="wishGroup-${key}" ${expanded?'':'hidden'}>${body}</div>
+  </section>`;
 }
 function renderWish(){
   const list=wishes.slice(), want=list.filter(w=>w.status!=='bought'), got=list.filter(w=>w.status==='bought');
@@ -876,7 +902,7 @@ function renderWish(){
     <div style="text-align:right;margin:-2px 0 6px"><button type="button" id="bookKeyBtn" style="border:0;background:transparent;color:var(--ink-faint);font-size:11.5px;text-decoration:underline;padding:4px">⚙️ API key ค้นหนังสือ${(()=>{try{return localStorage.getItem('google_books_api_key')?' (ตั้งแล้ว ✓)':''}catch(e){return ''}})()}</button></div>
     <div class="mbk-wish-viewbar"><span class="mbk-hint">เลือกรูปแบบแสดงหนังสือ</span><div class="mbk-view-toggle"><button type="button" data-wview="list" class="${mode==='list'?'active':''}"><svg class="bkic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg> รายการ</button><button type="button" data-wview="grid" class="${mode==='grid'?'active':''}"><svg class="bkic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg> ปกหนังสือ</button></div></div>
     ${list.length?`<button type="button" id="wishFetchAll" class="mff-btn mff-btn-ghost" style="width:100%;margin:0 0 10px;min-height:38px;font-size:12.5px">📚 ดึงรายละเอียดหนังสือทุกเล่ม (${list.filter(x=>!(loadInfo()[x.id]||{}).title).length} เล่มที่ยังไม่มี)</button>`:''}
-    ${renderWishGroup(want,'หนังสือที่อยากได้',mode)}${renderWishGroup(got,'หนังสือที่ซื้อแล้ว',mode)}</div>`;
+    ${renderWishGroup(want,'หนังสือที่อยากได้',mode,'want')}${renderWishGroup(got,'หนังสือที่ซื้อแล้ว',mode,'bought')}</div>`;
 }
 
 function openWishModal(id){
@@ -1065,6 +1091,11 @@ async function openWishDetail(id){
 }
 function wireWish(){
   document.getElementById('wishAdd')?.addEventListener('click',()=>openWishModal());
+  document.querySelectorAll('[data-wtoggle]').forEach(b=>b.addEventListener('click',()=>{
+    const key=b.dataset.wtoggle;
+    setWishGroupExpanded(key,!wishGroupExpanded(key));
+    render();
+  }));
   document.querySelectorAll('[data-wview]').forEach(b=>b.addEventListener('click',()=>{try{localStorage.setItem('mbk_wishlist_view',b.dataset.wview);}catch(e){}render();}));
   document.getElementById('wishFetchAll')?.addEventListener('click',fetchAllWishInfo);
   document.getElementById('bookKeyBtn')?.addEventListener('click',openBookKeyModal);
