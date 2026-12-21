@@ -1210,16 +1210,15 @@ function renderLibCard(b){
            : `<button type="button" class="l-act" data-lstart="${id}">📖 <span class="lbl">เริ่มอ่าน</span></button>`;
   const badges=[`<span class="mbk-badge st-${st}">${esc(LIB_STATUS[st]||st)}</span>`, b.format&&LIB_FORMATS[b.format]?`<span class="mbk-badge">${esc(LIB_FORMATS[b.format])}</span>`:'', b.borrower?`<span class="mbk-badge warn">ยืมอยู่</span>`:''].join('');
   return `<article class="mbk-cover-card mbk-lib-cov" data-id="${id}">
-    ${bookHasFile(b)?`<button type="button" data-bookdetail="${id}" aria-label="รายละเอียด ${esc(b.title)}" style="position:absolute;top:6px;left:6px;z-index:3;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-weight:700">i</button>`:''}
-    <button class="mbk-cover-tap" type="button" ${bookHasFile(b)?`data-read="${id}"`:`data-bookdetail="${id}"`} aria-label="${bookHasFile(b)?'อ่าน':'รายละเอียด'} ${esc(b.title)}">
+    <button class="mbk-cover-tap" type="button" data-bookdetail="${id}" aria-label="รายละเอียด ${esc(b.title)}">
       ${cover?`<img class="mbk-cover-img" src="${esc(cover)}" alt="ปก ${esc(b.title)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`:''}
       <span class="mbk-cover-placeholder" style="${cover?'display:none':''}">📚<small>เพิ่มรูปปก</small></span>
     </button>
-    <div class="mbk-cover-title">${esc(b.title)}</div>
+    <button type="button" class="mbk-cover-title" data-bookdetail="${id}" style="display:block;width:100%;padding:0;border:0;background:transparent;text-align:left;cursor:pointer">${esc(b.title)}</button>
     <div class="mbk-cover-author">${esc(b.author||'—')}</div>
     <div class="mbk-cover-author mbk-lib-pub">${esc([b.publisher,b.series?(b.series+(b.seriesNo?' #'+b.seriesNo:'')):''].filter(Boolean).join(' · '))}</div>
     <div class="mbk-badges">${badges}</div>
-    <div class="mbk-cover-tools">${act}<button type="button" class="b-detail" data-edit="${id}">รายละเอียด</button><button type="button" class="b-del" data-lrm="${id}" aria-label="ลบ/นำออก">×</button></div>
+    <div class="mbk-cover-tools">${act}<button type="button" class="b-detail" data-bookdetail="${id}">รายละเอียด</button><button type="button" class="b-del" data-lrm="${id}" aria-label="ลบ/นำออก">×</button></div>
   </article>`;
 }
 function renderLibraryView(){
