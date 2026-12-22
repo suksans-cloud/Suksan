@@ -1096,6 +1096,29 @@ main{padding-top:0 !important}
 @media(max-width:560px){#smartSummary{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.owner-fund-metric{padding:9px;border-radius:10px}.owner-fund-metric strong{font-size:clamp(13px,3.7vw,16px)}}
 </style>
 <link rel="stylesheet" href="../apple-ui.css">
+<style id="finance-asset-quick-add-style">
+.finance-add-asset-btn{white-space:nowrap!important;min-height:38px}
+.finance-add-asset-sheet{max-width:520px}
+.finance-add-asset-sheet .field{margin:16px 0 10px}
+.finance-add-asset-sheet input{width:100%;box-sizing:border-box;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+.finance-add-asset-result{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2,rgba(120,130,125,.06));font-size:13px;line-height:1.6;min-height:54px;overflow-wrap:anywhere}
+.finance-add-asset-result .asset-result-title{font-weight:800;font-size:15px;color:var(--ink)}
+.finance-add-asset-result .asset-result-meta{color:var(--ink-soft);font-size:12px}
+.finance-detail-import{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2,rgba(120,130,125,.05))}
+.finance-detail-import .btn{width:100%}
+.finance-detail-import .finance-detail-note{margin-top:7px}
+@media(max-width:430px){.finance-add-asset-btn{font-size:11px!important;padding:6px 8px!important}.finance-refresh-btn{padding:6px 8px!important}}
+</style>
+<style id="finance-table-consistency">
+.finance-overview-table{font-size:13px;font-family:'Noto Sans Thai','Prompt',sans-serif}
+.finance-overview-table th{font-size:12px;font-weight:700;color:var(--ink-soft);white-space:nowrap}
+.finance-overview-table th,.finance-overview-table td{padding:10px 8px;vertical-align:middle}
+.finance-overview-table td:not(:first-child){white-space:nowrap}
+.finance-overview-table tbody tr:last-child td{border-bottom:0}
+.finance-overview-table-wrap,.finance-nav-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.finance-overview-table-wrap .finance-overview-table,.finance-nav-table-wrap .finance-overview-table{margin-top:0}
+.finance-nav-mobile-date{font-size:12px}.finance-nav-mobile-source{font-size:11px}
+</style>
 </head>
 <body>
 <button id="privacyEye" type="button" aria-label="ซ่อนหรือแสดงตัวเลข" title="ซ่อนหรือแสดงตัวเลข">👁</button>
@@ -1182,6 +1205,7 @@ main{padding-top:0 !important}
           </div>
           <div style="min-width:0"><div class="finance-main-title">Finance</div><div class="finance-main-sub">My funds • ETF • Stock</div></div>
         </div>
+        <button class="tool-btn finance-add-asset-btn" id="financeAddAssetBtn" type="button" aria-label="เพิ่มสินทรัพย์">＋ เพิ่มสินทรัพย์</button>
         <button class="tool-btn finance-refresh-btn" id="financeRefreshBtn" type="button" aria-label="อัปเดตข้อมูล">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0-14.9-3L3 11"/><path d="M3 5v6h6"/><path d="M4 13a8.1 8.1 0 0 0 14.9 3L21 13"/><path d="M21 19v-6h-6"/></svg><span>อัปเดต</span>
         </button>
@@ -1460,11 +1484,38 @@ main{padding-top:0 !important}
     <div class="detail-name" id="financeDetailName">-</div>
     <div class="detail-year" id="financeDetailSymbol">-</div>
     <div class="finance-detail-grid" id="financeDetailGrid"></div>
+    <div class="finance-detail-import" id="financeDetailImportWrap">
+      <button class="btn btn-primary" id="financeImportToPortfolioBtn" type="button">เพิ่มเข้า My Portfolio</button>
+      <div class="finance-detail-note" id="financeImportToPortfolioNote">เลือกเจ้าของพอร์ตและยืนยันเพิ่มเอง • รองรับการเพิ่มให้เจ้าของคนอื่น</div>
+    </div>
+    <div class="finance-detail-import" id="financeDetailDeleteWrap" hidden style="margin-top:12px">
+      <button class="v39-card-remove" id="financeDeleteAssetBtn" type="button" style="width:auto;height:auto;padding:9px 14px;font-size:13px">ลบออกจาก Finance</button>
+      <div class="finance-detail-note">ลบเฉพาะรายการติดตามใน Finance • ไม่ลบประวัติหรือข้อมูลการลงทุนใน My Portfolio</div>
+    </div>
     <div class="finance-detail-section" id="financePortfolioSection" hidden>
       <div class="finance-detail-section-title">พอร์ตของฉัน</div>
       <div class="finance-detail-grid" id="financePortfolioGrid"></div>
       <div class="finance-detail-note" id="financePortfolioNote"></div>
     </div>
+  </div>
+</div>
+
+<!-- ============ FINANCE ASSET QUICK ADD ============ -->
+<div class="fund-detail-overlay finance-modal" id="financeAddAssetOverlay" hidden>
+  <div class="fund-detail-sheet finance-add-asset-sheet">
+    <button class="fund-detail-close" id="financeAddAssetClose" type="button" aria-label="ปิด">×</button>
+    <div class="fund-detail-title">เพิ่มสินทรัพย์ใน Finance</div>
+    <div class="fund-detail-symbol">พิมพ์รหัสกองทุนไทย, ETF หรือหุ้น • ระบบค้นหาข้อมูลก่อนเพิ่ม</div>
+    <div class="field">
+      <label for="financeAssetSymbolInput">Symbol / Fund Code</label>
+      <input id="financeAssetSymbolInput" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="เช่น SCBRM4, VOO, AAPL, PTT">
+    </div>
+    <div class="finance-add-asset-result" id="financeAssetLookupResult" aria-live="polite">ค้นหาจากรหัสสินทรัพย์ที่ต้องการ</div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="financeAssetLookupBtn" type="button">ค้นหาข้อมูล</button>
+      <button class="btn btn-primary" id="financeAssetConfirmBtn" type="button" disabled>เพิ่มใน Finance</button>
+    </div>
+    <div class="finance-detail-note">การเพิ่มรายการจะอยู่ใน Finance / Market Watch เท่านั้น จะไม่เพิ่มเข้า My Portfolio จนกว่าคุณจะกด “นำเข้าสู่ My Portfolio” เอง</div>
   </div>
 </div>
 
@@ -2992,7 +3043,7 @@ toggleNewOwnerBtn.addEventListener('click', ()=>{
   toggleNewOwnerBtn.textContent = usingNewOwner ? 'ใช้เจ้าของพอร์ตที่มีอยู่' : '+ เจ้าของพอร์ตใหม่';
 });
 document.getElementById('addFundCancel').addEventListener('click', ()=> modalAddFund.hidden = true);
-document.getElementById('addFundSave').addEventListener('click', ()=>{
+document.getElementById('addFundSave').addEventListener('click', async ()=>{
   const owner = usingNewOwner ? newFundOwnerText.value.trim() : newFundOwnerSelect.value;
   const name = document.getElementById('newFundName').value.trim();
   const target = parseFloat(document.getElementById('newFundTarget').value) || 0;
@@ -3008,9 +3059,16 @@ document.getElementById('addFundSave').addEventListener('click', ()=>{
     showToast('กองทุนนี้มีอยู่แล้วในพอร์ตของ '+canonicalNewOwner+' • ไม่เพิ่มรายการซ้ำ');
     return;
   }
-  DATA.funds.push(fund(canonicalNewOwner, canonicalNewCode, {}, target));
+  const newPortfolioFund=fund(canonicalNewOwner, canonicalNewCode, {}, target);
+  const linkedAsset=MARKET_ASSETS.find(a=>String(a.ticker).toUpperCase()===canonicalNewCode);
+  if(linkedAsset){
+    newPortfolioFund.assetCategoryKey=stableAssetCategoryKey({name:canonicalNewCode,owner:canonicalNewOwner});
+    FUND_MASTER[canonicalNewCode]={...(FUND_MASTER[canonicalNewCode]||{}),displayName:linkedAsset.name||canonicalNewCode,assetClass:linkedAsset.group||financeAssetKindLabel(linkedAsset),manager:String(linkedAsset.exchange).toUpperCase()==='FUND'?(FUND_MASTER[canonicalNewCode]?.manager||''):'MARKET'};
+  }
+  DATA.funds.push(newPortfolioFund);
   normalizeDuplicateFundsInData();
   saveData(DATA);
+  if(linkedAsset){try{await saveNewFundToFundMaster({...linkedAsset,group:linkedAsset.group||financeAssetKindLabel(linkedAsset)});}catch(e){console.warn('Linked asset FundMaster save pending',e);}}
   modalAddFund.hidden = true;
   currentOwnerFilter = canonicalNewOwner;
   renderAll();
@@ -3181,7 +3239,7 @@ function marketCard(a,data){const nodes=document.querySelectorAll(`[data-market=
 function gfExchange(x){const e=String(x||'').trim().toUpperCase();return e==='SET'?'BKK':e;}
 function marketFormulaRows(){
  const rows=[['Ticker','Name','Exchange','Active','Group','Price','Change','Change %','Trade Time','Data Delay','Open','High','Low','Volume','Market Cap','P/E','EPS','52W High','52W Low','Brand Key']];
- MARKET_ASSETS.forEach(a=>{const isFund=String(a.exchange||'').toUpperCase()==='FUND';const sym=`${gfExchange(a.exchange)}:${a.ticker}`;const gf=(field)=>isFund?'':`=IFERROR(GOOGLEFINANCE("${sym}","${field}"),"")`;rows.push([a.ticker,a.name,a.exchange,a.active===false?'FALSE':'TRUE',a.group,gf('price'),gf('change'),gf('changepct'),gf('tradetime'),gf('datadelay'),gf('priceopen'),gf('high'),gf('low'),gf('volume'),gf('marketcap'),gf('pe'),gf('eps'),gf('high52'),gf('low52'),marketBrandKey(a)]);}); return rows;
+ MARKET_ASSETS.forEach(a=>{const isFund=String(a.exchange||'').toUpperCase()==='FUND';const gfTicker=String(a.ticker||'').replace(/\.BK$/i,'').replace(/\.SET$/i,'');const sym=`${gfExchange(a.exchange)}:${gfTicker}`;const gf=(field)=>isFund?'':`=IFERROR(GOOGLEFINANCE("${sym}","${field}"),"")`;rows.push([a.ticker,a.name,a.exchange,a.active===false?'FALSE':'TRUE',a.group,gf('price'),gf('change'),gf('changepct'),gf('tradetime'),gf('datadelay'),gf('priceopen'),gf('high'),gf('low'),gf('volume'),gf('marketcap'),gf('pe'),gf('eps'),gf('high52'),gf('low52'),marketBrandKey(a)]);}); return rows;
 }
 async function ensureMarketSheet(){
  if(!sheetsToken||!sheetId)return false; const meta=await getSpreadsheetMeta(),titles=(meta.sheets||[]).map(s=>s.properties.title);
@@ -3198,7 +3256,11 @@ async function pullMarketWatch(){
  if(!sheetsToken||!sheetId){
   const merged=mergeDefaultAssets(MARKET_ASSETS);
   if(merged.changed){MARKET_ASSETS=merged.list.map(a=>({...a,brandKey:a.brandKey||marketBrandKey(a)}));localStorage.setItem('market_assets_v3982',JSON.stringify(MARKET_ASSETS));}
-  MARKET_ASSETS.forEach(x=>{if(String(x.exchange).toUpperCase()==='FUND'){const n=FUND_NAV[canonicalFundCode(x.ticker)]||{};if(n.nav!=null)GF_DATA[x.ticker]={price:n.nav,date:n.date,source:n.source};}});
+  MARKET_ASSETS.forEach(x=>{
+    const code=canonicalFundCode(x.ticker);
+    if(String(x.exchange).toUpperCase()==='FUND'){const n=FUND_NAV[code]||{};if(n.nav!=null)GF_DATA[x.ticker]={price:n.nav,date:n.date,source:n.source};}
+    else if((DATA.funds||[]).some(f=>canonicalFundCode(f.name)===code)){const q=gfNum(GF_DATA[x.ticker]?.price);if(q!=null&&q>0)FUND_NAV[code]={nav:q,date:GF_DATA[x.ticker]?.tradetime||'',source:'MarketWatch quote cache'};}
+  });
   marketInitial();renderFinanceCards();return;
  }
  try{const marketReady=await ensureMarketSheet(); if(!marketReady){ marketInitial(); renderFinanceCards(); return; } const j=await sheetsApi(`https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sheetId)}/values:batchGet?ranges=MarketWatch%21A2:T5000`);const vals=j.valueRanges?.[0]?.values||[];
@@ -3212,7 +3274,7 @@ async function pullMarketWatch(){
   // Allow users to add a new ticker directly in Google Sheets by entering only
   // Ticker / Name / Exchange / Active / Group. If GOOGLEFINANCE cells are blank,
   // populate the formulas automatically so the next pull can display the data.
-  const formulaRows=[]; vals.forEach((r,i)=>{const ticker=String(r[0]||'').trim().toUpperCase();const exchange=String(r[2]||'').trim().toUpperCase();if(!ticker||!exchange||exchange==='FUND'||r[5]!==undefined&&String(r[5]).trim()!=='')return;const sym=`${gfExchange(exchange)}:${ticker}`;const gf=f=>`=IFERROR(GOOGLEFINANCE(\"${sym}\",\"${f}\"),\"\")`;formulaRows.push({row:i+2,values:[gf('price'),gf('change'),gf('changepct'),gf('tradetime'),gf('datadelay'),gf('priceopen'),gf('high'),gf('low'),gf('volume'),gf('marketcap'),gf('pe'),gf('eps'),gf('high52'),gf('low52')]});});
+  const formulaRows=[]; vals.forEach((r,i)=>{const ticker=String(r[0]||'').trim().toUpperCase();const exchange=String(r[2]||'').trim().toUpperCase();if(!ticker||!exchange||exchange==='FUND'||r[5]!==undefined&&String(r[5]).trim()!=='')return;const gfTicker=ticker.replace(/\.BK$/i,'').replace(/\.SET$/i,'');const sym=`${gfExchange(exchange)}:${gfTicker}`;const gf=f=>`=IFERROR(GOOGLEFINANCE(\"${sym}\",\"${f}\"),\"\")`;formulaRows.push({row:i+2,values:[gf('price'),gf('change'),gf('changepct'),gf('tradetime'),gf('datadelay'),gf('priceopen'),gf('high'),gf('low'),gf('volume'),gf('marketcap'),gf('pe'),gf('eps'),gf('high52'),gf('low52')]});});
   if(formulaRows.length){for(const fr of formulaRows){await sheetsApi(`https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sheetId)}/values/MarketWatch!F${fr.row}:S${fr.row}?valueInputOption=USER_ENTERED`,{method:'PUT',body:JSON.stringify({range:`MarketWatch!F${fr.row}:S${fr.row}`,majorDimension:'ROWS',values:[fr.values]})});}}
   // Google Sheets MarketWatch is the source of truth when connected.
   // Never merge default tickers into the Sheet or clear/reseed user rows during a pull.
@@ -3220,7 +3282,15 @@ async function pullMarketWatch(){
     MARKET_ASSETS=next.map(x=>({ticker:x.ticker,name:x.name,exchange:x.exchange,active:x.active,group:x.group,assetType:x.assetType,instrumentType:x.instrumentType,brandKey:x.brandKey||marketBrandKey(x)}));
     localStorage.setItem('market_assets_v3982',JSON.stringify(MARKET_ASSETS));
     GF_DATA={}; next.forEach(x=>{gfNormalize(x);GF_DATA[x.ticker]=x;});
-    next.forEach(x=>{if(String(x.exchange).toUpperCase()==='FUND'){const code=canonicalFundCode(x.ticker);const n=FUND_NAV[code]||{};if(n.nav!=null){x.price=n.nav;x.changepct='';x.change='';GF_DATA[x.ticker]=x;}}});
+    next.forEach(x=>{
+     const code=canonicalFundCode(x.ticker);
+     if(String(x.exchange).toUpperCase()==='FUND'){
+       const n=FUND_NAV[code]||{};if(n.nav!=null){x.price=n.nav;x.changepct='';x.change='';GF_DATA[x.ticker]=x;}
+     }else if((DATA.funds||[]).some(f=>canonicalFundCode(f.name)===code)){
+       const q=gfNum(x.price);
+       if(q!=null&&q>0)FUND_NAV[code]={nav:q,date:x.tradetime||new Date().toISOString().slice(0,10),source:'MarketWatch / GOOGLEFINANCE'};
+     }
+   });
     marketInitial(); next.forEach(x=>marketCard(x,GF_DATA[x.ticker]||x)); renderFinanceCards();
   }else{
     // A successful Sheet read with no ticker rows should not silently show stale local data.
@@ -3263,15 +3333,29 @@ function isFinanceThaiFundCode(code){
 }
 // Finance > "My funds" tab ONLY: every Thai fund in FundMaster (E-Saving excluded), held or not.
 // financeMyFundsList() above stays limited to funds actually held, for the portfolio overview.
+function financeRemovedAssetCodes(){
+ try{return new Set((JSON.parse(localStorage.getItem('finance_removed_assets_v1')||'[]')||[]).map(x=>String(x).toUpperCase()));}
+ catch(e){return new Set();}
+}
+function financeIsRemovedAsset(code){return financeRemovedAssetCodes().has(String(code||'').toUpperCase());}
+function financeIsUserAddedAsset(asset){
+ if(!asset)return false;
+ if(asset.userAdded===true || asset.webAdded===true)return true;
+ const code=String(asset.ticker||'').toUpperCase();
+ const builtIn=(DEFAULT_MARKET_ASSETS||[]).some(x=>String(x.ticker||'').toUpperCase()===code);
+ if(!builtIn)return true;
+ const meta=FUND_MASTER[canonicalFundCode(code)]||{};
+ return meta.webAdded===true;
+}
 function financeFundTabList(){
- return Object.keys(FUND_MASTER).filter(isFinanceThaiFundCode).map(code=>({
+ return Object.keys(FUND_MASTER).filter(code=>!financeIsRemovedAsset(code)&&isFinanceThaiFundCode(code)).map(code=>({
   ticker:code,name:FUND_MASTER[code]?.displayName||code,exchange:'FUND',group:FUND_MASTER[code]?.assetClass||'กองทุน',owner:financeFundOwners(code)
  }));
 }
 function financeListForTab(tab){
  if(tab==='fund')return financeFundTabList();
- if(tab==='etf')return MARKET_ASSETS.filter(a=>a.active!==false && isETFAsset(a));
- return MARKET_ASSETS.filter(a=>a.active!==false && String(a.exchange).toUpperCase()!=='FUND' && !isETFAsset(a));
+ if(tab==='etf')return MARKET_ASSETS.filter(a=>a.active!==false && !financeIsRemovedAsset(a.ticker) && isETFAsset(a));
+ return MARKET_ASSETS.filter(a=>a.active!==false && !financeIsRemovedAsset(a.ticker) && String(a.exchange).toUpperCase()!=='FUND' && !isETFAsset(a));
 }
 function financeFundPortfolio(code){
  const canonical=canonicalFundCode(code);
@@ -3774,6 +3858,15 @@ function setFinanceTab(tab){
 }
 document.getElementById('financeSeg')?.addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;setFinanceTab(b.dataset.tab);});
 function openFinanceDetail(ticker){
+ financeDetailTicker=String(ticker||'').toUpperCase();
+ const deleteWrap=document.getElementById('financeDetailDeleteWrap');
+ const deleteAsset=MARKET_ASSETS.find(x=>String(x.ticker||'').toUpperCase()===financeDetailTicker);
+ const fundMeta=FUND_MASTER[canonicalFundCode(financeDetailTicker)]||{};
+ const registry=(()=>{try{return JSON.parse(localStorage.getItem('fund_master_web_registry_v1')||'{}')||{};}catch(e){return {};}})();
+ const isCustom=financeIsUserAddedAsset(deleteAsset)||fundMeta.webAdded===true||!!registry[canonicalFundCode(financeDetailTicker)];
+ if(deleteWrap)deleteWrap.hidden=!isCustom;
+ const importWrap=document.getElementById('financeDetailImportWrap');
+ if(importWrap){importWrap.hidden=false;}
  if(financeTab==='fund'){
   const code=canonicalFundCode(ticker),m=FUND_MASTER[code]||{},n=FUND_NAV[code]||{};
   const owner=financeFundOwners(code);
@@ -3818,7 +3911,9 @@ function isLikelyThaiFundSymbol(symbol){
  const t=String(symbol||'').trim().toUpperCase();
  // Common Thai mutual-fund naming patterns. This is deliberately conservative:
  // unknown symbols that do not look like Thai funds remain US stocks by default.
- return /(?:RMF|SSF|THAI|ESG|ESGA|ESGE|FUND|INCOME|BOND|FIXED|BALANCED|COREPATH|WORLD|GOLD|PROPERTY|REIT|ASEAN|CHINA|JAPAN|INDIA|VIET|EMERGING|GLOBAL)/i.test(t) || /[ก-๙]/.test(t);
+ return /(?:RMF|SSF|THAI|ESG|ESGA|ESGE|FUND|INCOME|BOND|FIXED|BALANCED|COREPATH|WORLD|GOLD|PROPERTY|REIT|ASEAN|CHINA|JAPAN|INDIA|VIET|EMERGING|GLOBAL)/i.test(t)
+   || /^(?:SCB|KT|TMB|TISCO|BBL|KKP|MFC|ASP|UOB|LH|PHATRA|PRINCIPAL|ONE|KWI|CIMB|EASTSPRING|DAOL|KFA|KF)[A-Z0-9&().-]{2,}$/i.test(t)
+   || /[ก-๙]/.test(t);
 }
 function marketAssetFromSymbol(symbol){
  const ticker=String(symbol||'').trim().toUpperCase(); if(!ticker)return null;
@@ -3952,6 +4047,145 @@ document.getElementById('marketManagerBtn')?.addEventListener('click',()=>{setMa
 document.getElementById('marketManagerClose')?.addEventListener('click',()=>document.getElementById('marketManagerModal').hidden=true);
 document.getElementById('marketAddBtn')?.addEventListener('click',addMarketSymbol); document.getElementById('marketSymbolInput')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addMarketSymbol();}});
 document.getElementById('marketSaveBtn')?.addEventListener('click',async()=>{try{await saveMarketManager();document.getElementById('marketManagerModal').hidden=true;}catch(e){console.error(e);showToast('บันทึก Market Board ไม่สำเร็จ');}});
+
+/* ================= FINANCE SYMBOL LOOKUP / EXPLICIT PORTFOLIO LINK =================
+   New items are added to Finance only. Portfolio records are created only after the
+   user explicitly presses the import button in the asset detail view. */
+let financeLookupCandidate=null;
+let financeDetailTicker='';
+function financeAssetKindLabel(a){
+  const ex=String(a?.exchange||'').toUpperCase();
+  if(ex==='FUND')return 'กองทุนรวมไทย';
+  return isETFAsset(a)?'ETF':'หุ้น';
+}
+async function lookupFinanceAsset(symbol){
+  const ticker=String(symbol||'').trim().toUpperCase();
+  if(!ticker)throw new Error('กรุณาพิมพ์รหัสสินทรัพย์');
+  const known=MARKET_ASSETS.find(x=>String(x.ticker).toUpperCase()===ticker);
+  if(known)return {...known,alreadyAdded:true};
+  const code=canonicalFundCode(ticker),fm=FUND_MASTER[code];
+  if(fm){
+    const a={ticker:code,exchange:'FUND',name:fm.displayName||code,group:fm.assetClass||'กองทุน',active:true,assetType:'MUTUAL_FUND',officialName:fm.officialName||'',manager:fm.manager||'',navPending:!(FUND_NAV[code]?.nav>0)};
+    a.brandKey=marketBrandKey(a);return a;
+  }
+  // Search Yahoo Finance for exchange-listed equities and ETFs; do not assume an
+  // unknown symbol belongs to NASDAQ. The exact returned symbol is confirmed first.
+  try{
+    const url='https://query1.finance.yahoo.com/v1/finance/search?q='+encodeURIComponent(ticker)+'&quotesCount=8&newsCount=0';
+    const response=await fetch(url,{headers:{'Accept':'application/json'}});
+    if(response.ok){
+      const data=await response.json();
+      const hits=(data.quotes||[]).filter(q=>String(q.symbol||'').toUpperCase()===ticker);
+      const q=hits[0]||(data.quotes||[]).find(q=>{
+        const s=String(q.symbol||'').toUpperCase();
+        return s.replace(/[-.]/g,'')===ticker.replace(/[-.]/g,'')||s===ticker+'.BK'||s===ticker+'.SET';
+      });
+      if(q){
+        const type=String(q.quoteType||'').toUpperCase();
+        if(type==='ETF'||type==='EQUITY'){
+          const isEtf=type==='ETF';
+          const rawExchange=String(q.exchange||q.exchDisp||'').toUpperCase().replace(/\s+/g,'');
+          const exchange=({'NMS':'NASDAQ','NGM':'NASDAQ','NCM':'NASDAQ','NYQ':'NYSE','PCX':'NYSEARCA','ASE':'AMEX','SET':'SET','BKK':'SET'}[rawExchange]||rawExchange);
+          const a={ticker:String(q.symbol||ticker).toUpperCase(),name:q.longname||q.shortname||ticker,exchange:exchange||'UNKNOWN',group:isEtf?'ETF':'หุ้น',active:true,assetType:isEtf?'ETF':'EQUITY',instrumentType:type,marketRegion:q.region||''};
+          a.brandKey=marketBrandKey(a);return a;
+        }
+      }
+    }
+  }catch(e){console.warn('[Finance symbol lookup] Yahoo search unavailable',e);}
+  // Known Thai fund-house prefixes may be staged as NAV-pending. No fake fund name,
+  // manager, or NAV is generated; FundMaster remains the source of verified metadata.
+  if(isLikelyThaiFundSymbol(ticker)){
+    const a={ticker:code,exchange:'FUND',name:code,group:'กองทุนรวมไทย • รอตรวจสอบข้อมูล',active:true,assetType:'MUTUAL_FUND',navPending:true,lookupStatus:'unverified'};
+    a.brandKey=marketBrandKey(a);return a;
+  }
+  throw new Error('ไม่พบรหัสนี้ในฐานข้อมูลค้นหา กรุณาตรวจสอบ Symbol');
+}
+function renderFinanceLookupCandidate(a){
+  const box=document.getElementById('financeAssetLookupResult'),btn=document.getElementById('financeAssetConfirmBtn');
+  if(!box||!btn)return;
+  financeLookupCandidate=a||null;
+  if(!a){box.textContent='ค้นหาจากรหัสสินทรัพย์ที่ต้องการ';btn.disabled=true;return;}
+  const already=!!a.alreadyAdded;
+  box.innerHTML=`<div class="asset-result-title">${esc(a.name||a.ticker)}</div><div class="asset-result-meta">${esc(a.ticker)} • ${esc(financeAssetKindLabel(a))} • ${esc(a.exchange||'ตลาดยังไม่ระบุ')}</div><div class="asset-result-meta">${a.exchange==='FUND'?(a.navPending?'NAV ยังรอข้อมูลจากแหล่งกองทุน':'ใช้ข้อมูล NAV จาก FundMaster'):'ชื่อ/ประเภทจาก Yahoo Finance • ราคาขึ้นอยู่กับแหล่งข้อมูลตลาด'}</div>${already?'<div class="asset-result-meta">รายการนี้มีอยู่ใน Finance แล้ว</div>':''}`;
+  btn.disabled=already;
+}
+async function runFinanceAssetLookup(){
+  const input=document.getElementById('financeAssetSymbolInput'),box=document.getElementById('financeAssetLookupResult'),btn=document.getElementById('financeAssetLookupBtn');
+  const symbol=String(input?.value||'').trim().toUpperCase();
+  if(!symbol){showToast('กรุณาพิมพ์รหัสสินทรัพย์');return;}
+  btn.disabled=true;btn.textContent='กำลังค้นหา…';renderFinanceLookupCandidate(null);
+  if(box)box.textContent='กำลังค้นหาข้อมูลสินทรัพย์…';
+  try{const a=await lookupFinanceAsset(symbol);renderFinanceLookupCandidate(a);}
+  catch(e){financeLookupCandidate=null;if(box)box.textContent=e.message||'ค้นหาไม่สำเร็จ';showToast(e.message||'ค้นหาไม่สำเร็จ');}
+  finally{btn.disabled=false;btn.textContent='ค้นหาข้อมูล';}
+}
+async function confirmFinanceAssetAdd(){
+  const a=financeLookupCandidate;if(!a||a.alreadyAdded)return;
+  const duplicate=MARKET_ASSETS.some(x=>String(x.ticker).toUpperCase()===String(a.ticker).toUpperCase());
+  if(duplicate){showToast('สินทรัพย์นี้มีอยู่ใน Finance แล้ว');return;}
+  a.userAdded=true;
+  const removed=financeRemovedAssetCodes();removed.delete(String(a.ticker).toUpperCase());
+  localStorage.setItem('finance_removed_assets_v1',JSON.stringify([...removed]));
+  MARKET_ASSETS.push(a);
+  localStorage.setItem('market_assets_v3982',JSON.stringify(MARKET_ASSETS));
+  if(String(a.exchange).toUpperCase()==='FUND'){
+    try{await saveNewFundToFundMaster(a);}catch(e){console.warn('FundMaster save pending',e);}
+  }
+  try{if(sheetsToken&&sheetId)await saveMarketManager();else{marketInitial();renderFinanceCards();}}
+  catch(e){console.warn('MarketWatch save pending',e);marketInitial();renderFinanceCards();}
+  document.getElementById('financeAddAssetOverlay').hidden=true;
+  document.getElementById('financeAssetSymbolInput').value='';
+  renderFinanceLookupCandidate(null);
+  showToast(`เพิ่ม ${a.ticker} ใน Finance แล้ว • ยังไม่เพิ่มเข้าพอร์ต`);
+}
+function openFinanceAssetAdd(){
+  financeLookupCandidate=null;
+  document.getElementById('financeAssetSymbolInput').value='';
+  renderFinanceLookupCandidate(null);
+  document.getElementById('financeAddAssetOverlay').hidden=false;
+  setTimeout(()=>document.getElementById('financeAssetSymbolInput')?.focus(),80);
+}
+async function deleteFinanceAssetFromWatch(){
+ const ticker=String(financeDetailTicker||'').toUpperCase();if(!ticker)return;
+ const asset=MARKET_ASSETS.find(x=>String(x.ticker||'').toUpperCase()===ticker);
+ const meta=FUND_MASTER[canonicalFundCode(ticker)]||{};
+ const registry=(()=>{try{return JSON.parse(localStorage.getItem('fund_master_web_registry_v1')||'{}')||{};}catch(e){return {};}})();
+ if(!financeIsUserAddedAsset(asset)&&meta.webAdded!==true&&!registry[canonicalFundCode(ticker)]){
+   showToast('รายการมาตรฐานนี้ไม่สามารถลบจากหน้ารายละเอียดได้');return;
+ }
+ if(!confirm(`ยืนยันลบ ${ticker} ออกจาก Finance / Market Watch?\\n\\nประวัติและข้อมูลการลงทุนใน My Portfolio จะไม่ถูกลบ`))return;
+ MARKET_ASSETS=MARKET_ASSETS.filter(x=>String(x.ticker||'').toUpperCase()!==ticker);
+ localStorage.setItem('market_assets_v3982',JSON.stringify(MARKET_ASSETS));
+ const removed=financeRemovedAssetCodes();removed.add(ticker);
+ localStorage.setItem('finance_removed_assets_v1',JSON.stringify([...removed]));
+ // Remove only the web-added lookup metadata. Do not delete FundMaster cloud rows or portfolio records.
+ const code=canonicalFundCode(ticker);
+ if(registry[code]){delete registry[code];localStorage.setItem('fund_master_web_registry_v1',JSON.stringify(registry));}
+ document.getElementById('financeDetailOverlay').hidden=true;
+ try{if(sheetsToken&&sheetId)await saveMarketManager();else{marketInitial();renderFinanceCards();}}catch(e){console.warn('Finance asset delete sync pending',e);marketInitial();renderFinanceCards();}
+ showToast(`ลบ ${ticker} ออกจาก Finance แล้ว • ข้อมูล My Portfolio ยังอยู่`);
+}
+function importFinanceAssetToPortfolio(){
+  const ticker=financeDetailTicker;if(!ticker)return;
+  const asset=MARKET_ASSETS.find(x=>String(x.ticker).toUpperCase()===ticker.toUpperCase());
+  if(!asset)return;
+  document.getElementById('financeDetailOverlay').hidden=true;
+  openAddFundModal();
+  document.getElementById('newFundName').value=ticker;
+  document.getElementById('newFundTarget').value='0';
+  const meta=FUND_MASTER[canonicalFundCode(ticker)]||{};
+  FUND_MASTER[canonicalFundCode(ticker)]={...meta,displayName:asset.name||ticker,assetClass:asset.group||financeAssetKindLabel(asset),manager:String(asset.exchange).toUpperCase()==='FUND'?(meta.manager||''):'MARKET'};
+  showToast('เลือกเจ้าของพอร์ตและยืนยันเพิ่มรายการได้เอง');
+}
+document.getElementById('financeAddAssetBtn')?.addEventListener('click',openFinanceAssetAdd);
+document.getElementById('financeAddAssetClose')?.addEventListener('click',()=>document.getElementById('financeAddAssetOverlay').hidden=true);
+document.getElementById('financeAddAssetOverlay')?.addEventListener('click',e=>{if(e.target.id==='financeAddAssetOverlay')e.currentTarget.hidden=true;});
+document.getElementById('financeAssetLookupBtn')?.addEventListener('click',runFinanceAssetLookup);
+document.getElementById('financeAssetSymbolInput')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();runFinanceAssetLookup();}});
+document.getElementById('financeAssetConfirmBtn')?.addEventListener('click',confirmFinanceAssetAdd);
+document.getElementById('financeImportToPortfolioBtn')?.addEventListener('click',importFinanceAssetToPortfolio);
+document.getElementById('financeDeleteAssetBtn')?.addEventListener('click',deleteFinanceAssetFromWatch);
+
 document.getElementById('financeDetailClose')?.addEventListener('click',()=>document.getElementById('financeDetailOverlay').hidden=true);
 
 /* ================= GOOGLE SHEETS ================= */
