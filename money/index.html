@@ -47,11 +47,6 @@ body.mff-hide-money .mff-money-summary-wrap .amt{filter:blur(7px);user-select:no
 html[data-theme="dark"]{--mm-ink:#edf3fb;--mm-muted:#aab6c7;--mm-line:rgba(255,255,255,.12);--mm-card:#1b2432}
 body{background:var(--bg)!important}
 .mff-app{max-width:520px!important;padding-bottom:34px!important}
-.mff-hero-wrap{background:linear-gradient(145deg,#103a68,#1769b8 65%,#3c91d5)!important;color:#fff!important;border-radius:0 0 30px 30px!important;padding-bottom:24px!important;box-shadow:0 12px 28px rgba(12,55,105,.18)}
-.mff-hero-wrap .mff-topbar,.mff-hero-wrap .mff-hero{color:#fff!important}
-.mff-hero-wrap .back{color:#fff!important}
-.mff-hero-wrap .eyebrow{color:rgba(255,255,255,.76)!important;letter-spacing:.12em}
-.mff-hero-wrap h1{font-size:22px!important;font-weight:700!important}
 .hm-sum{margin:18px 16px 0!important}
 .hm-card{background:linear-gradient(135deg,#123a66,#1769b8 70%,#2e83c8)!important;border:1px solid rgba(255,255,255,.18);border-radius:24px!important;padding:21px!important;box-shadow:0 14px 30px rgba(18,66,115,.18)!important}
 .hm-head{font-size:12px!important;color:rgba(255,255,255,.78)!important}
@@ -99,6 +94,30 @@ body{background:var(--bg)!important}
 .mm-empty{font-size:11px;color:var(--mm-muted);text-align:center;padding:22px 8px}
 .mff-money-summary-wrap .mff-sheet{display:none!important}
 @media(max-width:360px){.hm-row{gap:5px!important}.hm-row>div{padding:8px 6px!important}.mm-donut{width:106px;height:106px;flex-basis:106px}.mm-donut-wrap{gap:12px}}
+
+/* my-money-balance-v2 */
+html body #privacyEye{right:16px!important}
+.mm-kpis{grid-auto-rows:1fr}
+.mm-kpi{display:flex;flex-direction:column;justify-content:space-between;gap:4px}
+.mm-kpi small{margin:0}
+@media(min-width:900px){
+ html body .mff-app{max-width:900px!important;padding:0 0 32px!important}
+ html body #privacyEye{right:calc(50% - 430px)!important;top:16px!important}
+ .mm-top{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 16px 0}
+ .mm-top .hm-sum{margin:0!important}
+ .mm-top .hm-card{height:100%;box-sizing:border-box}
+ .mm-top .mff-money-hub-grid{padding:0!important;gap:16px!important}
+ .mm-top .mff-money-hub-tile{justify-content:center}
+ html body .mff-money-summary-wrap{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;margin-top:22px!important}
+ .mm-block{display:flex;flex-direction:column;min-width:0}
+ .mm-block>.mm-panel{flex:1}
+ .mm-block.wide{grid-column:1/-1}
+ .mm-kpis{height:100%}
+ .mm-bars{height:160px}
+ .mm-donut-wrap{justify-content:center;gap:56px}
+ .mm-legend{flex:0 1 460px}
+ .mm-legend-row,.mm-legend-row b{font-size:12px}
+}
 </style>
 
 </head>
@@ -123,6 +142,7 @@ body{background:var(--bg)!important}
   </div>
 
   <!-- ยอดเงินคงเหลือเดือนนี้ (ย้ายมาจากหน้าแรก) -->
+  <div class="mm-top">
   <section class="hm-sum" aria-label="ยอดเงินคงเหลือเดือนนี้">
     <div class="hm-card">
       <div class="hm-head">ยอดเงินคงเหลือเดือนนี้</div>
@@ -130,7 +150,7 @@ body{background:var(--bg)!important}
       <div class="hm-row">
         <div><small>รายจ่าย/วัน</small><b id="hmToday">—</b></div>
         <div><small>รายจ่าย/สัปดาห์</small><b id="hmWeek">—</b></div>
-        <div><small>รายจ่าย/เดือน</small><b id="hmExp">—</b></div>
+        <div><small>รายวันสะสม/เดือน</small><b id="hmExp">—</b></div>
       </div>
     </div>
   </section>
@@ -138,7 +158,7 @@ body{background:var(--bg)!important}
   <!-- 1 & 2: ค่าใช้จ่ายรายวัน / ค่าใช้จ่ายรายเดือน -->
   <div class="mff-money-hub-grid">
     <a class="mff-money-hub-tile" href="daily.html">
-      <span class="ic">📆</span>
+      <span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
       <h3>ค่าใช้จ่ายรายวัน</h3>
       <p>บันทึกค่าใช้จ่ายแต่ละวัน แยกตามหมวดหมู่</p>
     </a>
@@ -149,9 +169,11 @@ body{background:var(--bg)!important}
     </a>
   </div>
 
+  </div>
+
   <!-- 3: สรุปยอด — ดึงข้อมูลชุดเดียวกับการ์ด "สรุป" ในหน้าค่าใช้จ่ายรายวัน (รายวัน/รายสัปดาห์/รายเดือน/ยอดคงเหลือ) -->
   <section class="mff-money-summary-wrap">
-    <div class="mm-section-head"><strong>ภาพรวมการเงิน</strong><span id="mmMonthCaption">เดือนปัจจุบัน</span></div>
+    <div class="mm-block"><div class="mm-section-head"><strong>ภาพรวมการเงิน</strong><span id="mmMonthCaption">เดือนปัจจุบัน</span></div>
     <div class="mm-panel">
       <div class="mm-kpis">
         <div class="mm-kpi"><small><i class="dot"></i>รายจ่ายวันนี้</small><b id="sumDaily">฿0.00</b></div>
@@ -160,16 +182,19 @@ body{background:var(--bg)!important}
         <div class="mm-kpi balance"><small><i class="dot"></i>ยอดคงเหลือ</small><b id="sumBalance">฿0.00</b></div>
       </div>
     </div>
-    <div class="mm-section-head"><strong>แนวโน้มรายจ่าย</strong><span>7 วันล่าสุด</span></div>
+    </div>
+    <div class="mm-block"><div class="mm-section-head"><strong>แนวโน้มรายจ่าย</strong><span>7 วันล่าสุด</span></div>
     <div class="mm-panel">
       <div class="mm-chart-head"><b>การใช้จ่ายรายวัน</b><small>บาท</small></div>
       <div class="mm-bars" id="mmTrendBars"><div class="mm-empty">กำลังอ่านข้อมูล…</div></div>
     </div>
-    <div class="mm-section-head"><strong>สัดส่วนค่าใช้จ่าย</strong><span>แยกตามหมวดหมู่</span></div>
+    </div>
+    <div class="mm-block wide"><div class="mm-section-head"><strong>สัดส่วนค่าใช้จ่าย</strong><span>แยกตามหมวดหมู่</span></div>
     <div class="mm-panel">
       <div class="mm-donut-wrap" id="mmCategoryChart">
         <div class="mm-empty">กำลังอ่านข้อมูล…</div>
       </div>
+    </div>
     </div>
     <div style="display:none" aria-hidden="true"><span id="sumWeekLabelOld"></span></div>
   </section>
@@ -237,9 +262,9 @@ const totalExpense = monthlyExpense + dailyMonthTotal;
 const balance = income - totalExpense;
 
 document.getElementById('sumDaily').textContent = '฿'+fmtBaht(dailyToday);
-document.getElementById('sumWeekLabel').textContent = 'รายจ่ายรายสัปดาห์ ('+weekLabel(today)+')';
+document.getElementById('sumWeekLabel').textContent = 'สัปดาห์นี้ ('+weekLabel(today)+')';
 document.getElementById('sumWeek').textContent = '฿'+fmtBaht(dailyWeek);
-document.getElementById('sumMonthLabel').textContent = 'รายจ่ายรายเดือน ('+monthLabelTH(thisMonthKey)+')';
+document.getElementById('sumMonthLabel').textContent = 'รายจ่ายรวมเดือนนี้';
 document.getElementById('sumMonth').textContent = '฿'+fmtBaht(totalExpense);
 const balEl=document.getElementById('sumBalance');
 balEl.textContent = (balance<0?'-':'')+'฿'+fmtBaht(Math.abs(balance));

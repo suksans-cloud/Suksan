@@ -155,10 +155,15 @@ html body .fund-table :is(th,td){padding:10px 8px;border:0;border-bottom:1px sol
 html body .fund-table tbody tr:last-child td{border-bottom:0}
 html body :is(#cmpRows,#bsOut) td+td{text-align:right}
 html body #cmpRows tr:nth-child(2){background:color-mix(in srgb,var(--a-accent) 10%,transparent);font-weight:700}
-html body .bar{height:8px;border-radius:99px;background:var(--a-fill);overflow:hidden}
+html body .bar:not(:has(h1)){height:8px;border-radius:99px;background:var(--a-fill);overflow:hidden}
 html body #bsBox summary{min-height:32px;display:list-item;line-height:32px}
 @media (max-width:600px){
   html body .panel .actions{display:flex;flex-wrap:wrap;gap:8px}
   html body .panel .actions>button{flex:1 1 140px}
 }
 @media (prefers-reduced-motion:reduce){html body *{transition:none!important}html body button:active{transform:none}}
+
+/* V75: FAB อยู่ชิดขอบคอลัมน์เนื้อหาบนเดสก์ท็อป */
+@media(min-width:900px){
+ html body :is(.nt-fab,.gl-fab,.dr-fab,.bz-fab,#fab){right:calc(50% - var(--desk-w)/2 + 18px)}
+}
