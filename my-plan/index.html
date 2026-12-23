@@ -225,19 +225,21 @@ html[data-theme="dark"] .hero{box-shadow:0 8px 24px #0006}
  #dcaFamily .fund-table th,#dcaFamily .fund-table td{padding:9px 6px}
  #dcaFamily table:has(#dfRows),#dfRows{display:block}
  #dcaFamily table:has(#dfRows) thead{display:none}
- #dfRows tr{display:grid;grid-template-columns:1fr 1fr 1fr 40px;gap:6px 8px;padding:10px;border-bottom:1px solid var(--line)}
+ #dfRows tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 32px;gap:8px 10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
  #dfRows tr:last-child{border-bottom:0}
- #dcaFamily #dfRows td{display:block;border:0;padding:0;min-width:0;text-align:left}
- #dfRows td:nth-child(1){grid-column:1/4;grid-row:1}
+ #dcaFamily #dfRows td{display:block;border:0;padding:0;min-width:0;text-align:left;line-height:1.35}
+ #dfRows td:nth-child(1){grid-area:1/1;overflow-wrap:anywhere}
  #dfRows td:nth-child(2){display:none!important}
- #dfRows td:nth-child(6){grid-column:4;grid-row:1;text-align:right}
+ #dcaFamily #dfRows td.df-buy{grid-area:1/2;text-align:right;font-weight:700;font-size:14px}
+ #dfRows td.df-buy::before{content:'ซื้อ/เดือน';display:block;font-size:11px;font-weight:400;color:var(--muted)}
+ #dfRows td:nth-child(6){grid-area:1/3}
+ #dfRows .df-remove{width:32px;height:32px;min-height:0}
+ #dfRows td:nth-child(3){grid-area:2/1}
+ #dfRows td:nth-child(4){grid-area:2/2/3/4}
  #dfRows td:nth-child(3)::before{content:'น้ำหนัก %'}
  #dfRows td:nth-child(4)::before{content:'ผลตอบแทน %'}
- #dfRows td:nth-child(5)::before{content:'ซื้อ/เดือน'}
- #dfRows td::before{display:block;font-size:11px;color:var(--muted);margin-bottom:3px}
- #dfRows td.df-buy{grid-column:3/5;text-align:right;font-weight:700;line-height:40px}
- #dfRows td.df-buy::before{line-height:1.4}
- #dfRows input{width:100%;min-height:40px;font-size:16px}
+ #dfRows td:nth-child(3)::before,#dfRows td:nth-child(4)::before{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
+ #dcaFamily #dfRows input{width:100%;height:36px;min-height:0;margin:0;padding:0 10px;font-size:16px;text-align:right}
 }
 #dcaFamily .df-remove{width:36px;height:36px;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink-soft);font:600 18px/1 'Noto Sans Thai',sans-serif;cursor:pointer}
 #dfFinanceList{max-height:320px;overflow-y:auto;border:1px solid var(--line);border-radius:12px}
@@ -469,7 +471,7 @@ html[data-theme="dark"] .hero{box-shadow:0 8px 24px #0006}
   </section></section>
 <section class="panel hidden" id="dcaFamily">
  <div class="panelhead"><div><h2>DCA for Family</h2><p>จำลองแผนลงทุนแยกสมาชิกครอบครัว โดยไม่กระทบพอร์ตลงทุนจริง</p></div><span class="pill">Family Simulator</span></div>
- <div class="info-box">Master List เริ่มต้นจากไฟล์แผน DCA ครอบครัว 15 รายการ · เลือกสินทรัพย์จาก Finance ได้เอง · ข้อมูลจำลองเก็บแยกจาก DCA เดิมและ My Portfolio</div><div class="warn-box">หมายเหตุจาก PDF: ยอดรายเดือนของ 4 พอร์ตในตารางรวมได้ 18,000 บาท (9,000 + 2,000 + 5,000 + 2,000) แต่หมายเหตุท้าย PDF ระบุ 21,500 บาท จึงใช้ยอดตามตารางรายพอร์ตเป็นค่าเริ่มต้น และแสดงความต่างไว้ให้ตรวจสอบก่อนนำไปใช้จริง</div>
+ <div class="info-box">Master List เริ่มต้นจากไฟล์แผน DCA ครอบครัว 15 รายการ · เลือกสินทรัพย์จาก Finance ได้เอง · ข้อมูลจำลองเก็บแยกจาก DCA เดิมและ My Portfolio</div>
  <div class="fields" style="margin-top:14px">
   <div class="field"><label for="dfOwner">เลือกพอร์ตสมาชิก</label><select id="dfOwner"><option value="rmf">คุณ · RMF</option><option value="etf">คุณ · ETF</option><option value="wife">ภรรยา</option><option value="child">ลูกชาย</option></select></div>
   <div class="field"><label for="dfMonthly">งบลงทุนต่อเดือน (บาท)</label><input id="dfMonthly" type="number" min="0" step="100" value="9000"></div>
@@ -1534,7 +1536,7 @@ function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e)
 function portfolio(){return state[current]}
 function loadForm(){let p=portfolio();$('dfMonthly').value=p.monthly;$('dfYears').value=p.years;$('dfAfter').value=p.after||0;$('dfAfterReturn').value=p.afterRet??3.5;$('dfRebalance').value=p.rebalance||'contrib';$('dfReturn').value=p.ret;$('dfPreset').value=p.preset||'custom';renderRows();calculate();}
 function saveForm(){let p=portfolio();p.monthly=Math.max(0,Number($('dfMonthly').value)||0);p.years=Math.max(1,Math.min(60,Math.floor(Number($('dfYears').value)||1)));p.after=Math.max(0,Math.min(60,Math.floor(Number($('dfAfter').value)||0)));p.afterRet=Number($('dfAfterReturn').value)||0;p.rebalance=$('dfRebalance').value;p.ret=Number($('dfReturn').value)||0;p.preset=$('dfPreset').value;}
-function renderRows(){let p=portfolio();$('dfRows').innerHTML=p.items.map((a,i)=>`<tr data-i="${i}"><td><b>${esc(a[0])}</b><br><small>${esc(a[1])}</small></td><td>${esc(a[1])}</td><td><input class="df-weight" type="number" min="0" max="100" step="0.1" value="${Number(a[2])||0}" aria-label="น้ำหนัก ${esc(a[0])}"></td><td><input class="df-rate" type="number" min="-50" max="100" step="0.1" value="${Number(a[3])||0}" aria-label="ผลตอบแทน ${esc(a[0])}"></td><td class="df-buy">—</td><td><button type="button" class="df-remove" aria-label="นำออกจากแผน">×</button></td></tr>`).join('');}
+function renderRows(){let p=portfolio();$('dfRows').innerHTML=p.items.map((a,i)=>`<tr data-i="${i}"><td><b>${esc(a[0])}</b><br><small>${esc(a[1])}</small></td><td>${esc(a[1])}</td><td><input class="df-weight" type="number" min="0" max="100" step="0.1" value="${+(Number(a[2])||0).toFixed(2)}" aria-label="น้ำหนัก ${esc(a[0])}"></td><td><input class="df-rate" type="number" min="-50" max="100" step="0.1" value="${Number(a[3])||0}" aria-label="ผลตอบแทน ${esc(a[0])}"></td><td class="df-buy">—</td><td><button type="button" class="df-remove" aria-label="นำออกจากแผน">×</button></td></tr>`).join('');}
 function normalized(){let p=portfolio(),sum=p.items.reduce((s,a)=>s+Math.max(0,Number(a[2])||0),0);return p.items.map(a=>sum?Math.max(0,Number(a[2])||0)/sum:(p.items.length?1/p.items.length:0))}
 function simulate(p, capture){let items=p.items||[],weights=items.map(a=>Math.max(0,Number(a[2])||0)),sum=weights.reduce((a,b)=>a+b,0);if(!items.length)return {principal:0,value:0,annual:[]};if(sum<=0)weights=items.map(()=>1/items.length);else weights=weights.map(x=>x/sum);let values=items.map(()=>0),monthly=Math.max(0,Number(p.monthly)||0),dcaMonths=Math.max(1,Number(p.years)||1)*12,afterMonths=Math.max(0,Number(p.after)||0)*12,annual=[];let principal=0;for(let month=1;month<=dcaMonths+afterMonths;month++){let investing=month<=dcaMonths;items.forEach((a,i)=>{let rate=investing?(Number(a[3])||0):(Number(p.afterRet)||0),r=Math.pow(1+rate/100,1/12)-1;values[i]=values[i]*(1+r)+(investing?monthly*weights[i]:0);});if(investing)principal+=monthly;if((p.rebalance||'contrib')==='annual'&&month%12===0){let total=values.reduce((a,b)=>a+b,0);values=values.map((v,i)=>total*weights[i]);}if(month%12===0)annual.push({y:month/12,pr:Math.min(principal,monthly*dcaMonths),val:values.reduce((a,b)=>a+b,0)});}return {principal,value:values.reduce((a,b)=>a+b,0),annual};}
 function calculate(){if(!$('dfRows'))return;saveForm();let p=portfolio(),shares=normalized(),rows=[...$('dfRows').querySelectorAll('tr')],sim=simulate(p),profit=sim.value-sim.principal;

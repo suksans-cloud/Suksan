@@ -41,6 +41,66 @@ body.mff-hide-money .mff-money-summary-wrap .amt{filter:blur(7px);user-select:no
 </style>
 <script src="../themes.js"></script><script>(function(){try{if(localStorage.getItem('mff_theme_v1'))return;var mq=matchMedia('(prefers-color-scheme: dark)');var f=function(){document.documentElement.setAttribute('data-theme',mq.matches?'dark':'navy');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',mq.matches?'#12151C':'#072340');};f();document.addEventListener('DOMContentLoaded',f);if(mq.addEventListener)mq.addEventListener('change',f);}catch(e){}})();</script>
 <style id="mff-no-flash">html{overscroll-behavior-y:contain;touch-action:manipulation}button,a,[role=button],.back{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}button,[role=button],.back,.hm-menu a{-webkit-user-select:none;user-select:none}</style><script src="../icon-system.js"></script><link rel="stylesheet" href="../apple-ui.css">
+
+<style id="my-money-modern-v1">
+:root{--mm-blue:#1769d2;--mm-ink:#172b46;--mm-muted:#718096;--mm-line:rgba(25,55,90,.10);--mm-card:#fff}
+html[data-theme="dark"]{--mm-ink:#edf3fb;--mm-muted:#aab6c7;--mm-line:rgba(255,255,255,.12);--mm-card:#1b2432}
+body{background:var(--bg)!important}
+.mff-app{max-width:520px!important;padding-bottom:34px!important}
+.mff-hero-wrap{background:linear-gradient(145deg,#103a68,#1769b8 65%,#3c91d5)!important;color:#fff!important;border-radius:0 0 30px 30px!important;padding-bottom:24px!important;box-shadow:0 12px 28px rgba(12,55,105,.18)}
+.mff-hero-wrap .mff-topbar,.mff-hero-wrap .mff-hero{color:#fff!important}
+.mff-hero-wrap .back{color:#fff!important}
+.mff-hero-wrap .eyebrow{color:rgba(255,255,255,.76)!important;letter-spacing:.12em}
+.mff-hero-wrap h1{font-size:22px!important;font-weight:700!important}
+.hm-sum{margin:18px 16px 0!important}
+.hm-card{background:linear-gradient(135deg,#123a66,#1769b8 70%,#2e83c8)!important;border:1px solid rgba(255,255,255,.18);border-radius:24px!important;padding:21px!important;box-shadow:0 14px 30px rgba(18,66,115,.18)!important}
+.hm-head{font-size:12px!important;color:rgba(255,255,255,.78)!important}
+.hm-big{font-size:clamp(30px,8vw,38px)!important;letter-spacing:-.8px;margin:5px 0 17px!important}
+.hm-row{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+.hm-row>div{background:rgba(255,255,255,.13)!important;border:1px solid rgba(255,255,255,.12);border-radius:15px!important;padding:10px 9px!important;min-height:64px!important}
+.hm-row small{font-size:10px!important;color:rgba(255,255,255,.76)!important}
+.hm-row b{font-size:clamp(10px,3.3vw,13px)!important;color:#fff!important}
+.mff-money-hub-grid{padding:16px 16px 0!important;gap:11px!important}
+.mff-money-hub-tile{border:1px solid var(--mm-line);border-radius:20px!important;padding:16px!important;box-shadow:0 5px 18px rgba(28,56,88,.055)!important;gap:8px!important;transition:transform .15s}
+.mff-money-hub-tile:active{transform:scale(.98)}
+.mff-money-hub-tile .ic{width:44px!important;height:44px!important;border-radius:15px!important;background:#e8f1ff!important;color:#1769d2!important;font-size:21px!important}
+.mff-money-hub-tile h3{font-size:14px!important;color:var(--mm-ink)!important}
+.mff-money-hub-tile p{font-size:11px!important;color:var(--mm-muted)!important}
+.mff-money-summary-wrap{margin:16px 16px 0!important}
+.mm-section-head{display:flex;justify-content:space-between;align-items:center;margin:0 2px 11px}
+.mm-section-head strong{font-size:15px;color:var(--mm-ink)}
+.mm-section-head span{font-size:11px;color:var(--mm-muted)}
+.mm-panel{background:var(--mm-card);border:1px solid var(--mm-line);border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 5px 18px rgba(28,56,88,.045)}
+.mm-kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mm-kpi{background:var(--bg);border-radius:15px;padding:13px;min-width:0}
+.mm-kpi small{display:block;color:var(--mm-muted);font-size:11px;margin-bottom:5px}
+.mm-kpi b{font-size:17px;color:var(--mm-ink);font-weight:700;white-space:nowrap}
+.mm-kpi .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:#2582e6}
+.mm-kpi.exp .dot{background:#ef8067}
+.mm-kpi.balance .dot{background:#1da879}
+.mm-chart-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.mm-chart-head b{font-size:14px;color:var(--mm-ink)}
+.mm-chart-head small{font-size:10px;color:var(--mm-muted)}
+.mm-bars{height:142px;display:flex;align-items:flex-end;gap:9px;padding:10px 4px 0;border-bottom:1px solid var(--mm-line)}
+.mm-bar-col{height:100%;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;min-width:0}
+.mm-bar{width:min(24px,72%);min-height:3px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#55a5ff,#1769d2);box-shadow:0 3px 8px rgba(23,105,210,.15)}
+.mm-bar-label{font-size:9px;color:var(--mm-muted)}
+.mm-donut-wrap{display:flex;align-items:center;gap:18px}
+.mm-donut{width:124px;height:124px;border-radius:50%;flex:0 0 124px;display:grid;place-items:center;background:conic-gradient(#1769d2 0 40%,#36b58b 40% 68%,#f2ad4b 68% 86%,#ed8068 86% 100%);position:relative}
+.mm-donut:before{content:"";position:absolute;inset:17px;border-radius:50%;background:var(--mm-card)}
+.mm-donut-center{position:relative;text-align:center;z-index:1}
+.mm-donut-center small{display:block;font-size:9px;color:var(--mm-muted)}
+.mm-donut-center b{font-size:13px;color:var(--mm-ink)}
+.mm-legend{flex:1;display:grid;gap:9px;min-width:0}
+.mm-legend-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10px;color:var(--mm-muted)}
+.mm-legend-row .nm{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mm-legend-row i{width:8px;height:8px;border-radius:3px;flex:0 0 8px}
+.mm-legend-row b{font-size:10px;color:var(--mm-ink);white-space:nowrap}
+.mm-empty{font-size:11px;color:var(--mm-muted);text-align:center;padding:22px 8px}
+.mff-money-summary-wrap .mff-sheet{display:none!important}
+@media(max-width:360px){.hm-row{gap:5px!important}.hm-row>div{padding:8px 6px!important}.mm-donut{width:106px;height:106px;flex-basis:106px}.mm-donut-wrap{gap:12px}}
+</style>
+
 </head>
 <body>
 <button id="privacyEye" type="button" aria-label="ซ่อนหรือแสดงตัวเลข" title="ซ่อนหรือแสดงตัวเลข">👁</button>
@@ -90,15 +150,29 @@ body.mff-hide-money .mff-money-summary-wrap .amt{filter:blur(7px);user-select:no
   </div>
 
   <!-- 3: สรุปยอด — ดึงข้อมูลชุดเดียวกับการ์ด "สรุป" ในหน้าค่าใช้จ่ายรายวัน (รายวัน/รายสัปดาห์/รายเดือน/ยอดคงเหลือ) -->
-  <div class="mff-money-summary-wrap">
-    <div class="mff-sheet">
-      <div class="mff-sheet-head summary">สรุป</div>
-      <div class="mff-sheet-row total"><span class="nm">รายจ่ายรายวัน</span><span class="amt" id="sumDaily">฿0</span></div>
-      <div class="mff-sheet-row total"><span class="nm" id="sumWeekLabel">รายจ่ายรายสัปดาห์</span><span class="amt" id="sumWeek">฿0</span></div>
-      <div class="mff-sheet-row total"><span class="nm" id="sumMonthLabel">รายจ่ายรายเดือน</span><span class="amt" id="sumMonth">฿0</span></div>
-      <div class="mff-sheet-row total"><span class="nm">ยอดคงเหลือ</span><span class="amt" id="sumBalance">฿0</span></div>
+  <section class="mff-money-summary-wrap">
+    <div class="mm-section-head"><strong>ภาพรวมการเงิน</strong><span id="mmMonthCaption">เดือนปัจจุบัน</span></div>
+    <div class="mm-panel">
+      <div class="mm-kpis">
+        <div class="mm-kpi"><small><i class="dot"></i>รายจ่ายวันนี้</small><b id="sumDaily">฿0.00</b></div>
+        <div class="mm-kpi exp"><small><i class="dot"></i><span id="sumWeekLabel">รายจ่ายสัปดาห์นี้</span></small><b id="sumWeek">฿0.00</b></div>
+        <div class="mm-kpi exp"><small><i class="dot"></i><span id="sumMonthLabel">รายจ่ายเดือนนี้</span></small><b id="sumMonth">฿0.00</b></div>
+        <div class="mm-kpi balance"><small><i class="dot"></i>ยอดคงเหลือ</small><b id="sumBalance">฿0.00</b></div>
+      </div>
     </div>
-  </div>
+    <div class="mm-section-head"><strong>แนวโน้มรายจ่าย</strong><span>7 วันล่าสุด</span></div>
+    <div class="mm-panel">
+      <div class="mm-chart-head"><b>การใช้จ่ายรายวัน</b><small>บาท</small></div>
+      <div class="mm-bars" id="mmTrendBars"><div class="mm-empty">กำลังอ่านข้อมูล…</div></div>
+    </div>
+    <div class="mm-section-head"><strong>สัดส่วนค่าใช้จ่าย</strong><span>แยกตามหมวดหมู่</span></div>
+    <div class="mm-panel">
+      <div class="mm-donut-wrap" id="mmCategoryChart">
+        <div class="mm-empty">กำลังอ่านข้อมูล…</div>
+      </div>
+    </div>
+    <div style="display:none" aria-hidden="true"><span id="sumWeekLabelOld"></span></div>
+  </section>
 
 </div>
 
@@ -185,6 +259,33 @@ balEl.className = 'amt '+(balance>=0?'pos':'neg');
   document.getElementById('hmExp').textContent=fm(dailyMonthTotal);
   if(has) document.getElementById('hmBal').textContent=fm(inc-exp-dailyMonthTotal);
   ['hmToday','hmWeek','hmExp'].forEach(i=>{const e=document.getElementById(i); if(e.textContent.length>10) e.classList.add('sm');});
+})();
+
+/* ---- Modern charts: read-only from existing local caches; no schema or sync changes ---- */
+(function(){
+  const daily = dailyEntries.filter(e=>(e.date||'').slice(0,7)===thisMonthKey);
+  const byCat = {};
+  daily.forEach(e=>{const k=e.category||'อื่นๆ';byCat[k]=(byCat[k]||0)+(Number(e.amount)||0);});
+  monthItems.filter(t=>t.month===thisMonthKey && t.type!=='income').forEach(t=>{const k=t.category||'อื่นๆ';byCat[k]=(byCat[k]||0)+(Number(t.amount)||0);});
+  const colors=['#1769d2','#36b58b','#f2ad4b','#ed8068','#8b72cf','#55a5ff'];
+  const all=Object.entries(byCat).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+  const total=all.reduce((s,x)=>s+x[1],0);
+  const top=all.slice(0,5), other=all.slice(5).reduce((s,x)=>s+x[1],0);
+  if(other>0)top.push(['หมวดหมู่อื่นๆ',other]);
+  const donut=document.getElementById('mmCategoryChart');
+  if(total<=0){donut.innerHTML='<div class="mm-empty">ยังไม่มีข้อมูลรายจ่ายในเดือนนี้<br>เมื่อมีการบันทึก ระบบจะแสดงสัดส่วนให้อัตโนมัติ</div>';}
+  else{
+    let acc=0;const stops=top.map((x,i)=>{const start=acc;acc+=x[1]/total*100;return colors[i%colors.length]+' '+start+'% '+acc+'%';}).join(',');
+    donut.innerHTML='<div class="mm-donut" style="background:conic-gradient('+stops+')"><div class="mm-donut-center"><small>รายจ่ายรวม</small><b>'+fmtBaht(total)+'</b></div></div><div class="mm-legend">'+top.map((x,i)=>'<div class="mm-legend-row"><span class="nm"><i style="background:'+colors[i%colors.length]+'"></i>'+escHtml(x[0])+'</span><b>'+Math.round(x[1]/total*100)+'%</b></div>').join('')+'</div>';
+  }
+  const bars=document.getElementById('mmTrendBars');
+  const values=[];
+  for(let i=6;i>=0;i--){const k=shiftDate(today,-i);values.push({key:k,val:dailyEntries.filter(e=>e.date===k).reduce((s,e)=>s+(Number(e.amount)||0),0)});}
+  const max=Math.max(1,...values.map(x=>x.val));
+  const TH=['อา','จ','อ','พ','พฤ','ศ','ส'];
+  bars.innerHTML=values.map(x=>{const d=new Date(x.key+'T12:00:00');const h=Math.max(3,x.val/max*100);return '<div class="mm-bar-col"><div class="mm-bar" title="'+fmtBaht(x.val)+' บาท" style="height:'+h+'%"></div><span class="mm-bar-label">'+TH[d.getDay()]+'</span></div>';}).join('');
+  const cap=document.getElementById('mmMonthCaption'); if(cap)cap.textContent=monthLabelTH(thisMonthKey);
+  function escHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 })();
 })();
 </script>

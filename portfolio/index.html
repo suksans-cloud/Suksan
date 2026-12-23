@@ -1727,7 +1727,10 @@ function fundMatchKey(name){
 }
 function cleanFundDisplayName(name){
   const code=canonicalFundCode(name);
-  return FUND_MASTER[code]?.displayName || code;
+  const meta=FUND_MASTER[code];
+// ETF / หุ้น / กองทุนที่เพิ่มจาก Finance แสดงชื่อย่อเสมอ
+if(meta?.manager==='MARKET' || /^[A-Z0-9&.()\-]+$/.test(code)) return code;
+return meta?.displayName || code;
 }
 // The monthly investment table is PlanMaster-first by design. FundMaster remains
 // the global fund/NAV master, but the name shown in this table follows the
@@ -1735,6 +1738,7 @@ function cleanFundDisplayName(name){
 function planDisplayName(f, year=selectedYear){
   const yd=yearData(f,year,true);
   const masterName=String(yd.masterDisplayName||'').trim();
+  if(FUND_MASTER[canonicalFundCode(f.name)]?.manager==='MARKET') return cleanFundDisplayName(f.name);
   return masterName || cleanFundDisplayName(f.name);
 }
 
@@ -3063,7 +3067,7 @@ document.getElementById('addFundSave').addEventListener('click', async ()=>{
   const linkedAsset=MARKET_ASSETS.find(a=>String(a.ticker).toUpperCase()===canonicalNewCode);
   if(linkedAsset){
     newPortfolioFund.assetCategoryKey=stableAssetCategoryKey({name:canonicalNewCode,owner:canonicalNewOwner});
-    FUND_MASTER[canonicalNewCode]={...(FUND_MASTER[canonicalNewCode]||{}),displayName:linkedAsset.name||canonicalNewCode,assetClass:linkedAsset.group||financeAssetKindLabel(linkedAsset),manager:String(linkedAsset.exchange).toUpperCase()==='FUND'?(FUND_MASTER[canonicalNewCode]?.manager||''):'MARKET'};
+    FUND_MASTER[canonicalNewCode]={...(FUND_MASTER[canonicalNewCode]||{}),displayName:canonicalNewCode,assetClass:linkedAsset.group||financeAssetKindLabel(linkedAsset),manager:String(linkedAsset.exchange).toUpperCase()==='FUND'?(FUND_MASTER[canonicalNewCode]?.manager||''):'MARKET'};
   }
   DATA.funds.push(newPortfolioFund);
   normalizeDuplicateFundsInData();
@@ -3936,7 +3940,7 @@ async function saveNewFundToFundMaster(a){
  // Keep only web-created metadata in the browser registry. Do not serialize the entire
  // built-in FundMaster, otherwise a future app update could accidentally pin old data.
  const registry=(()=>{try{return JSON.parse(localStorage.getItem('fund_master_web_registry_v1')||'{}')||{};}catch(e){return {};}})();
- const meta={...(FUND_MASTER[code]||{}),displayName:a.name||code,assetClass:a.group||'กองทุน',webAdded:true};
+ const meta={...(FUND_MASTER[code]||{}),displayName:code,assetClass:a.group||'กองทุน',webAdded:true};
  FUND_MASTER[code]=meta; registry[code]=meta;
  localStorage.setItem('fund_master_web_registry_v1',JSON.stringify(registry));
  if(!sheetsToken||!sheetId) return false;
@@ -4174,7 +4178,7 @@ function importFinanceAssetToPortfolio(){
   document.getElementById('newFundName').value=ticker;
   document.getElementById('newFundTarget').value='0';
   const meta=FUND_MASTER[canonicalFundCode(ticker)]||{};
-  FUND_MASTER[canonicalFundCode(ticker)]={...meta,displayName:asset.name||ticker,assetClass:asset.group||financeAssetKindLabel(asset),manager:String(asset.exchange).toUpperCase()==='FUND'?(meta.manager||''):'MARKET'};
+  FUND_MASTER[canonicalFundCode(ticker)]={...meta,displayName:canonicalFundCode(ticker),assetClass:asset.group||financeAssetKindLabel(asset),manager:String(asset.exchange).toUpperCase()==='FUND'?(meta.manager||''):'MARKET'};
   showToast('เลือกเจ้าของพอร์ตและยืนยันเพิ่มรายการได้เอง');
 }
 document.getElementById('financeAddAssetBtn')?.addEventListener('click',openFinanceAssetAdd);
